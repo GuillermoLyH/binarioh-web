@@ -285,6 +285,69 @@
   footer .copy{ font-size:12px; color:#555; }
 
 
+
+  /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
+  .hero-stage{ position:relative; height:340svh; }
+  .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; }
+  .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; will-change:opacity,transform; }
+  .hero .scroll-cue{ z-index:3; }
+  .cards{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+  .card{ position:absolute; left:0; top:0; border-radius:14px; will-change:transform; }
+  .face{ position:absolute; inset:0; border-radius:inherit; overflow:hidden; }
+  .face.order{ opacity:0; background:#101211; border:1px solid #232623; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); padding:14px 16px; display:flex; flex-direction:column; justify-content:flex-end; gap:2px; text-align:left; }
+  .face.order b{ font-size:15px; font-weight:700; color:#fff; letter-spacing:-.01em; line-height:1.2; }
+  .face.order small{ font-size:12.5px; color:var(--gray); line-height:1.3; }
+  .face.order .ok{ position:absolute; top:14px; left:16px; width:22px; height:22px; border-radius:50%; background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat; }
+  .face.order .ok.lock{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4.5' y='7.5' width='7' height='5.5' rx='1.2' fill='%23000'/%3E%3Cpath d='M6 7.5V6a2 2 0 014 0v1.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  .face.chaos{ font-size:12px; line-height:1.35; color:#222; text-align:left; box-shadow:0 18px 40px -12px rgba(0,0,0,.7); }
+  .face.chaos > div{ width:100%; height:100%; padding:12px 14px; }
+  .c-wa{ background:#0b141a; display:flex; flex-direction:column; gap:6px; position:relative; }
+  .c-wa i{ font-style:normal; background:#202c33; color:#d6dee2; border-radius:8px; padding:4px 9px; align-self:flex-start; font-size:11.5px; }
+  .c-wa i.o{ background:#005c4b; align-self:flex-end; }
+  .c-wa .badge{ position:absolute; top:10px; right:10px; background:#25d366; color:#000; font-weight:700; font-size:11px; border-radius:20px; padding:1px 7px; }
+  .c-paper{ background:#efede6; display:flex; flex-direction:column; gap:6px; }
+  .c-paper b{ font-size:11px; letter-spacing:.06em; color:#333; }
+  .c-paper i{ height:5px; border-radius:3px; background:#d2cfc5; } .c-paper i.s{ width:60%; }
+  .c-paper em{ margin-top:auto; align-self:flex-end; transform:rotate(-8deg); border:1.5px solid #9a6a5a; color:#9a6a5a; font-style:normal; font-weight:700; font-size:10.5px; padding:1px 6px; border-radius:4px; text-transform:uppercase; }
+  .c-xls{ background:#f4f5f3; display:grid !important; grid-template-columns:repeat(3,1fr); grid-auto-rows:1fr; padding:0 !important; }
+  .c-xls span{ border-right:1px solid #d7dad5; border-bottom:1px solid #d7dad5; font-size:11px; padding:3px 6px; color:#555; overflow:hidden; white-space:nowrap; }
+  .c-xls span:nth-child(-n+3){ background:#e3e6e1; font-weight:600; text-align:center; }
+  .c-xls .err{ color:#b4483f; font-weight:700; }
+  .c-note{ background:#ece3b8; color:#4a4430; display:flex; flex-direction:column; gap:4px; font-size:12px; }
+  .c-note b{ font-size:13px; }
+  .c-pass{ font-family:ui-monospace,Menlo,monospace; font-size:13px; background:#e6dfc0; }
+  .c-pass span{ font-family:'Inter',sans-serif; font-size:11px; color:#7a7254; }
+  .c-mail{ background:#f6f6f4; display:flex; flex-direction:column; gap:4px; border-left:4px solid #bbb; }
+  .c-mail b{ font-size:12.5px; color:#222; } .c-mail span{ color:#9a5a4c; font-size:11.5px; }
+  .c-cal{ background:#f3f2ee; display:grid !important; grid-template-columns:repeat(4,1fr); gap:4px; position:relative; }
+  .c-cal i{ background:#e1dfd8; border-radius:3px; } .c-cal i.x{ background:repeating-linear-gradient(45deg,#c9a49a 0 2px,#e1dfd8 2px 6px); }
+  .c-cal em{ position:absolute; bottom:6px; right:10px; font-size:11px; color:#7a4f45; background:#f3f2ee; padding:0 4px; }
+  .c-file{ background:#1b1d1c; color:#bfc4c0 !important; display:flex; align-items:center; gap:10px; font-size:12px; word-break:break-all; }
+  .c-file .ic{ flex:none; width:24px; height:30px; border-radius:3px; background:#3a3f3b; box-shadow: inset 0 -8px 0 #2c302d; }
+  .dash{ position:absolute; z-index:0; left:50%; top:50%; transform:translate(-50%,-46%); width:min(1000px,92vw); padding:16px; border-radius:22px; background:#070807; border:1px solid #1d201d; box-shadow:0 40px 120px -40px rgba(94,235,91,.18); opacity:0; }
+  .dash-top{ display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--off); padding:2px 4px 14px; }
+  .dash-top .dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--green); margin-right:8px; box-shadow:0 0 0 4px rgba(94,235,91,.15); }
+  .dash-ok{ font-size:12px; color:var(--green); border:1px solid rgba(94,235,91,.35); border-radius:30px; padding:3px 10px; }
+  .dash-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  .slot{ height:118px; border-radius:14px; }
+  .hero .stage-label{ position:absolute; z-index:2; left:50%; transform:translateX(-50%); width:min(760px,90vw); text-align:center; font-size:clamp(22px,3vw,34px); font-weight:800; letter-spacing:-.02em; line-height:1.15; opacity:0; margin:0; }
+  .hero .stage-label span{ color:var(--gray); }
+  .hero .stage-label{ max-width:none; color:var(--white); font-family:'Inter',sans-serif; }
+  #labelA{ top:50%; margin:0; } #labelB{ top:11svh; } #labelB span{ color:var(--green); }
+  @media (max-width:760px){
+    .hero{ padding:84px 20px 30px !important; }
+    .dash{ padding:12px; border-radius:18px; transform:translate(-50%,-40%); }
+    .dash-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .slot{ height:84px; }
+    .face.order{ padding:10px 12px; } .face.order b{ font-size:13px; } .face.order small{ font-size:11px; }
+    .face.order .ok{ top:10px; left:12px; width:18px; height:18px; background-size:12px; }
+    .face.chaos{ font-size:10.5px; } .face.chaos > div{ padding:8px 10px; }
+    #labelB{ top:9svh; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-stage{ height:auto; } .hero{ position:relative; height:auto; min-height:100svh !important; }
+    .cards,.dash,.stage-label{ display:none; }
+  }
 </style>
 </head>
 <body>
@@ -303,21 +366,41 @@
   </div>
 </nav>
 
+<div class="hero-stage" id="heroStage">
 <header class="hero">
   <div class="hero-glow"></div>
-  <!-- TEXTO: frase pequeña arriba del titulo principal -->
-  <div class="kicker"><span class="chev">›</span> Automatización, sistemas e IA</div>
-  <!-- TEXTO: titulo principal del sitio -->
-  <h1>Tecnología que <span>trabaja por</span> tu negocio</h1>
-  <!-- TEXTO: parrafo debajo del titulo principal -->
-  <p>Automatizamos procesos, construimos sistemas a la medida, llevamos la IA a tu equipo y protegemos tu información. Sin complicaciones técnicas y con metas realistas.</p>
-  <div class="hero-ctas">
+  <div class="dash" aria-hidden="true">
+    <div class="dash-top"><span><i class="dot"></i>Tu negocio · en vivo</span><span class="dash-ok">Todo funcionando</span></div>
+    <div class="dash-grid"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+  </div>
+  <div class="cards" aria-hidden="true">
+      <div class="card" data-k="wa"><div class="face chaos"><div class="c-wa"><span class="badge">12</span><i>¿Tienen disponible?</i><i>¿Hola??</i><i class="o">…</i></div></div><div class="face order"><span class="ok"></span><b>Atención 24/7</b><small>Mensajes respondidos solos</small></div></div>
+      <div class="card" data-k="fac"><div class="face chaos"><div class="c-paper"><b>FACTURA N° 0231</b><i></i><i></i><i class="s"></i><em>pendiente</em></div></div><div class="face order"><span class="ok"></span><b>Facturación electrónica</b><small>DTE sellado por Hacienda</small></div></div>
+      <div class="card" data-k="xls"><div class="face chaos"><div class="c-xls"><span>A</span><span>B</span><span>C</span><span>12</span><span class="err">#¡REF!</span><span>?</span><span></span><span>45</span><span></span></div></div><div class="face order"><span class="ok"></span><b>Inventario</b><small>Actualizado en tiempo real</small></div></div>
+      <div class="card" data-k="note"><div class="face chaos"><div class="c-note"><b>¡Llamar al proveedor!</b>ya se acabó…</div></div><div class="face order"><span class="ok"></span><b>Compras</b><small>Pedido automático al proveedor</small></div></div>
+      <div class="card" data-k="mail"><div class="face chaos"><div class="c-mail"><b>Re: Re: cotización (3)</b><span>Sin responder · 2 días</span></div></div><div class="face order"><span class="ok"></span><b>Cotizaciones</b><small>Enviadas en minutos</small></div></div>
+      <div class="card" data-k="cal"><div class="face chaos"><div class="c-cal"><i></i><i class="x"></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><em>¿cita doble?</em></div></div><div class="face order"><span class="ok"></span><b>Agenda</b><small>Citas y recordatorios</small></div></div>
+      <div class="card" data-k="pass"><div class="face chaos"><div class="c-note c-pass">clave: 123456<span>(la de todos)</span></div></div><div class="face order"><span class="ok lock"></span><b>Accesos</b><small>Cifrados y por rol</small></div></div>
+      <div class="card" data-k="file"><div class="face chaos"><div class="c-file"><span class="ic"></span>reporte_FINAL_v3_ahorasi.xlsx</div></div><div class="face order"><span class="ok"></span><b>Reportes con IA</b><small>Resumen del día listo</small></div></div>
+  </div>
+  <p class="stage-label" id="labelA" aria-hidden="true">Así trabaja hoy la mayoría de negocios: <span>todo por separado.</span></p>
+  <p class="stage-label" id="labelB" aria-hidden="true">Con Binarioh, todo conectado <span>y trabajando solo.</span></p>
+  <div class="hero-copy">
+    <!-- TEXTO: frase pequeña arriba del titulo principal -->
+    <div class="kicker"><span class="chev">›</span> Automatización, sistemas e IA</div>
+    <!-- TEXTO: titulo principal del sitio -->
+    <h1>Tecnología que <span>trabaja por</span> tu negocio</h1>
+    <!-- TEXTO: parrafo debajo del titulo principal -->
+    <p>Automatizamos procesos, construimos sistemas a la medida, llevamos la IA a tu equipo y protegemos tu información. Sin complicaciones técnicas y con metas realistas.</p>
+    <div class="hero-ctas">
     <!-- TEXTO: botones del hero -->
     <a class="btn-primary" href="https://wa.me/50376975621?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20sin%20costo%20para%20mi%20negocio." target="_blank">Pide tu cotización sin costo</a>
     <a class="btn-outline" href="#casos">Ver casos</a>
   </div>
+  </div>
   <div class="scroll-cue"><div class="line"></div>Scroll</div>
 </header>
+</div>
 
 <section id="servicios">
   <div class="wrap">
@@ -499,14 +582,73 @@
     navEl.classList.toggle('scrolled', window.scrollY > 40);
   });
 
-  const navCta = document.getElementById('navCta');
-  const heroEl = document.querySelector('.hero');
-  const heroObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      navCta.classList.toggle('show', !entry.isIntersecting);
-    });
-  }, { threshold: 0 });
-  heroObserver.observe(heroEl);
+
+  /* Portada "De caos a orden": un solo loop; el scroll mueve las tarjetas del desorden al panel */
+  (function(){
+    const stage=document.getElementById('heroStage'); if(!stage) return;
+    const hero=stage.querySelector('.hero'), copy=stage.querySelector('.hero-copy'), cue=stage.querySelector('.scroll-cue');
+    const dash=stage.querySelector('.dash'), slots=[...stage.querySelectorAll('.slot')], cards=[...stage.querySelectorAll('.card')];
+    const A=document.getElementById('labelA'), B=document.getElementById('labelB');
+    const navCta=document.getElementById('navCta');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, range=(v,a,b)=>clamp((v-a)/(b-a));
+    const smooth=t=>t*t*(3-2*t), out=t=>1-(1-t)**3;
+    // Ventanas (progreso 0–1 de la sección):
+    // 0.04–0.16 el texto de portada se va    · 0.14–0.40 frase "todo por separado"
+    // 0.30–0.76 cada tarjeta vuela a su lugar · 0.48–0.66 aparece el panel · 0.70–0.82 frase final
+    // Desorden: centro de cada tarjeta en % de pantalla, giro y escala (escritorio / celular)
+    const D=[[12,26,-8],[87,24,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[31,19,12],[70,17,-6]];
+    const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
+    let geo=[], mobile=false;
+    function measure(){
+      mobile=innerWidth<=760;
+      const prev=dash.style.transform; const hr=hero.getBoundingClientRect();
+      geo=slots.map(sl=>{const r=sl.getBoundingClientRect();return {x:r.left-hr.left,y:r.top-hr.top,w:r.width,h:r.height}});
+      cards.forEach((c,i)=>{c.style.width=geo[i].w+'px';c.style.height=geo[i].h+'px'});
+    }
+    let ps=-1, target=0;
+    function progress(){const r=stage.getBoundingClientRect();return {p:clamp(-r.top/Math.max(1,r.height-innerHeight)),r}}
+    function render(p,time){
+      const W=hero.clientWidth,H=hero.clientHeight;
+      const cOut=range(p,0.04,0.16);
+      copy.style.opacity=String(1-cOut); copy.style.transform=`translate3d(0,${-cOut*8}vh,0)`;
+      copy.style.pointerEvents=cOut>0.6?'none':'';
+      cue.style.opacity=String(1-range(p,0,0.06));
+      A.style.opacity=String(out(range(p,0.14,0.22))*(1-range(p,0.32,0.40)));
+      A.style.transform=`translate(-50%,calc(-50% + ${(1-range(p,0.14,0.26))*14}px))`;
+      const dIn=smooth(range(p,0.48,0.66));
+      dash.style.opacity=String(dIn);
+      B.style.opacity=String(out(range(p,0.70,0.82)));
+      B.style.transform=`translate(-50%,${(1-range(p,0.70,0.84))*14}px)`;
+      const pos=mobile?M:D, dim=lerp(0.45,1,range(p,0.04,0.16));
+      cards.forEach((c,i)=>{
+        const g=geo[i]; if(!g) return;
+        const t=smooth(range(p,0.30+i*0.025,0.58+i*0.025));
+        const [px,py,rot]=pos[i]; const s0=mobile?0.82:1;
+        const drift=(1-t)*(reduced?0:1);
+        const dx=Math.sin(time/1400+i*1.7)*6*drift, dy=Math.cos(time/1700+i*2.3)*6*drift;
+        const cx=px/100*W-g.w/2+dx, cy=py/100*H-g.h/2+dy;
+        const x=lerp(cx,g.x,t), y=lerp(cy,g.y,t), r=lerp(rot+Math.sin(time/2100+i)*2*drift,0,t), sc=lerp(s0,1,t);
+        c.style.transform=`translate3d(${x}px,${y}px,0) rotate(${r}deg) scale(${sc})`;
+        const f=range(t,0.55,0.9);
+        c.firstElementChild.style.opacity=String((1-f)*(t<0.01?dim:1));
+        c.lastElementChild.style.opacity=String(f);
+      });
+      if(navCta) navCta.classList.toggle('show',p>0.1);
+    }
+    if(reduced){ if(navCta){ new IntersectionObserver(e=>e.forEach(x=>navCta.classList.toggle('show',!x.isIntersecting))).observe(hero);} return; }
+    measure(); addEventListener('resize',()=>{measure();ps=-1});
+    function loop(time){
+      const {p,r}=progress();
+      if(r.bottom>-50 && r.top<innerHeight+50){
+        ps = ps<0 ? p : ps+(p-ps)*0.14;
+        if(Math.abs(p-ps)<0.0004) ps=p;
+        render(ps,time);
+      } else if(navCta && r.bottom<=0){ navCta.classList.add('show'); }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
 
   const shelf=document.getElementById('shelf');
   const shStep=()=>Math.min(360,shelf.clientWidth*.8);
