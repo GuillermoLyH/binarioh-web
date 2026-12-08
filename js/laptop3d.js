@@ -137,10 +137,13 @@ function init() {
 
   // ---- Pose: abrir (0 cerrada → 1 abierta) y cámara (0 desde arriba → 1 de frente) ----
   const TILT = 7 * Math.PI / 180;
-  let vw = 1, vh = 1, mobile = false, last = '';
+  let vw = 1, vh = 1, mobile = false, last = '', topR = 0;
+  const labelB = document.getElementById('labelB');
   const lerp = (a, b, t) => a + (b - a) * t;
   function size() {
     vw = host.clientWidth; vh = host.clientHeight; mobile = vw <= 760;
+    // espacio que ocupa la frase final de arriba (la laptop abierta va debajo)
+    topR = labelB ? labelB.offsetTop + labelB.offsetHeight + 22 : vh * 0.2;
     renderer.setSize(vw, vh, false); css.setSize(vw, vh);
     camera.aspect = vw / vh; camera.updateProjectionMatrix(); last = '';
   }
@@ -151,7 +154,8 @@ function init() {
     const a = -lo * (Math.PI / 2 + TILT);
     lid.rotation.x = a;
     cssLid.position.copy(lid.position); cssLid.rotation.x = a;
-    const pxOpen = mobile ? vw * 0.92 : Math.min(880, vw * 0.78, (vh - 300) * 1.4);
+    const avail = Math.max(240, vh - topR - 16); // alto libre para la laptop abierta
+    const pxOpen = mobile ? vw * 0.92 : Math.min(1180, vw * 0.84, avail / 0.78);
     const dOpen = distFor(W, pxOpen), dClosed = distFor(W, pxOpen * (mobile ? 0.68 : 0.72));
     // cerrada: vista desde arriba (24°) · abierta: cámara a la altura de la base, mirando recto
     const el = THREE.MathUtils.degToRad(24), d = lerp(dClosed, dOpen, cam);
@@ -165,7 +169,7 @@ function init() {
     // encuadre: el punto de interés (centro de la laptop cerrada → centro de la pantalla) cae a cierta altura
     const focus = new THREE.Vector3().lerpVectors(new THREE.Vector3(0, TB, 1.5),
       new THREE.Vector3(0, TB + Math.cos(TILT) * (SZ0 + SH / 2) * lo, -D / 2 + 0.05 - Math.sin(TILT) * (SZ0 + SH / 2) * lo), cam).project(camera);
-    const want = mobile ? lerp(0.47, 0.46, cam) : lerp(0.56, 0.585, cam);
+    const want = mobile ? lerp(0.47, 0.46, cam) : lerp(0.56, (topR + avail * 0.45) / vh, cam);
     const fy = (1 - focus.y) / 2 * vh;
     camera.setViewOffset(vw, vh, 0, fy - want * vh, vw, vh);
     camera.updateMatrixWorld();

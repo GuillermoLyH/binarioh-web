@@ -444,7 +444,8 @@
   .hero .stage-label{ position:absolute; z-index:2; left:50%; transform:translateX(-50%); width:min(760px,90vw); text-align:center; font-size:clamp(24px,3vw,36px); font-weight:700; letter-spacing:-.025em; line-height:1.2; opacity:0; margin:0; text-wrap:balance; }
   .hero .stage-label span{ color:var(--gray); }
   .hero .stage-label{ max-width:none; color:var(--white); font-family:var(--font); }
-  #labelA{ top:50%; margin:0; } #labelB{ top:11svh; } #labelB span{ color:var(--green); }
+  #labelA{ top:50%; margin:0; } #labelB{ top:max(86px, 10svh); } #labelB span{ color:var(--green); }
+  @media (min-width:1000px){ #labelB{ width:min(1100px,92vw); font-size:clamp(26px,2.2vw,34px); } }
   @media (max-width:760px){
     .hero{ padding:84px 20px 30px !important; }
     .face.chaos{ font-size:10.5px; } .face.chaos > div{ padding:8px 10px; }
