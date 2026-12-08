@@ -379,7 +379,7 @@
   .c-file{ background:#1b1d1c; color:#bfc4c0 !important; display:flex; align-items:center; gap:10px; font-size:12px; word-break:break-all; }
   .c-file .ic{ flex:none; width:24px; height:30px; border-radius:3px; background:#3a3f3b; box-shadow: inset 0 -8px 0 #2c302d; }
   /* ===== Laptop con el panel ===== */
-  .laptop{ --lw:min(940px, 84vw, calc((100svh - 250px) * 1.5)); position:absolute; z-index:0; left:50%; top:59%; width:var(--lw); transform:translate(-50%,-50%); perspective:2600px; opacity:0; will-change:transform,opacity; }
+  .laptop{ --lw:min(940px, 84vw, calc((100svh - 250px) * 1.5)); position:absolute; z-index:0; left:50%; top:59%; width:var(--lw); transform:translate(-50%,-50%); perspective:1600px; perspective-origin:50% 92%; opacity:0; will-change:transform,opacity; }
   .laptop::after{ content:''; position:absolute; left:4%; right:4%; bottom:-28px; height:40px; background:radial-gradient(closest-side, rgba(0,0,0,.9), transparent); z-index:-1; }
   .lid{ position:relative; transform-origin:50% 100%; will-change:transform; }
   .bezel{ position:relative; background:#0b0b0c; border-radius:3.2% 3.2% 1% 1% / 5% 5% 1.6% 1.6%; padding:2% 2% 2.4%; box-shadow:0 0 0 1px #3a3a3d, inset 0 0 0 1px #1d1d1f, 0 50px 90px -40px rgba(0,0,0,.9); }
@@ -837,14 +837,14 @@
       copy.style.opacity=String(1-cOut); copy.style.transform=`translate3d(0,${-cOut*8}vh,0)`;
       copy.style.pointerEvents=cOut>0.6?'none':'';
       cue.style.opacity=String(1-range(p,0,0.06));
-      A.style.opacity=String(out(range(p,0.14,0.22))*(1-range(p,0.32,0.40)));
-      A.style.transform=`translate(-50%,calc(-50% + ${(1-range(p,0.14,0.26))*14}px))`;
+      A.style.opacity=String(out(range(p,0.12,0.19))*(1-range(p,0.24,0.29)));
+      A.style.transform=`translate(-50%,calc(-50% + ${(1-range(p,0.12,0.22))*14}px))`;
       // Laptop: sube, se abre y se enciende
-      const lo=smooth(range(p,0.24,0.46));
-      lap.style.opacity=String(range(p,0.22,0.30));
-      lap.style.transform=`translate(-50%,-50%) translate3d(0,${(1-lo)*10}vh,0) scale(${0.9+0.1*lo})`;
-      lid.style.transform=`rotateX(${(lo-1)*80}deg)`;
-      app.style.opacity=String(range(p,0.40,0.50));
+      const lo=smooth(range(p,0.30,0.50));
+      lap.style.opacity=String(range(p,0.26,0.31));
+      lap.style.transform=`translate(-50%,-50%) translate3d(0,${(1-lo)*4}vh,0) scale(${0.96+0.04*lo})`;
+      lid.style.transform=`rotateX(${(1-lo)*89}deg)`;
+      app.style.opacity=String(range(p,0.30,0.40));
       // Cifras y gráfica
       const g2=out(range(p,0.50,0.80));
       kpis.forEach(k=>{ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.textContent=fmt(to*g2,dec,k.dataset.pre); });
