@@ -346,7 +346,7 @@
 
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
-  .hero-stage{ position:relative; height:380svh; }
+  .hero-stage{ position:relative; height:440svh; }
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; will-change:opacity,transform; }
   .hero .scroll-cue{ z-index:3; }
@@ -379,64 +379,78 @@
   .c-file{ background:#1b1d1c; color:#bfc4c0 !important; display:flex; align-items:center; gap:10px; font-size:12px; word-break:break-all; }
   .c-file .ic{ flex:none; width:24px; height:30px; border-radius:3px; background:#3a3f3b; box-shadow: inset 0 -8px 0 #2c302d; }
   /* ===== Laptop con el panel ===== */
-  .laptop{ --lw:min(940px, 84vw, calc((100svh - 250px) * 1.5)); position:absolute; z-index:0; left:50%; top:59%; width:var(--lw); transform:translate(-50%,-50%); perspective:1600px; perspective-origin:50% 92%; opacity:0; will-change:transform,opacity; }
-  .laptop::after{ content:''; position:absolute; left:4%; right:4%; bottom:-28px; height:40px; background:radial-gradient(closest-side, rgba(0,0,0,.9), transparent); z-index:-1; }
-  .lid{ position:relative; transform-origin:50% 100%; will-change:transform; }
-  .bezel{ position:relative; background:#0b0b0c; border-radius:3.2% 3.2% 1% 1% / 5% 5% 1.6% 1.6%; padding:2% 2% 2.4%; box-shadow:0 0 0 1px #3a3a3d, inset 0 0 0 1px #1d1d1f, 0 50px 90px -40px rgba(0,0,0,.9); }
+  .laptop{ --lw:min(900px, 80vw, calc((100svh - 250px) * 1.45)); position:absolute; z-index:0; left:50%; top:56%; width:var(--lw); transform:translate(-50%,-50%); perspective:2400px; perspective-origin:50% 100%; opacity:0; will-change:transform,opacity; }
+  .rig{ position:relative; transform-style:preserve-3d; }
+  .lid{ position:relative; z-index:2; transform-origin:50% 100%; transform-style:preserve-3d; will-change:transform; }
+  .bezel{ position:relative; background:#0b0b0c; border-radius:3.2% 3.2% 1% 1% / 5% 5% 1.6% 1.6%; padding:2% 2% 2.4%; box-shadow:0 0 0 1px #3a3a3d, inset 0 0 0 1px #1d1d1f; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .lback{ position:absolute; inset:0;  border-radius:3.2% 3.2% 1% 1% / 5% 5% 1.6% 1.6%; transform:rotateX(180deg); backface-visibility:hidden; -webkit-backface-visibility:hidden; background:radial-gradient(120% 90% at 50% 0%, #5d5e63, #3b3c40 55%, #2e2f33); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.4); display:grid; place-items:center; }
+  .lback img{ width:13%; opacity:.42; filter:brightness(0) invert(1); }
   .screen{ position:relative; aspect-ratio:16/10; overflow:hidden; border-radius:.6% / 1%; background:#050505; }
   .notch{ position:absolute; z-index:3; left:50%; top:0; width:11%; height:3.4%; transform:translateX(-50%); background:#0b0b0c; border-radius:0 0 8px 8px; }
   .notch::after{ content:''; position:absolute; left:50%; top:38%; width:5px; height:5px; border-radius:50%; background:#1b2a1e; box-shadow:inset 0 0 0 1px #2a2a2c; transform:translateX(-50%); }
-  .glare{ position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(118deg, rgba(255,255,255,.06), transparent 32%); }
-  .base{ position:relative; width:114%; left:-7%; height:clamp(9px,1.5vw,17px); margin-top:-1px; border-radius:1px 1px 18px 18px / 1px 1px 12px 12px; background:linear-gradient(#4a4a4d, #2a2a2c 40%, #161618); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 0 #0c0c0d; }
-  .base span{ position:absolute; left:50%; top:0; width:15%; height:46%; transform:translateX(-50%); border-radius:0 0 9px 9px; background:linear-gradient(#1c1c1e, #303033); }
-  .laptop.flat{ transform:translate(-50%,-50%) !important; } .laptop.flat .lid{ transform:none !important; }
+  .glare{ position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(118deg, rgba(255,255,255,.07), transparent 32%); }
+  /* Base: una plancha que se acuesta hacia quien mira, con su canto frontal */
+  .deck{ position:absolute; left:-3.5%; width:107%; top:100%; height:84%; backface-visibility:hidden; transform-origin:50% 0; transform:translateY(2px) rotateX(90deg); transform-style:preserve-3d; border-radius:0 0 3% 3% / 0 0 5% 5%; background:linear-gradient(#3a3b3e, #2b2c2f 70%, #303134); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); }
+  .deck::before{ content:''; position:absolute; left:9%; right:9%; top:6%; height:44%; border-radius:6px; background:repeating-linear-gradient(0deg, transparent 0 calc(20% - 3px), #303134 calc(20% - 3px) 20%), repeating-linear-gradient(90deg, #1b1c1e 0 6.4%, #303134 6.4% 7.1%); }
+  .deck::after{ content:''; position:absolute; left:34%; right:34%; top:56%; height:34%; border-radius:8px; background:#333437; box-shadow:inset 0 0 0 1px rgba(255,255,255,.07); }
+  .lip{ position:absolute; left:0; right:0; top:100%; height:clamp(9px,1.5vw,16px); transform-origin:50% 0; transform:rotateX(-90deg); border-radius:0 0 16px 16px / 0 0 10px 10px; background:linear-gradient(#56575b, #2a2a2c 45%, #161618); }
+  .lip span{ position:absolute; left:50%; top:0; width:15%; height:46%; transform:translateX(-50%); border-radius:0 0 9px 9px; background:linear-gradient(#1c1c1e, #303033); }
+  .shadow{ position:absolute; left:-4%; right:-4%; top:96%; height:90px; background:radial-gradient(closest-side, rgba(0,0,0,.85), transparent); z-index:-1; pointer-events:none; }
+  .laptop.flat{ transform:translate(-50%,-50%) !important; } .laptop.flat .lid,.laptop.flat .rig{ transform:none !important; }
 
-  /* Panel (diseñado a 1200×750 y escalado a la pantalla) */
-  .app{ position:absolute; left:0; top:0; width:1200px; height:750px; transform-origin:0 0; transform:scale(var(--k,.5)); display:grid; grid-template-columns:208px 1fr; background:#0a0a0a; color:#e8e8e8; font-family:var(--font); font-size:13px; line-height:1.35; text-align:left; opacity:0; }
+  /* Panel claro (diseñado a 1200×750 y escalado a la pantalla) */
+  .app{ position:absolute; left:0; top:0; width:1200px; height:750px; transform-origin:0 0; transform:scale(var(--k,.5)); display:grid; grid-template-columns:200px 1fr; background:#f6f6f3; color:#161616; font-family:var(--font); font-size:13px; line-height:1.35; text-align:left; opacity:0; --ink:#161616; --mut:#7b7b76; --line:#e7e6e1; --ok:#1f9a47; }
   .app svg{ flex:none; }
-  .side{ background:#080808; border-right:1px solid #1b1b1b; padding:22px 14px 16px; display:flex; flex-direction:column; gap:3px; }
-  .side img{ height:17px; width:auto; align-self:flex-start; margin:0 10px 26px; }
-  .side a{ display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:7px; color:#8f8f8f; font-size:13.5px; }
+  .side{ background:#efefeb; border-right:1px solid var(--line); padding:24px 14px 16px; display:flex; flex-direction:column; gap:2px; }
+  .side img{ height:16px; width:auto; align-self:flex-start; margin:0 10px 28px; filter:invert(1) hue-rotate(180deg) saturate(1.4); }
+  .side a{ display:flex; align-items:center; gap:11px; padding:8px 10px; border-radius:8px; color:#6d6d68; font-size:13.5px; }
   .side a svg{ width:16px; height:16px; }
-  .side a.on{ background:#161616; color:#fff; box-shadow:inset 0 0 0 1px #222; }
-  .side .grp{ font-size:11.5px; color:#5f5f5f; margin:18px 10px 6px; }
-  .side .me{ margin-top:auto; display:flex; align-items:center; gap:10px; padding:12px 10px 2px; border-top:1px solid #1b1b1b; font-size:13px; color:#cfcfcf; }
-  .side .me b{ width:28px; height:28px; border-radius:50%; background:#1d1d1d; display:grid; place-items:center; font-size:11px; font-weight:600; color:#bdbdbd; }
-  .side .me small{ display:block; color:#6f6f6f; font-size:11.5px; }
-  .main{ padding:22px 26px; display:flex; flex-direction:column; gap:16px; min-width:0; }
-  .ttl{ display:flex; justify-content:space-between; align-items:center; }
-  .ttl h4{ font-size:21px; font-weight:600; letter-spacing:-.02em; }
-  .ttl small{ display:block; color:#777; font-size:13px; margin-top:3px; font-weight:400; letter-spacing:0; }
+  .side a.on{ background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04); }
+  .side .grp{ font-size:11.5px; color:#a3a39d; margin:20px 10px 6px; }
+  .side .me{ margin-top:auto; display:flex; align-items:center; gap:10px; padding:12px 10px 2px; border-top:1px solid var(--line); font-size:13px; color:#3a3a37; }
+  .side .me b{ width:28px; height:28px; border-radius:50%; background:#dcdcd5; display:grid; place-items:center; font-size:11px; font-weight:600; color:#55554f; }
+  .side .me small{ display:block; color:#9a9a94; font-size:11.5px; }
+  .main{ padding:24px 28px; display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .ttl{ display:flex; justify-content:space-between; align-items:flex-end; }
+  .ttl small{ display:block; color:var(--mut); font-size:13px; margin-bottom:3px; }
+  .ttl h4{ font-size:24px; font-weight:600; letter-spacing:-.025em; }
   .tools{ display:flex; align-items:center; gap:10px; }
-  .search{ width:240px; height:34px; border:1px solid #222; border-radius:8px; display:flex; align-items:center; gap:8px; padding:0 10px; color:#666; font-size:13px; background:#0d0d0d; }
-  .search svg{ width:14px; height:14px; } .search kbd{ margin-left:auto; font:500 11px var(--font); color:#777; border:1px solid #2a2a2a; border-radius:4px; padding:1px 5px; }
-  .ibtn{ width:34px; height:34px; border:1px solid #222; border-radius:8px; display:grid; place-items:center; color:#9a9a9a; } .ibtn svg{ width:15px; height:15px; }
-  .kpis{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-  .kpi{ border:1px solid #1c1c1c; border-radius:12px; background:#0d0d0d; padding:15px 16px 14px; }
-  .kpi span{ font-size:12.5px; color:#8a8a8a; }
-  .kpi b{ display:block; font-size:26px; font-weight:600; letter-spacing:-.025em; margin:7px 0 6px; font-variant-numeric:tabular-nums; }
-  .kpi em{ font-style:normal; font-size:12px; color:#777; } .kpi em i{ font-style:normal; color:var(--green); }
-  .row{ display:grid; grid-template-columns:1.75fr 1fr; gap:12px; }
-  .pane{ border:1px solid #1c1c1c; border-radius:12px; background:#0d0d0d; padding:15px 16px; min-width:0; }
-  .pane h5{ display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:500; margin-bottom:12px; }
-  .pane h5 span{ font:400 11.5px ui-monospace,SFMono-Regular,Menlo,monospace; color:#6f6f6f; }
-  .chart{ position:relative; height:196px; }
-  .chart svg{ position:absolute; inset:0 0 20px 34px; width:calc(100% - 34px); height:calc(100% - 20px); overflow:visible; }
-  .chart .yl{ position:absolute; left:0; top:0; bottom:20px; display:flex; flex-direction:column; justify-content:space-between; font:400 10.5px ui-monospace,Menlo,monospace; color:#5c5c5c; }
-  .chart .xl{ position:absolute; left:34px; right:0; bottom:0; display:flex; justify-content:space-between; font:400 10.5px ui-monospace,Menlo,monospace; color:#5c5c5c; }
-  .feed{ list-style:none; display:flex; flex-direction:column; }
-  .feed li{ display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-top:1px solid #181818; font-size:12.5px; color:#cfcfcf; }
-  .feed li:first-child{ border-top:0; padding-top:2px; }
-  .feed li i{ width:6px; height:6px; border-radius:50%; background:#3a3a3a; margin-top:6px; flex:none; } .feed li i.g{ background:var(--green); }
-  .feed li time{ margin-left:auto; font:400 11px ui-monospace,Menlo,monospace; color:#666; white-space:nowrap; }
-  .autos h5{ margin-bottom:10px; }
+  .search{ width:230px; height:34px; border-radius:17px; display:flex; align-items:center; gap:8px; padding:0 14px; color:#9a9a94; font-size:13px; background:#fff; box-shadow:0 0 0 1px var(--line); }
+  .search svg{ width:14px; height:14px; }
+  .ava{ width:34px; height:34px; border-radius:50%; background:#161616; color:#fff; display:grid; place-items:center; font-size:11.5px; font-weight:600; }
+  .row{ display:grid; grid-template-columns:1.55fr 1fr; gap:14px; }
+  .pane{ background:#fff; border-radius:16px; padding:18px 20px; min-width:0; box-shadow:0 1px 2px rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.035); }
+  .pane h5{ display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:500; color:var(--mut); margin-bottom:6px; }
+  .pane h5 span{ font-size:12px; color:#a3a39d; font-weight:400; }
+  .big{ display:flex; align-items:baseline; gap:12px; margin-bottom:14px; }
+  .big b{ font-size:38px; font-weight:600; letter-spacing:-.035em; }
+  .big em{ font-style:normal; font-size:13px; color:var(--ok); }
+  .bars{ position:relative; height:200px; display:grid; grid-template-columns:repeat(7,1fr); gap:16px; align-items:end; padding-bottom:22px; }
+  .bars .goal{ position:absolute; left:0; right:0; border-top:1.5px dashed #cfcfc8; }
+  .bars .goal span{ position:absolute; right:0; top:-21px; font-size:11.5px; color:#8f8f89; background:#fff; padding:0 0 0 6px; }
+  .bars .b{ position:relative; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
+  .bars .b i{ display:block; width:100%; border-radius:10px; background:#ecece7; transform-origin:50% 100%; transform:scaleY(0); }
+  .bars .b.t i{ background:#161616; }
+  .bars .b small{ position:absolute; bottom:-21px; font-size:11.5px; color:#9a9a94; }
+  .bars .b.t small{ color:var(--ink); font-weight:600; }
+  .stack{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .ringp{ display:flex; align-items:center; gap:16px; }
+  .ringp svg{ width:74px; height:74px; transform:rotate(-90deg); }
+  .ringp b{ display:block; font-size:26px; font-weight:600; letter-spacing:-.03em; }
+  .ringp p{ color:var(--mut); font-size:12.5px; max-width:none; margin:2px 0 0; }
+  .agenda{ list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:4px; }
+  .agenda li{ display:grid; grid-template-columns:52px 1fr; align-items:center; gap:10px; font-size:12.5px; color:#2b2b28; }
+  .agenda time{ font-size:12px; color:#9a9a94; }
+  .agenda li span{ padding:7px 10px; border-radius:9px; background:#f3f3ef; border-left:3px solid #d8d8d0; }
+  .agenda li.g span{ background:#ecf8ee; border-left-color:#5EEB5B; }
+  .autos h5{ margin-bottom:12px; }
   .autos .grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
-  .slot{ position:relative; height:84px; border-radius:10px; border:1px dashed #262626; }
-  .slot .in{ position:absolute; inset:-1px; border-radius:10px; border:1px solid #1f1f1f; background:#0d0d0d; padding:11px 13px; display:flex; flex-direction:column; justify-content:space-between; opacity:var(--on,0); }
-  .slot .lb{ display:flex; align-items:center; gap:7px; font-size:12px; color:#8a8a8a; } .slot .lb svg{ width:14px; height:14px; }
-  .slot .val{ font-size:15px; font-weight:600; letter-spacing:-.015em; color:#f2f2f2; font-variant-numeric:tabular-nums; }
-  .slot .meta{ display:flex; align-items:center; gap:6px; font:400 11px ui-monospace,SFMono-Regular,Menlo,monospace; color:#7d7d7d; white-space:nowrap; overflow:hidden; }
-  .slot .meta i{ width:6px; height:6px; border-radius:50%; background:var(--green); flex:none; }
+  .slot{ position:relative; height:78px; border-radius:12px; border:1.5px dashed #e1e1db; }
+  .slot .in{ position:absolute; inset:-1.5px; border-radius:12px; background:#f6f6f3; padding:10px 12px; display:flex; flex-direction:column; justify-content:space-between; opacity:var(--on,0); }
+  .slot .lb{ display:flex; align-items:center; gap:7px; font-size:12px; color:#7b7b76; } .slot .lb svg{ width:14px; height:14px; }
+  .slot .val{ font-size:14px; font-weight:600; letter-spacing:-.01em; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .slot .meta{ display:flex; align-items:center; gap:6px; font-size:11.5px; color:#8f8f89; white-space:nowrap; overflow:hidden; }
+  .slot .meta i{ width:6px; height:6px; border-radius:50%; background:#3cc84a; flex:none; }
   .hero .stage-label{ position:absolute; z-index:2; left:50%; transform:translateX(-50%); width:min(760px,90vw); text-align:center; font-size:clamp(24px,3vw,36px); font-weight:700; letter-spacing:-.025em; line-height:1.2; opacity:0; margin:0; text-wrap:balance; }
   .hero .stage-label span{ color:var(--gray); }
   .hero .stage-label{ max-width:none; color:var(--white); font-family:var(--font); }
@@ -534,7 +548,9 @@
 <div class="hero-stage" id="heroStage">
 <header class="hero">
   <div class="laptop" aria-hidden="true">
-    <div class="lid"><div class="bezel"><div class="screen"><span class="notch"></span>
+    <div class="rig">
+      <div class="lid">
+        <div class="bezel"><div class="screen"><span class="notch"></span>
       <div class="app">
         <aside class="side">
           <img src="logo-binarioh.png" alt="">
@@ -544,38 +560,31 @@
           <div class="me"><b>TN</b><div>Tu negocio<small>Plan a la medida</small></div></div>
         </aside>
         <div class="main">
-          <div class="ttl"><h4>Buenos días<small>Resumen de hoy, en tiempo real</small></h4><div class="tools"><div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg>Buscar clientes, facturas…<kbd>⌘K</kbd></div><span class="ibtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V7.5a4 4 0 018 0V11l1 1.5H3z"/><path d="M6.5 14h3"/></svg></span></div></div>
-          <div class="kpis">
-            <div class="kpi"><span>Ventas de hoy</span><b data-to="2480.5" data-pre="$" data-dec="2">$0.00</b><em><i>+12%</i> vs. ayer</em></div>
-            <div class="kpi"><span>Pedidos</span><b data-to="38">0</b><em><i>+5</i> vs. ayer</em></div>
-            <div class="kpi"><span>Mensajes atendidos</span><b data-to="126">0</b><em><i>98%</i> automáticos</em></div>
-            <div class="kpi"><span>Facturas emitidas</span><b data-to="41">0</b><em>0 rechazadas</em></div>
-          </div>
+          <div class="ttl"><div><small>Lunes, 7 de diciembre</small><h4>Buenos días. Hoy vas por buen camino.</h4></div><div class="tools"><div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg>Buscar</div><span class="ava">TN</span></div></div>
           <div class="row">
-            <div class="pane"><h5>Ventas por hora<span>hoy · todos los canales</span></h5>
-              <div class="chart"><div class="yl"><span>$800</span><span>$600</span><span>$400</span><span>$200</span><span>$0</span></div>
-                <svg viewBox="0 0 600 176" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEB5B" stop-opacity=".22"/><stop offset="1" stop-color="#5EEB5B" stop-opacity="0"/></linearGradient></defs>
-                  <g stroke="#1a1a1a" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 0H600M0 44H600M0 88H600M0 132H600M0 176H600" vector-effect="non-scaling-stroke"/></g>
-                  <path id="chArea" fill="url(#ga)" opacity="0"/><path id="chLine" fill="none" stroke="#5EEB5B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle id="chDot" r="4" fill="#5EEB5B" opacity="0"/></svg>
-                <div class="xl"><span>8 a. m.</span><span>10</span><span>12 m.</span><span>2</span><span>4</span><span>6</span><span>8 p. m.</span></div></div>
+            <div class="pane"><h5>Ventas de la semana<span>todos los canales</span></h5>
+              <div class="big"><b data-to="14820" data-pre="$">$0</b><em>12% más que la semana pasada</em></div>
+              <div class="bars"><div class="goal" style="bottom:calc(22px + 178px*.8)"><span>Meta diaria $2,500</span></div><div class="b"><i style="height:62%"></i><small>Lun</small></div><div class="b"><i style="height:78%"></i><small>Mar</small></div><div class="b"><i style="height:55%"></i><small>Mié</small></div><div class="b"><i style="height:88%"></i><small>Jue</small></div><div class="b"><i style="height:100%"></i><small>Vie</small></div><div class="b"><i style="height:72%"></i><small>Sáb</small></div><div class="b t"><i style="height:84%"></i><small>Hoy</small></div></div>
             </div>
-            <div class="pane"><h5>Actividad<span>en vivo</span></h5>
-              <ul class="feed">
-                <li><i class="g"></i>Cita agendada por WhatsApp<time>10:32</time></li>
-                <li><i class="g"></i>Factura DTE sellada<time>10:31</time></li>
-                <li><i class="g"></i>Pedido web #1043 pagado<time>10:29</time></li>
-                <li><i></i>Café 1 lb bajo el mínimo<time>10:24</time></li>
-                <li><i class="g"></i>Cotización enviada<time>10:18</time></li>
-                <li><i></i>Respaldo cifrado completo<time>07:00</time></li>
-              </ul>
+            <div class="stack">
+              <div class="pane"><h5>Mensajes respondidos solos</h5>
+                <div class="ringp"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="#ecece7" stroke-width="8"/><circle id="ring" cx="37" cy="37" r="31" fill="none" stroke="#5EEB5B" stroke-width="8" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><div><b data-to="126">0</b><p>de 129 mensajes de hoy, sin que nadie del equipo tuviera que escribir.</p></div></div>
+              </div>
+              <div class="pane"><h5>Agenda de hoy<span>6 citas</span></h5>
+                <ul class="agenda"><li class="g"><time>9:00</time><span>Consulta · agendada por WhatsApp</span></li><li><time>10:30</time><span>Entrega del pedido #1043</span></li><li class="g"><time>2:00</time><span>Reunión con proveedor · recordada</span></li></ul>
+              </div>
             </div>
           </div>
-          <div class="pane autos"><h5>Automatizaciones<span>8 activas</span></h5><div class="grid"><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>WhatsApp</span><span class="val">Cita agendada · 10:30</span><span class="meta"><i></i>respondido en 4 s</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Facturación</span><span class="val">DTE 01-000231</span><span class="meta"><i></i>sellado por Hacienda</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5L8 3l5.5 2.5v5L8 13l-5.5-2.5z"/><path d="M2.5 5.5L8 8l5.5-2.5M8 8v5"/></svg>Inventario</span><span class="val">128 unidades</span><span class="meta"><i></i>hace 1 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h2l1.5 7h6.5l1.5-5H5"/><circle cx="6.5" cy="12.8" r=".8"/><circle cx="11" cy="12.8" r=".8"/></svg>Compras</span><span class="val">Pedido #482 enviado</span><span class="meta"><i></i>stock mínimo</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5l-11 4.5 4.5 2 2 4.5z"/><path d="M7 9l6.5-6.5"/></svg>Cotizaciones</span><span class="val">$1,240.00</span><span class="meta"><i></i>enviada en 3 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Agenda</span><span class="val">6 citas hoy</span><span class="meta"><i></i>avisos enviados</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7"/></svg>Accesos</span><span class="val">3 roles activos</span><span class="meta"><i></i>cifrado AES-256</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Reportes</span><span class="val">Resumen del día</span><span class="meta"><i></i>listo a las 7:00</span></div></div></div></div>
+          <div class="pane autos"><h5>Lo que se hizo solo hoy<span>8 automatizaciones activas</span></h5><div class="grid"><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>WhatsApp</span><span class="val">Cita agendada · 10:30</span><span class="meta"><i></i>respondido en 4 s</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Facturación</span><span class="val">DTE 01-000231</span><span class="meta"><i></i>sellado por Hacienda</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5L8 3l5.5 2.5v5L8 13l-5.5-2.5z"/><path d="M2.5 5.5L8 8l5.5-2.5M8 8v5"/></svg>Inventario</span><span class="val">128 unidades</span><span class="meta"><i></i>hace 1 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h2l1.5 7h6.5l1.5-5H5"/><circle cx="6.5" cy="12.8" r=".8"/><circle cx="11" cy="12.8" r=".8"/></svg>Compras</span><span class="val">Pedido #482 enviado</span><span class="meta"><i></i>stock mínimo</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5l-11 4.5 4.5 2 2 4.5z"/><path d="M7 9l6.5-6.5"/></svg>Cotizaciones</span><span class="val">$1,240.00</span><span class="meta"><i></i>enviada en 3 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Agenda</span><span class="val">6 citas hoy</span><span class="meta"><i></i>avisos enviados</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7"/></svg>Accesos</span><span class="val">3 roles activos</span><span class="meta"><i></i>cifrado AES-256</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Reportes</span><span class="val">Resumen del día</span><span class="meta"><i></i>listo a las 7:00</span></div></div></div></div>
         </div>
       </div>
       <div class="glare"></div>
-    </div></div></div>
-    <div class="base"><span></span></div>
+        </div></div>
+        <div class="lback"><img src="favicon.svg" alt=""></div>
+      </div>
+      <div class="deck"><div class="lip"><span></span></div></div>
+    </div>
+    <div class="shadow"></div>
   </div>
   <div class="cards" aria-hidden="true">
       <div class="card" data-k="wa"><div class="face chaos"><div class="c-wa"><span class="badge">12</span><i>¿Tienen disponible?</i><i>¿Hola??</i><i class="o">…</i></div></div></div>
@@ -798,27 +807,20 @@
   (function(){
     const stage=document.getElementById('heroStage'); if(!stage) return;
     const hero=stage.querySelector('.hero'), copy=stage.querySelector('.hero-copy'), cue=stage.querySelector('.scroll-cue');
-    const lap=stage.querySelector('.laptop'), lid=lap.querySelector('.lid'), scr=lap.querySelector('.screen'), app=lap.querySelector('.app');
+    const lap=stage.querySelector('.laptop'), rig=lap.querySelector('.rig'), lid=lap.querySelector('.lid'), scr=lap.querySelector('.screen'), app=lap.querySelector('.app');
     const slots=[...stage.querySelectorAll('.slot')], cards=[...stage.querySelectorAll('.card')];
     const A=document.getElementById('labelA'), B=document.getElementById('labelB');
     const navCta=document.getElementById('navCta');
     const kpis=[...app.querySelectorAll('[data-to]')];
-    const line=document.getElementById('chLine'), area=document.getElementById('chArea'), dot=document.getElementById('chDot');
+    const bars=[...app.querySelectorAll('.bars .b i')], ring=document.getElementById('ring');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, range=(v,a,b)=>clamp((v-a)/(b-a));
     const smooth=t=>t*t*(3-2*t), out=t=>1-(1-t)**3;
-    // Gráfica de ventas por hora (datos de ejemplo)
-    const data=[90,150,240,210,330,470,420,380,520,640,590,700,760], W0=600, H0=176;
-    const pts=data.map((v,k)=>[k*(W0/(data.length-1)), H0-(v/800)*H0]);
-    let d='M'+pts[0].join(' ');
-    for(let k=1;k<pts.length;k++){ const [x0,y0]=pts[k-1],[x1,y1]=pts[k], cx=(x0+x1)/2; d+=` C${cx} ${y0} ${cx} ${y1} ${x1} ${y1}`; }
-    line.setAttribute('d',d); area.setAttribute('d',d+` L${W0} ${H0} L0 ${H0} Z`);
-    const len=line.getTotalLength(); line.style.strokeDasharray=len; line.style.strokeDashoffset=len;
     const fmt=(v,dec,pre)=>(pre||'')+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
     // Ventanas (progreso 0–1 de la sección):
-    // 0.04–0.16 el texto de portada se va · 0.14–0.40 frase "todo por separado"
-    // 0.24–0.46 la laptop sube y se abre · 0.40–0.50 se enciende la pantalla
-    // 0.42–0.80 cada tarea vuela a su lugar · 0.50–0.82 cifras y gráfica · 0.82–0.92 frase final
+    // 0.04–0.16 el texto de portada se va · 0.12–0.29 frase "todo por separado"
+    // 0.27–0.36 aparece la laptop CERRADA (vista desde arriba) · 0.36–0.60 la tapa se abre y la cámara baja
+    // 0.44–0.54 se enciende la pantalla · 0.52–0.88 cada tarea vuela a su lugar · 0.86–0.94 frase final
     const D=[[12,26,-8],[87,24,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[31,19,12],[70,17,-6]];
     const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
     let geo=[], mobile=false, CW=230, CH=118;
@@ -839,23 +841,24 @@
       cue.style.opacity=String(1-range(p,0,0.06));
       A.style.opacity=String(out(range(p,0.12,0.19))*(1-range(p,0.24,0.29)));
       A.style.transform=`translate(-50%,calc(-50% + ${(1-range(p,0.12,0.22))*14}px))`;
-      // Laptop: sube, se abre y se enciende
-      const lo=smooth(range(p,0.30,0.50));
-      lap.style.opacity=String(range(p,0.26,0.31));
-      lap.style.transform=`translate(-50%,-50%) translate3d(0,${(1-lo)*4}vh,0) scale(${0.96+0.04*lo})`;
-      lid.style.transform=`rotateX(${(1-lo)*89}deg)`;
-      app.style.opacity=String(range(p,0.30,0.40));
-      // Cifras y gráfica
-      const g2=out(range(p,0.50,0.80));
+      // Laptop: aparece cerrada, la tapa se levanta y la cámara baja hasta quedar de frente
+      const lo=smooth(range(p,0.36,0.60)), cam=smooth(range(p,0.38,0.66));
+      lap.style.opacity=String(range(p,0.27,0.32));
+      lap.style.transform=`translate(-50%,-50%) translate3d(0,${(1-cam)*-(mobile?14:27)}vh,0) scale(${0.74+0.26*cam})`;
+      rig.style.transform=`rotateX(${-36*(1-cam)}deg)`;
+      lid.style.transform=`rotateX(${-90*(1-lo)}deg)`;
+      app.style.opacity=String(range(p,0.44,0.54));
+      // Cifras, barras y anillo
+      const g2=out(range(p,0.54,0.86));
       kpis.forEach(k=>{ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.textContent=fmt(to*g2,dec,k.dataset.pre); });
-      line.style.strokeDashoffset=String(len*(1-g2)); area.setAttribute('opacity',String(g2));
-      if(g2>0.02){ const pt=line.getPointAtLength(len*g2); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y); dot.setAttribute('opacity','1'); } else dot.setAttribute('opacity','0');
-      B.style.opacity=String(out(range(p,0.82,0.92)));
-      B.style.transform=`translate(-50%,${(1-range(p,0.82,0.94))*14}px)`;
+      bars.forEach((el,i)=>{ el.style.transform=`scaleY(${out(range(g2,i*0.06,0.55+i*0.06)).toFixed(3)})`; });
+      if(ring) ring.style.strokeDashoffset=String(194.8*(1-0.977*g2));
+      B.style.opacity=String(out(range(p,0.86,0.94)));
+      B.style.transform=`translate(-50%,${(1-range(p,0.86,0.96))*14}px)`;
       const pos=mobile?M:D, dim=lerp(0.45,1,range(p,0.04,0.16));
       cards.forEach((c,i)=>{
         const g=geo[i]; if(!g) return;
-        const t=smooth(range(p,0.42+i*0.022,0.64+i*0.022));
+        const t=smooth(range(p,0.52+i*0.02,0.74+i*0.02));
         const [px,py,rot]=pos[i]; const s0=mobile?0.82:1;
         const drift=(1-t)*(reduced?0:1);
         const dx=Math.sin(time/1400+i*1.7)*6*drift, dy=Math.cos(time/1700+i*2.3)*6*drift;
