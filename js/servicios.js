@@ -8,6 +8,8 @@
   const capEls = [...caps.querySelectorAll('.cap')];
   const progB = [...caps.querySelectorAll('.svc-prog b')];
   const head = caps.querySelector('.svc-head');
+  const box = caps.querySelector('.caps');
+  let PH = null; // medidas del texto en celular (con el teléfono)
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const range = (v, a, b) => clamp((v - a) / (b - a));
@@ -18,7 +20,7 @@
 
   // escribe en el DOM solo si el valor cambió
   const memo = new WeakMap();
-  function css(el, prop, v) { let m = memo.get(el); if (!m) memo.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; el.style[prop] = v; } }
+  function css(el, prop, v) { let m = memo.get(el); if (!m) memo.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; if (prop.charCodeAt(0) === 45) el.style.setProperty(prop, v); else el.style[prop] = v; } }
   function txt(el, v) { let m = memo.get(el); if (!m) memo.set(el, m = {}); if (m.$t !== v) { m.$t = v; el.textContent = v; } }
   function cls(el, c, on) { if (el.classList.contains(c) !== on) el.classList.toggle(c, on); }
   function attr(el, a, v) { let m = memo.get(el); if (!m) memo.set(el, m = {}); if (m['@' + a] !== v) { m['@' + a] = v; el.setAttribute(a, v); } }
@@ -197,19 +199,36 @@
 
   window.Svc = {
     slide, GAP,
+    capH: 0, capVis: 0,
+    // en celular (con el teléfono) el texto va abajo: mide cuánto ocupa cada servicio con y sin su descripción
+    layout(tel) {
+      PH = null;
+      capEls.forEach(ce => { ce.style.height = ''; ce.style.removeProperty('--cf'); ce.classList.remove('clp'); memo.delete(ce); });
+      memo.delete(box);
+      box.style.height = '';
+      if (!tel) return;
+      const He = capEls.map(ce => ce.offsetHeight);
+      const Hc = capEls.map(ce => { const h = ce.querySelector('h3'); return h ? h.offsetTop + h.offsetHeight + 2 : ce.offsetHeight; });
+      const pr = caps.querySelector('.svc-prog'), cs = getComputedStyle(caps);
+      const progH = pr ? pr.offsetHeight + (parseFloat(getComputedStyle(pr).marginBottom) || 0) : 0;
+      PH = { He, Hc, progH, bottom: parseFloat(cs.bottom) || 16 };
+    },
     render(s, t) {
+      const tel = !!PH && window.Tel && window.Tel.active();
       // encabezado de la sección
       const hIn = smooth(range(s, 0.3, 0.55)); // entra cuando la laptop ya dejó libre la columna
       css(caps, 'opacity', hIn.toFixed(3));
       cls(caps, 'on', hIn > 0.5);
       appear(head, out(hIn), 18);
+      const hNow = [];
       for (let i = 0; i < 5; i++) {
         const u = s - (0.5 + i);
         // pantalla: cambia como los escritorios de una Mac, la nueva entra por la derecha y empuja a la anterior
-        const kin = i === 0 ? slide(s) : smooth(range(u, -0.12, 0.08));
-        const kout = i === 4 ? 0 : smooth(range(u, 0.88, 1.08));
-        const on = kin > 0.001 && kout < 0.999, sv = svs[i];
+        const sv = tel ? null : svs[i];
         if (sv) {
+          const kin = i === 0 ? slide(s) : smooth(range(u, -0.12, 0.08));
+          const kout = i === 4 ? 0 : smooth(range(u, 0.88, 1.08));
+          const on = kin > 0.001 && kout < 0.999;
           css(sv, 'visibility', on ? 'visible' : 'hidden'); css(sv, 'opacity', on ? '1' : '0');
           const q = range(u, 0.06, 0.8);
           let tf = `translateX(${(((1 - kin) - kout) * GAP).toFixed(2)}%)`;
@@ -223,8 +242,20 @@
         if (ce) {
           css(ce, 'opacity', co.toFixed(3)); cls(ce, 'on', co > 0.5); // las ocultas siguen en el árbol de accesibilidad
           css(ce, 'transform', `translateY(${((1 - out(cIn)) * 22 - cOut * 22).toFixed(1)}px)`);
+          if (tel) {
+            // con el teléfono: después de leerlo, el texto se recoge (queda el título) y el teléfono gana espacio para la demo
+            const cf = smooth(range(u, 0.4, 0.5)), h = PH.He[i] + (PH.Hc[i] - PH.He[i]) * cf;
+            css(ce, 'height', h.toFixed(1) + 'px'); css(ce, '--cf', cf.toFixed(3)); cls(ce, 'clp', cf > 0.5);
+            hNow[i] = h;
+          }
         }
         if (progB[i]) css(progB[i], 'transform', `scaleX(${range(u, 0, i === 4 ? 0.9 : 1).toFixed(3)})`);
+      }
+      if (tel) {
+        const i0 = clamp(Math.floor(s - 0.5), 0, 4), tt = i0 < 4 ? smooth(range(s - (0.5 + i0), 0.86, 1.1)) : 0;
+        const ch = i0 < 4 ? hNow[i0] + (hNow[i0 + 1] - hNow[i0]) * tt : hNow[4];
+        css(box, 'height', ch.toFixed(1) + 'px');
+        this.capH = PH.bottom + PH.progH + ch; this.capVis = hIn;
       }
     },
   };

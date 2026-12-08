@@ -17,7 +17,11 @@ function fallback() {
 }
 
 if (host && screenEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  try { init(); } catch (e) { console.warn('lap3d', e); fallback(); }
+  // en celular se usa el teléfono (js/telefono.js): la laptop solo se arma si la pantalla se hace ancha
+  const phone = matchMedia('(max-width:760px)');
+  const start = () => { try { init(); } catch (e) { console.warn('lap3d', e); fallback(); } };
+  if (!phone.matches) start();
+  else { const once = () => { if (!phone.matches) { phone.removeEventListener('change', once); start(); } }; phone.addEventListener('change', once); }
 }
 
 function init() {
