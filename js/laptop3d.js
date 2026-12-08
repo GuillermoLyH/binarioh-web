@@ -1,6 +1,6 @@
 // Laptop 3D de la portada: cuerpo en WebGL (three.js) + pantalla en HTML real (CSS3D),
 // con la misma cámara para que la pantalla gire pegada a la tapa.
-// La animación la controla el script de la portada con window.Lap3D.pose(abrir, camara).
+// La animación la controla el script de la portada con window.Lap3D.pose(abrir, camara, acercar, aLado).
 import * as THREE from '../vendor/three/three.module.min.js';
 import { CSS3DRenderer, CSS3DObject } from '../vendor/three/CSS3DRenderer.js';
 import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js';
@@ -50,7 +50,7 @@ function init() {
   // ---- Materiales ----
   const alu = new THREE.MeshPhysicalMaterial({ color: 0x5b5e66, metalness: 1, roughness: 0.34, clearcoat: 0.25, clearcoatRoughness: 0.4 });
   const aluDark = new THREE.MeshPhysicalMaterial({ color: 0x3c3f45, metalness: 1, roughness: 0.42 });
-  const glass = new THREE.MeshPhysicalMaterial({ color: 0x030304, metalness: 0, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05 });
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x030304, metalness: 0, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
   const keyMat = new THREE.MeshStandardMaterial({ color: 0x0d0d0f, metalness: 0.1, roughness: 0.62 });
   const wellMat = new THREE.MeshStandardMaterial({ color: 0x1a1b1e, metalness: 0.5, roughness: 0.55 });
   const padMat = new THREE.MeshPhysicalMaterial({ color: 0x4a4d54, metalness: 1, roughness: 0.18, clearcoat: 0.6 });
@@ -149,9 +149,12 @@ function init() {
   }
   // distancia para que un ancho (cm) ocupe px en pantalla
   const distFor = (cm, px) => cm * ch / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * px);
-  let cur = { lo: 0, cam: 0, zm: 0 };
-  function apply(lo, cam, zm = 0) {
-    const tilt = TILT * (1 - zm); // al acercarse, la tapa queda recta para ver la pantalla de frente
+  let cur = { lo: 0, cam: 0, zm: 0, sd: 0 };
+  // pose "a un lado" (servicios): centro y ancho de la laptop en px dentro de la portada, y cámara un poco elevada
+  let side = { cx: 0, cy: 0, w: 600, el: 8 };
+  function apply(lo, cam, zm = 0, sd = 0) {
+    // al acercarse, la tapa queda recta para ver la pantalla de frente; a un lado vuelve a su inclinación natural
+    const tilt = TILT * lerp(1 - zm, 1, sd);
     const a = -lo * (Math.PI / 2 + tilt);
     lid.rotation.x = a;
     cssLid.position.copy(lid.position); cssLid.rotation.x = a;
@@ -172,8 +175,14 @@ function init() {
     // cámara baja (a la altura de la base) y mirando recto: la pantalla se ve de frente y la base como una línea fina
     const pZ = new THREE.Vector3(0, TB + 1.6, ctr.z + dZ), tZ = new THREE.Vector3(0, TB + 1.6, ctr.z);
     const pos = new THREE.Vector3().lerpVectors(pC, pO, cam), tgt = new THREE.Vector3().lerpVectors(tC, tO, cam);
-    camera.position.lerpVectors(pos, pZ, zm);
-    camera.lookAt(tgt.lerp(tZ, zm));
+    // a un lado: la laptop completa, más pequeña, vista un poco desde arriba para que se vea el teclado
+    const elS = THREE.MathUtils.degToRad(side.el), dS = distFor(W, side.w);
+    const pS = new THREE.Vector3(0, ctr.y + dS * Math.sin(elS), ctr.z + dS * Math.cos(elS));
+    camera.position.lerpVectors(pos, pZ, zm).lerp(pS, sd);
+    camera.lookAt(tgt.lerp(tZ, zm).lerp(ctr, sd));
+    // planos de corte ajustados a la distancia: evita rayas (z-fighting) entre el vidrio y la tapa cuando la cámara está lejos
+    const cd = camera.position.distanceTo(ctr);
+    camera.near = Math.max(1, cd - 60); camera.far = cd + 80;
     camera.clearViewOffset(); camera.updateMatrixWorld();
     // encuadre: el centro vertical de la laptop (de la tapa al frente de la base) cae en el centro del espacio libre;
     // al acercar, manda el centro de la pantalla
@@ -181,12 +190,12 @@ function init() {
     const ys = [new THREE.Vector3(0, 0, DL).applyMatrix4(lid.matrixWorld), new THREE.Vector3(0, 0, D / 2),
       new THREE.Vector3(0, TB, D / 2), new THREE.Vector3(0, 0, -D / 2)].map(v => v.project(camera).y);
     const bodyY = (Math.max(...ys) + Math.min(...ys)) / 2, scrY = ctr.clone().project(camera).y;
-    const focus = { y: lerp(bodyY, scrY, zm) };
+    const focus = { y: lerp(lerp(bodyY, scrY, zm), bodyY, sd) };
     const freeTop = lerp(mobile ? 70 : 60, mobile ? topR * 0.6 : topR, cam);
     const want0 = freeTop + (vh - freeTop) / 2;
-    const want = lerp(want0, navH + (vh - navH) / 2 + (mobile ? -40 : 0), zm); // px desde arriba
+    const want = lerp(lerp(want0, navH + (vh - navH) / 2 + (mobile ? -40 : 0), zm), side.cy, sd); // px desde arriba
     const fy = (1 - focus.y) / 2 * ch;
-    camera.setViewOffset(vw, ch, 0, fy - want, vw, ch);
+    camera.setViewOffset(vw, ch, (vw / 2 - side.cx) * sd, fy - want, vw, ch);
     camera.updateMatrixWorld();
     // la pantalla HTML solo se ve cuando mira hacia la cámara (CSS3D no respeta bien backface-visibility)
     cssScene.updateMatrixWorld(true);
@@ -196,20 +205,22 @@ function init() {
     screenEl.style.visibility = facing ? '' : 'hidden';
   }
   function draw(force) {
-    const k = cur.lo.toFixed(4) + cur.cam.toFixed(4) + cur.zm.toFixed(4) + vw + 'x' + vh + 'x' + ch;
+    const k = cur.lo.toFixed(4) + cur.cam.toFixed(4) + cur.zm.toFixed(4) + cur.sd.toFixed(4) + vw + 'x' + vh + 'x' + ch;
     if (!force && k === last) return; last = k;
-    apply(cur.lo, cur.cam, cur.zm);
+    apply(cur.lo, cur.cam, cur.zm, cur.sd);
     renderer.render(scene, camera); css.render(cssScene, camera);
   }
   size();
   addEventListener('resize', () => { size(); draw(true); });
 
   window.Lap3D = {
-    pose(lo, cam, zm = 0) { cur.lo = lo; cur.cam = cam; cur.zm = zm; draw(false); },
+    pose(lo, cam, zm = 0, sd = 0) { cur.lo = lo; cur.cam = cam; cur.zm = zm; cur.sd = sd; draw(false); },
+    // dónde va la laptop cuando se pone a un lado (la portada lo calcula junto con el texto de servicios)
+    setSide(o) { side = Object.assign({}, side, o); last = ''; draw(true); },
     // mide algo (los huecos del panel) con la laptop abierta y la pantalla ya acercada
     measureOpen(fn) {
       if (host.clientWidth !== vw || host.clientHeight !== ch) size();
-      apply(1, 1, 1); css.render(cssScene, camera);
+      apply(1, 1, 1, 0); css.render(cssScene, camera);
       const out = fn();
       last = ''; draw(true);
       return out;
