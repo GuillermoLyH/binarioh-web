@@ -12,14 +12,14 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: listado tipo "vitrina" (fila de tarjetas grandes que se desliza) + página de cada caso con héroe centrado, demo en ventana y celdas con bordes de 1px */
 :root{
   --bg:#000; --s1:#0a0a0a; --s2:#111; --s3:#171717; --line:#1f1f1f; --line2:#2e2e2e;
-  --fg:#ededed; --muted:#a1a1a1; --dim:#6b6b6b; --green:#5EEB5B; --green-dim:rgba(94,235,91,.12);
+  --fg:#ededed; --muted:#a1a1a1; --dim:#8a8a8a; --green:#5EEB5B; --green-dim:rgba(94,235,91,.12);
   --warn:#f5a524; --bad:#f2555a; --wa:#0b141a; --wa-in:#202c33; --wa-out:#005c4b;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -28,7 +28,9 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 h1,h2,h3{text-wrap:balance;margin:0}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{font-size:13px;font-weight:500;color:var(--muted)}
+::selection{background:var(--green);color:#000}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
 .eyebrow.g{color:var(--green)}
 .btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid transparent;cursor:pointer}
 .btn.w{background:var(--fg);color:#000}
@@ -64,7 +66,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .v-phone i.o{background:var(--wa-out);align-self:flex-end;width:60%}
 .v-doc{width:58%;height:82%;background:#f4f4f1;border-radius:14px 14px 0 0;padding:20px 18px;display:flex;flex-direction:column;gap:8px}
 .v-doc i{height:7px;border-radius:4px;background:#d5d5d0}
-.v-doc .stamp{margin-top:auto;margin-bottom:20px;align-self:flex-start;font-family:var(--mono);font-size:10px;color:#177a17;background:#e1f5e1;border-radius:6px;padding:5px 8px}
+.v-doc .stamp{margin-top:auto;margin-bottom:20px;align-self:flex-start;font-size:11px;font-weight:600;color:#146614;background:#e1f5e1;border-radius:6px;padding:5px 8px}
 .v-dash{width:84%;height:72%;background:var(--s1);border:1px solid var(--line2);border-bottom:0;border-radius:16px 16px 0 0;padding:16px;display:flex;flex-direction:column;gap:10px}
 .v-dash .bars{display:flex;align-items:flex-end;gap:8px;height:90px}
 .v-dash .bars i{flex:1;background:#2a2a2a;border-radius:4px 4px 0 0}
@@ -82,10 +84,10 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .back{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:14px;margin-top:24px}
 .back:hover{color:var(--fg)}
 .hero{position:relative;text-align:center;padding-block:72px 64px;display:flex;flex-direction:column;align-items:center;gap:20px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 60% 70% at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 40%,#000 30%,transparent 75%);pointer-events:none}
-.hero::after{content:"";position:absolute;left:50%;top:-10%;width:640px;height:420px;max-width:100%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(94,235,91,.13),transparent);pointer-events:none}
+
+
 .hero>*{position:relative;z-index:1}
-.hero h1{font-size:clamp(40px,7vw,80px);line-height:1;letter-spacing:-.045em;font-weight:700;max-width:14ch;background:linear-gradient(180deg,#fff 30%,#8a8a8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(40px,7vw,80px);line-height:1;letter-spacing:-.045em;font-weight:700;max-width:14ch;color:#fff}
 .hero p{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:52ch;margin:0}
 .hero .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .blk{padding-block:56px}
@@ -97,7 +99,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .cells.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cells.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cell{background:var(--bg);padding:26px 24px;display:flex;flex-direction:column;gap:8px}
-.cell h4{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.cell h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .cell p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
 .cell .ic{width:32px;height:32px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:6px}
 .cell .ic svg{width:16px;height:16px}
@@ -112,7 +114,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .stack span{font-family:var(--mono);font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:4px 12px;color:var(--muted)}
 
 /* ventana de demo */
-.window{border:1px solid var(--line2);border-radius:14px;background:var(--s1);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.02),0 40px 80px -30px rgba(94,235,91,.12)}
+.window{border:1px solid var(--line2);border-radius:14px;background:var(--s1);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.02),0 40px 80px -30px rgba(0,0,0,.8)}
 .window .chrome{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0c0c0c}
 .window .chrome i{width:11px;height:11px;border-radius:50%;background:#2a2a2a}
 .window .chrome span{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--dim)}
@@ -146,7 +148,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 @keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
 @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
 .agenda{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;height:420px;overflow:hidden}
-.agenda h5{margin:0 0 4px;font-size:12px;color:var(--muted);font-weight:500;font-family:var(--mono);display:flex;justify-content:space-between}
+.agenda .h5{margin:0 0 4px;font-size:12px;color:var(--muted);font-weight:500;font-family:var(--mono);display:flex;justify-content:space-between}
 .slot{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;transition:background .4s,border-color .4s}
 .slot time{font-family:var(--mono);font-size:12px;color:var(--muted);width:44px;flex:none}
 .slot .st{margin-left:auto;font-size:11px;border-radius:999px;padding:2px 8px;background:var(--s3);color:var(--muted);white-space:nowrap}
@@ -156,7 +158,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 /* factura */
 .pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.panel h5{margin:0;font-size:12px;color:var(--muted);font-weight:500;font-family:var(--mono)}
+.panel .h5{margin:0;font-size:12px;color:var(--muted);font-weight:500;font-family:var(--mono)}
 .prods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .prod{text-align:left;background:var(--s2);border:1px solid var(--line2);border-radius:10px;padding:9px 10px;color:var(--fg);cursor:pointer;font-size:13px}
 .prod:hover{border-color:#555}
@@ -254,7 +256,7 @@ tr.flash td{animation:fl 1.2s ease}
 .paybtn{font:inherit;font-weight:600;font-size:14px;border:0;border-radius:999px;background:#111;color:#fff;padding:11px;cursor:pointer}
 .paybtn:disabled{background:#d6d6d6;color:#888;cursor:default}
 .dash{display:flex;flex-direction:column;gap:12px;min-width:0}
-.dash .panel h5{display:flex;justify-content:space-between}
+.dash .panel .h5{display:flex;justify-content:space-between}
 .dash2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px}
 .hours{display:flex;align-items:flex-end;gap:6px;height:110px}
 .hours div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
@@ -324,12 +326,13 @@ table.perm td{font-size:13px}
 .topnav img{height:22px;display:block}
 .topnav .r{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted)}
 .topnav .r a:hover{color:var(--fg)}
+.topnav .r a.btn:hover{color:#000;background:#7cf27a}
 .topnav .r .btn{height:36px;padding:0 16px;font-size:13.5px;background:var(--green);color:#000;font-weight:600}
 @media (max-width:620px){.topnav .r .hide{display:none}}
 </style>
 </head>
 <body>
-<nav class="topnav"><div class="wrap"><a href="/" aria-label="Inicio"><img src="logo-binarioh.png" alt="Binarioh"></a><div class="r"><a class="hide" href="/#servicios">Servicios</a><a class="hide" href="#">Casos</a><a class="btn" href="/#contacto">Cotización sin costo</a></div></div></nav>
+<nav class="topnav"><div class="wrap"><a href="/" aria-label="Inicio"><img src="logo-binarioh.png" alt="Binarioh"></a><div class="r"><a class="hide" href="/#servicios">Servicios</a><a class="hide" href="#lista">Casos</a><a class="btn" href="/#contacto">Cotización sin costo</a></div></div></nav>
 
 
 <!-- ================= LISTADO ================= -->
@@ -345,7 +348,7 @@ table.perm td{font-size:13px}
     </a>
     <a class="tile" href="#facturacion">
       <div class="txt"><span class="eyebrow g">Facturación electrónica</span><h3>Del talonario a la factura electrónica</h3><p>Facturar desde la caja, conectado al inventario.</p></div>
-      <div class="vis"><div class="v-doc"><i style="width:55%"></i><i></i><i style="width:80%"></i><i></i><i style="width:65%"></i><span class="stamp">SELLO HACIENDA ✓</span></div></div><span class="go">›</span>
+      <div class="vis"><div class="v-doc"><i style="width:55%"></i><i></i><i style="width:80%"></i><i></i><i style="width:65%"></i><span class="stamp">Sellada por Hacienda</span></div></div><span class="go">›</span>
     </a>
     <a class="tile" href="#tienda">
       <div class="txt"><span class="eyebrow g">Sistemas</span><h3>Tienda en línea con ventas en tiempo real</h3><p>Vende las 24 horas y mira cada venta en un solo panel.</p></div>
@@ -376,9 +379,9 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">El problema</span><h2>Un WhatsApp que nunca para</h2><p>En una clínica o consultorio, los mensajes llegan todo el día y también de noche.</p></div>
     <div class="cells c3">
-      <div class="cell"><h4>Mensajes sin responder</h4><p>Quien escribe y no recibe respuesta, busca otra opción.</p></div>
-      <div class="cell"><h4>Citas olvidadas</h4><p>Sin recordatorio, algunos pacientes simplemente no llegan.</p></div>
-      <div class="cell"><h4>Recepción saturada</h4><p>Contestar el teléfono le quita tiempo a la atención en persona.</p></div>
+      <div class="cell"><h3>Mensajes sin responder</h3><p>Quien escribe y no recibe respuesta, busca otra opción.</p></div>
+      <div class="cell"><h3>Citas olvidadas</h3><p>Sin recordatorio, algunos pacientes simplemente no llegan.</p></div>
+      <div class="cell"><h3>Recepción saturada</h3><p>Contestar el teléfono le quita tiempo a la atención en persona.</p></div>
     </div>
   </section>
 
@@ -396,7 +399,7 @@ table.perm td{font-size:13px}
         </div>
         <div class="split">
           <div class="phone"><div class="phone-top"><span class="av">TC</span><div>Tu clínica<small>Asistente virtual · en línea</small></div></div><div class="msgs" id="clin-msgs"><div class="m sys">Hoy</div></div></div>
-          <div class="agenda" id="clin-agenda"><h5><span>Agenda · jueves</span><span>Consultorio 1</span></h5></div>
+          <div class="agenda" id="clin-agenda"><div class="h5"><span>Agenda · jueves</span><span>Consultorio 1</span></div></div>
         </div>
       </div>
     </div>
@@ -405,10 +408,10 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>De la pregunta a la cita</h2></div>
     <div class="cells c4">
-      <div class="cell"><span class="num">01</span><h4>El cliente escribe</h4><p>Al mismo número de WhatsApp de siempre.</p></div>
-      <div class="cell"><span class="num">02</span><h4>El asistente responde</h4><p>Precios, horarios, ubicación y preguntas frecuentes.</p></div>
-      <div class="cell"><span class="num">03</span><h4>Agenda la cita</h4><p>Solo en horarios libres de tu calendario.</p></div>
-      <div class="cell"><span class="num">04</span><h4>Recuerda y confirma</h4><p>Un día antes; si cancela, el espacio se libera.</p></div>
+      <div class="cell"><span class="num">01</span><h3>El cliente escribe</h3><p>Al mismo número de WhatsApp de siempre.</p></div>
+      <div class="cell"><span class="num">02</span><h3>El asistente responde</h3><p>Precios, horarios, ubicación y preguntas frecuentes.</p></div>
+      <div class="cell"><span class="num">03</span><h3>Agenda la cita</h3><p>Solo en horarios libres de tu calendario.</p></div>
+      <div class="cell"><span class="num">04</span><h3>Recuerda y confirma</h3><p>Un día antes; si cancela, el espacio se libera.</p></div>
     </div>
   </section>
 
@@ -434,9 +437,9 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">El problema</span><h2>Llega la notificación de Hacienda</h2><p>Un comercio que factura con talonario debe pasar a documentos tributarios electrónicos (DTE).</p></div>
     <div class="cells c3">
-      <div class="cell"><h4>No saber por dónde empezar</h4><p>Credenciales, firma electrónica, pruebas y el sistema correcto.</p></div>
-      <div class="cell"><h4>Doble registro</h4><p>Cada venta se anota en la factura y otra vez en el inventario.</p></div>
-      <div class="cell"><h4>Riesgo de multas</h4><p>No cumplir a tiempo trae sanciones.</p></div>
+      <div class="cell"><h3>No saber por dónde empezar</h3><p>Credenciales, firma electrónica, pruebas y el sistema correcto.</p></div>
+      <div class="cell"><h3>Doble registro</h3><p>Cada venta se anota en la factura y otra vez en el inventario.</p></div>
+      <div class="cell"><h3>Riesgo de multas</h3><p>No cumplir a tiempo trae sanciones.</p></div>
     </div>
   </section>
 
@@ -447,14 +450,14 @@ table.perm td{font-size:13px}
       <div class="inner">
         <span class="hint">Agrega productos y emite la factura:</span>
         <div class="pos">
-          <div class="panel"><h5>Productos</h5><div class="prods" id="fer-prods"></div>
+          <div class="panel"><div class="h5">Productos</div><div class="prods" id="fer-prods"></div>
             <div class="seg" id="fer-type"><button class="on" data-t="FAC">Consumidor final</button><button data-t="CCF">Crédito fiscal</button></div></div>
-          <div class="panel"><h5>Venta actual</h5><div class="lines" id="fer-lines"></div><div class="tot" id="fer-tot"></div>
+          <div class="panel"><div class="h5">Venta actual</div><div class="lines" id="fer-lines"></div><div class="tot" id="fer-tot"></div>
             <button class="btn w" id="fer-go" style="justify-content:center">Emitir factura electrónica</button></div>
         </div>
         <div class="pos">
           <div class="dte" id="fer-dte"></div>
-          <div class="panel" id="fer-pipe-wrap" style="display:none"><h5>Lo que pasa al facturar</h5><div class="pipeline" id="fer-pipe"></div></div>
+          <div class="panel" id="fer-pipe-wrap" style="display:none"><div class="h5">Lo que pasa al facturar</div><div class="pipeline" id="fer-pipe"></div></div>
         </div>
       </div>
     </div>
@@ -463,10 +466,10 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>Nosotros hacemos el trámite</h2></div>
     <div class="cells c4">
-      <div class="cell"><span class="num">01</span><h4>Diagnóstico</h4><p>Volumen de facturas y sistema ideal.</p></div>
-      <div class="cell"><span class="num">02</span><h4>Trámites y firma</h4><p>Credenciales, firma electrónica y pruebas.</p></div>
-      <div class="cell"><span class="num">03</span><h4>Conexión</h4><p>Con tu inventario o punto de venta.</p></div>
-      <div class="cell"><span class="num">04</span><h4>Capacitación</h4><p>Tu equipo listo para facturar y anular.</p></div>
+      <div class="cell"><span class="num">01</span><h3>Diagnóstico</h3><p>Volumen de facturas y sistema ideal.</p></div>
+      <div class="cell"><span class="num">02</span><h3>Trámites y firma</h3><p>Credenciales, firma electrónica y pruebas.</p></div>
+      <div class="cell"><span class="num">03</span><h3>Conexión</h3><p>Con tu inventario o punto de venta.</p></div>
+      <div class="cell"><span class="num">04</span><h3>Capacitación</h3><p>Tu equipo listo para facturar y anular.</p></div>
     </div>
   </section>
 
@@ -492,9 +495,9 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">El problema</span><h2>Vendes por todos lados, pero no sabes cuánto</h2><p>Las ventas llegan por redes, WhatsApp y el local, y cada canal se anota en un lugar distinto.</p></div>
     <div class="cells c3">
-      <div class="cell"><h4>Ventas solo en horario</h4><p>Si no hay alguien contestando, el cliente no puede comprar.</p></div>
-      <div class="cell"><h4>Números al final del mes</h4><p>Saber cuánto se vendió toma horas de juntar cuadernos y chats.</p></div>
-      <div class="cell"><h4>Decisiones a ciegas</h4><p>No se sabe qué producto, canal u hora vende más.</p></div>
+      <div class="cell"><h3>Ventas solo en horario</h3><p>Si no hay alguien contestando, el cliente no puede comprar.</p></div>
+      <div class="cell"><h3>Números al final del mes</h3><p>Saber cuánto se vendió toma horas de juntar cuadernos y chats.</p></div>
+      <div class="cell"><h3>Decisiones a ciegas</h3><p>No se sabe qué producto, canal u hora vende más.</p></div>
     </div>
   </section>
 
@@ -512,10 +515,10 @@ table.perm td{font-size:13px}
           </div>
           <div class="dash">
             <div class="inv-top" id="st-kpis"></div>
-            <div class="panel"><h5><span>Ventas por hora · hoy</span></h5><div class="hours" id="st-hours"></div></div>
+            <div class="panel"><div class="h5"><span>Ventas por hora · hoy</span></div><div class="hours" id="st-hours"></div></div>
             <div class="dash2">
-              <div class="panel"><h5>Por canal</h5><div class="chans" id="st-chans"></div></div>
-              <div class="panel"><h5>Últimos pedidos</h5><div class="feed" id="st-feed"></div></div>
+              <div class="panel"><div class="h5">Por canal</div><div class="chans" id="st-chans"></div></div>
+              <div class="panel"><div class="h5">Últimos pedidos</div><div class="feed" id="st-feed"></div></div>
             </div>
             <div class="chips"><button class="chip" id="st-local">+ Venta en el local</button><button class="chip" id="st-wa">+ Pedido por WhatsApp</button></div>
             <div class="log" id="st-log"></div>
@@ -528,10 +531,10 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>De la vitrina al reporte</h2></div>
     <div class="cells c4">
-      <div class="cell"><span class="num">01</span><h4>Tienda en línea</h4><p>Catálogo, carrito y pagos con tarjeta o transferencia.</p></div>
-      <div class="cell"><span class="num">02</span><h4>Todos los canales</h4><p>Web, WhatsApp y local registran en el mismo sistema.</p></div>
-      <div class="cell"><span class="num">03</span><h4>Inventario conectado</h4><p>Cada venta descuenta existencia y avisa al llegar al mínimo.</p></div>
-      <div class="cell"><span class="num">04</span><h4>Panel de ventas</h4><p>Por producto, canal, vendedor y hora, desde el celular.</p></div>
+      <div class="cell"><span class="num">01</span><h3>Tienda en línea</h3><p>Catálogo, carrito y pagos con tarjeta o transferencia.</p></div>
+      <div class="cell"><span class="num">02</span><h3>Todos los canales</h3><p>Web, WhatsApp y local registran en el mismo sistema.</p></div>
+      <div class="cell"><span class="num">03</span><h3>Inventario conectado</h3><p>Cada venta descuenta existencia y avisa al llegar al mínimo.</p></div>
+      <div class="cell"><span class="num">04</span><h3>Panel de ventas</h3><p>Por producto, canal, vendedor y hora, desde el celular.</p></div>
     </div>
   </section>
 
@@ -557,9 +560,9 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">El problema</span><h2>Mucho texto, poco tiempo</h2><p>En una oficina, buena parte del día se va en redactar, resumir y revisar documentos.</p></div>
     <div class="cells c3">
-      <div class="cell"><h4>Tareas lentas</h4><p>Correos, resúmenes y propuestas hechos desde cero.</p></div>
-      <div class="cell"><h4>Uso sin reglas</h4><p>Información sensible pegada en herramientas de IA.</p></div>
-      <div class="cell"><h4>Conocimiento aislado</h4><p>Lo que uno descubre no le sirve al resto del equipo.</p></div>
+      <div class="cell"><h3>Tareas lentas</h3><p>Correos, resúmenes y propuestas hechos desde cero.</p></div>
+      <div class="cell"><h3>Uso sin reglas</h3><p>Información sensible pegada en herramientas de IA.</p></div>
+      <div class="cell"><h3>Conocimiento aislado</h3><p>Lo que uno descubre no le sirve al resto del equipo.</p></div>
     </div>
   </section>
 
@@ -574,10 +577,10 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>De la curiosidad al hábito</h2></div>
     <div class="cells c4">
-      <div class="cell"><span class="num">01</span><h4>Diagnóstico</h4><p>Qué tareas consumen más tiempo.</p></div>
-      <div class="cell"><span class="num">02</span><h4>Taller práctico</h4><p>Cada persona resuelve tareas reales.</p></div>
-      <div class="cell"><span class="num">03</span><h4>Biblioteca y política</h4><p>Prompts compartidos y reglas claras.</p></div>
-      <div class="cell"><span class="num">04</span><h4>Acompañamiento</h4><p>Dudas resueltas después del taller.</p></div>
+      <div class="cell"><span class="num">01</span><h3>Diagnóstico</h3><p>Qué tareas consumen más tiempo.</p></div>
+      <div class="cell"><span class="num">02</span><h3>Taller práctico</h3><p>Cada persona resuelve tareas reales.</p></div>
+      <div class="cell"><span class="num">03</span><h3>Biblioteca y política</h3><p>Prompts compartidos y reglas claras.</p></div>
+      <div class="cell"><span class="num">04</span><h3>Acompañamiento</h3><p>Dudas resueltas después del taller.</p></div>
     </div>
   </section>
 
@@ -603,9 +606,9 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">El problema</span><h2>Una sola falla expone todo</h2><p>Muchos sistemas guardan datos de clientes, facturas y planillas sin las protecciones básicas.</p></div>
     <div class="cells c3">
-      <div class="cell"><h4>Todos ven todo</h4><p>Un mismo usuario de base de datos para todo el sistema y todo el personal.</p></div>
-      <div class="cell"><h4>Datos en texto plano</h4><p>Si alguien copia la base de datos o un respaldo, puede leerlo todo.</p></div>
-      <div class="cell"><h4>Servidores expuestos</h4><p>Puertos abiertos, contraseñas débiles y sin actualizaciones de seguridad.</p></div>
+      <div class="cell"><h3>Todos ven todo</h3><p>Un mismo usuario de base de datos para todo el sistema y todo el personal.</p></div>
+      <div class="cell"><h3>Datos en texto plano</h3><p>Si alguien copia la base de datos o un respaldo, puede leerlo todo.</p></div>
+      <div class="cell"><h3>Servidores expuestos</h3><p>Puertos abiertos, contraseñas débiles y sin actualizaciones de seguridad.</p></div>
     </div>
   </section>
 
@@ -650,10 +653,10 @@ table.perm td{font-size:13px}
   <section class="blk">
     <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>Seguridad sin frenar la operación</h2></div>
     <div class="cells c4">
-      <div class="cell"><span class="num">01</span><h4>Auditoría</h4><p>Revisamos servidores, bases de datos, accesos y dónde viven los datos.</p></div>
-      <div class="cell"><span class="num">02</span><h4>Roles y accesos</h4><p>Usuarios por persona, mínimo privilegio y verificación en dos pasos.</p></div>
-      <div class="cell"><span class="num">03</span><h4>Cifrado y endurecimiento</h4><p>Datos cifrados, firewall, puertos cerrados y parches al día.</p></div>
-      <div class="cell"><span class="num">04</span><h4>Monitoreo y respaldo</h4><p>Alertas, registros de auditoría y respaldos cifrados probados.</p></div>
+      <div class="cell"><span class="num">01</span><h3>Auditoría</h3><p>Revisamos servidores, bases de datos, accesos y dónde viven los datos.</p></div>
+      <div class="cell"><span class="num">02</span><h3>Roles y accesos</h3><p>Usuarios por persona, mínimo privilegio y verificación en dos pasos.</p></div>
+      <div class="cell"><span class="num">03</span><h3>Cifrado y endurecimiento</h3><p>Datos cifrados, firewall, puertos cerrados y parches al día.</p></div>
+      <div class="cell"><span class="num">04</span><h3>Monitoreo y respaldo</h3><p>Alertas, registros de auditoría y respaldos cifrados probados.</p></div>
     </div>
   </section>
 
