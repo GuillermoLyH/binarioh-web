@@ -173,13 +173,16 @@
 
   // En celular la pantalla es muy pequeña para leerla entera: una "cámara" se acerca a lo que está pasando
   // en cada momento y se mueve con suavidad. Cuadros clave: [avance q, centro x, centro y, acercamiento] (px de la pantalla 1200×750)
-  const CAM = [
-    [[0, 261, 270, 2.3], [.34, 261, 270, 2.3], [.44, 745, 283, 1.85], [.84, 745, 283, 1.85], [.93, 700, 600, 2.2]], // chat → flujo → horas ahorradas
-    [[0, 300, 300, 2.3], [.3, 300, 300, 2.3], [.4, 300, 520, 2.3], [.84, 300, 520, 2.3], [.94, 900, 470, 2.1]],    // factura → firma y sello → aceptado
-    [[0, 280, 260, 2.3], [.26, 280, 260, 2.3], [.34, 280, 560, 2.0], [.47, 280, 560, 2.0], [.56, 880, 230, 2.2], [.65, 880, 230, 2.2], [.74, 880, 540, 2.2]], // tienda → pago → pedidos → inventario
-    [[0, 834, 187, 2.0], [.3, 834, 187, 2.0], [.39, 716, 290, 1.55]],                                               // pedido → respuesta
-    [[0, 370, 215, 1.75], [.47, 370, 215, 1.75], [.55, 322, 537, 2.0], [.66, 322, 537, 2.0], [.75, 900, 537, 2.0]], // datos → roles → servidor
+  // Cada toma es un recuadro de la pantalla (1200×750): [momento, x desde, x hasta, y desde]. El alto sale de la proporción.
+  // Los recuadros se eligieron para que el contenido enfocado quede completo y con margen, y que los cortes caigan en espacios vacíos.
+  const SHOTS = [
+    [[0, 0, 420, 126], [.34, 0, 420, 126], [.44, 400, 1090, 67], [.84, 400, 1090, 67], [.93, 400, 1200, 230]], // chat → flujo → horas ahorradas
+    [[0, 45, 555, 139], [.3, 45, 555, 139], [.4, 45, 555, 335], [.84, 45, 555, 335], [.94, 600, 1200, 66]],      // factura → firma y sello → envío a Hacienda
+    [[0, 6, 554, 0], [.26, 6, 554, 0], [.34, 6, 554, 407.5], [.47, 6, 554, 407.5], [.56, 573, 1188, 46]],        // tienda → pago → ventas y pedidos
+    [[0, 504, 1164, 56], [.3, 504, 1164, 56], [.39, 306, 1164, 68]],                                             // pedido → respuesta
+    [[0, 6, 506, 47], [.47, 6, 506, 47], [.55, 0, 632, 337], [.66, 0, 632, 337], [.75, 630, 1200, 336]],         // clientes → roles → servidor
   ];
+  const CAM = SHOTS.map(k => k.map(([q, x0, x1, y0]) => { const z = 1200 / (x1 - x0); return [q, (x0 + x1) / 2, y0 + 375 / z, z]; }));
   function camAt(i, q) {
     const k = CAM[i]; let c = k[k.length - 1];
     if (q <= k[0][0]) c = k[0];
