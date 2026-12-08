@@ -32,11 +32,12 @@ h1,h2,h3{text-wrap:balance;margin:0}
 ::selection{background:var(--green);color:#000}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
 .eyebrow.g{color:var(--green)}
-.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid transparent;cursor:pointer}
-.btn.w{background:var(--fg);color:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;font-weight:500;font-size:15px;line-height:1;border:0;cursor:pointer;white-space:nowrap;transition:background-color .2s ease,box-shadow .2s ease,transform .12s cubic-bezier(.22,1,.36,1)}
+.btn:active{transform:scale(.98)}
+.btn.w{background:#ededed;color:#0a0a0a;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.5),0 4px 14px -6px rgba(0,0,0,.6)}
 .btn.w:hover{background:#fff}
-.btn.o{background:transparent;color:var(--fg);border-color:var(--line2)}
-.btn.o:hover{background:var(--s3)}
+.btn.o{background:rgba(255,255,255,.03);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.btn.o:hover{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .preview{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center;padding-block:10px;border-bottom:1px solid var(--line)}
 
@@ -326,8 +327,8 @@ table.perm td{font-size:13px}
 .topnav img{height:22px;display:block}
 .topnav .r{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--muted)}
 .topnav .r a:hover{color:var(--fg)}
-.topnav .r a.btn:hover{color:#000;background:#7cf27a}
-.topnav .r .btn{height:36px;padding:0 16px;font-size:13.5px;background:var(--green);color:#000;font-weight:600}
+.topnav .r a.btn:hover{color:#0a0a0a;background:#fff}
+.topnav .r .btn{height:34px;padding:0 14px;font-size:13.5px;background:#ededed;color:#0a0a0a;font-weight:500;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.4)}
 @media (max-width:620px){.topnav .r .hide{display:none}}
 </style>
 </head>
@@ -674,7 +675,7 @@ table.perm td{font-size:13px}
   <span class="eyebrow">¿Tu negocio tiene este problema?</span>
   <h2>Diseñemos la solución para tu negocio</h2>
   <p>Cotización sin costo y una reunión para evaluar la mejor solución.</p>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn w" href="/#contacto">Pide tu cotización sin costo</a><a class="btn o" href="#">Ver otros casos</a></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn w" href="/#contacto">Pide tu cotización sin costo</a><a class="btn o" href="#lista">Ver otros casos</a></div>
 </section>
 <nav class="next wrap" id="next" hidden></nav>
 
