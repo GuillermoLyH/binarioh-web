@@ -346,21 +346,13 @@
 
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
-  .hero-stage{ position:relative; height:340svh; }
+  .hero-stage{ position:relative; height:380svh; }
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; will-change:opacity,transform; }
   .hero .scroll-cue{ z-index:3; }
   .cards{ position:absolute; inset:0; z-index:1; pointer-events:none; }
   .card{ position:absolute; left:0; top:0; border-radius:14px; will-change:transform; }
   .face{ position:absolute; inset:0; border-radius:inherit; overflow:hidden; }
-  .face.order{ opacity:0; background:#0b0b0b; border-radius:0; padding:14px 16px; display:flex; flex-direction:column; justify-content:space-between; text-align:left; }
-  .card[data-c~="tl"] .face.order{ border-top-left-radius:13px; } .card[data-c~="tr"] .face.order{ border-top-right-radius:13px; }
-  .card[data-c~="bl"] .face.order{ border-bottom-left-radius:13px; } .card[data-c~="br"] .face.order{ border-bottom-right-radius:13px; }
-  .face.order .lb{ display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:500; color:var(--muted); }
-  .face.order .lb svg{ width:14px; height:14px; flex:none; }
-  .face.order .val{ font-size:17px; font-weight:600; letter-spacing:-.02em; color:#f2f2f2; font-variant-numeric:tabular-nums; line-height:1.2; }
-  .face.order .meta{ display:flex; align-items:center; gap:6px; font:400 11.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace; color:#8a8a8a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .face.order .meta i{ width:6px; height:6px; border-radius:50%; background:var(--green); flex:none; }
   .face.chaos{ font-size:12px; line-height:1.35; color:#222; text-align:left; box-shadow:0 18px 40px -12px rgba(0,0,0,.7); }
   .face.chaos > div{ width:100%; height:100%; padding:12px 14px; }
   .c-wa{ background:#0b141a; display:flex; flex-direction:column; gap:6px; position:relative; }
@@ -386,26 +378,72 @@
   .c-cal em{ position:absolute; bottom:6px; right:10px; font-size:11px; color:#7a4f45; background:#f3f2ee; padding:0 4px; }
   .c-file{ background:#1b1d1c; color:#bfc4c0 !important; display:flex; align-items:center; gap:10px; font-size:12px; word-break:break-all; }
   .c-file .ic{ flex:none; width:24px; height:30px; border-radius:3px; background:#3a3f3b; box-shadow: inset 0 -8px 0 #2c302d; }
-  .dash{ position:absolute; z-index:0; left:50%; top:50%; transform:translate(-50%,-46%); width:min(1000px,92vw); padding:0; border-radius:14px; background:#0b0b0b; border:1px solid #232323; overflow:hidden; box-shadow:0 40px 100px -40px rgba(0,0,0,.9); opacity:0; }
-  .dash-top{ display:flex; justify-content:space-between; align-items:center; gap:16px; height:46px; padding:0 16px; border-bottom:1px solid #1f1f1f; font-size:13px; }
-  .dash-top .tt{ display:flex; align-items:center; gap:10px; color:#e6e6e6; font-weight:500; }
-  .dash-top .tt img{ height:13px; width:auto; opacity:.9; }
-  .dash-top .tt span{ color:var(--muted); font-weight:400; }
-  .dash-top .rt{ display:flex; align-items:center; gap:7px; font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace; color:#8a8a8a; }
-  .dash-top .rt i{ width:6px; height:6px; border-radius:50%; background:var(--green); }
-  .dash-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:#1f1f1f; }
-  .slot{ height:112px; background:#0b0b0b; }
+  /* ===== Laptop con el panel ===== */
+  .laptop{ --lw:min(940px, 84vw, calc((100svh - 250px) * 1.5)); position:absolute; z-index:0; left:50%; top:59%; width:var(--lw); transform:translate(-50%,-50%); perspective:2600px; opacity:0; will-change:transform,opacity; }
+  .laptop::after{ content:''; position:absolute; left:4%; right:4%; bottom:-28px; height:40px; background:radial-gradient(closest-side, rgba(0,0,0,.9), transparent); z-index:-1; }
+  .lid{ position:relative; transform-origin:50% 100%; will-change:transform; }
+  .bezel{ position:relative; background:#0b0b0c; border-radius:3.2% 3.2% 1% 1% / 5% 5% 1.6% 1.6%; padding:2% 2% 2.4%; box-shadow:0 0 0 1px #3a3a3d, inset 0 0 0 1px #1d1d1f, 0 50px 90px -40px rgba(0,0,0,.9); }
+  .screen{ position:relative; aspect-ratio:16/10; overflow:hidden; border-radius:.6% / 1%; background:#050505; }
+  .notch{ position:absolute; z-index:3; left:50%; top:0; width:11%; height:3.4%; transform:translateX(-50%); background:#0b0b0c; border-radius:0 0 8px 8px; }
+  .notch::after{ content:''; position:absolute; left:50%; top:38%; width:5px; height:5px; border-radius:50%; background:#1b2a1e; box-shadow:inset 0 0 0 1px #2a2a2c; transform:translateX(-50%); }
+  .glare{ position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(118deg, rgba(255,255,255,.06), transparent 32%); }
+  .base{ position:relative; width:114%; left:-7%; height:clamp(9px,1.5vw,17px); margin-top:-1px; border-radius:1px 1px 18px 18px / 1px 1px 12px 12px; background:linear-gradient(#4a4a4d, #2a2a2c 40%, #161618); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 0 #0c0c0d; }
+  .base span{ position:absolute; left:50%; top:0; width:15%; height:46%; transform:translateX(-50%); border-radius:0 0 9px 9px; background:linear-gradient(#1c1c1e, #303033); }
+  .laptop.flat{ transform:translate(-50%,-50%) !important; } .laptop.flat .lid{ transform:none !important; }
+
+  /* Panel (diseñado a 1200×750 y escalado a la pantalla) */
+  .app{ position:absolute; left:0; top:0; width:1200px; height:750px; transform-origin:0 0; transform:scale(var(--k,.5)); display:grid; grid-template-columns:208px 1fr; background:#0a0a0a; color:#e8e8e8; font-family:var(--font); font-size:13px; line-height:1.35; text-align:left; opacity:0; }
+  .app svg{ flex:none; }
+  .side{ background:#080808; border-right:1px solid #1b1b1b; padding:22px 14px 16px; display:flex; flex-direction:column; gap:3px; }
+  .side img{ height:17px; width:auto; align-self:flex-start; margin:0 10px 26px; }
+  .side a{ display:flex; align-items:center; gap:11px; padding:9px 10px; border-radius:7px; color:#8f8f8f; font-size:13.5px; }
+  .side a svg{ width:16px; height:16px; }
+  .side a.on{ background:#161616; color:#fff; box-shadow:inset 0 0 0 1px #222; }
+  .side .grp{ font-size:11.5px; color:#5f5f5f; margin:18px 10px 6px; }
+  .side .me{ margin-top:auto; display:flex; align-items:center; gap:10px; padding:12px 10px 2px; border-top:1px solid #1b1b1b; font-size:13px; color:#cfcfcf; }
+  .side .me b{ width:28px; height:28px; border-radius:50%; background:#1d1d1d; display:grid; place-items:center; font-size:11px; font-weight:600; color:#bdbdbd; }
+  .side .me small{ display:block; color:#6f6f6f; font-size:11.5px; }
+  .main{ padding:22px 26px; display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .ttl{ display:flex; justify-content:space-between; align-items:center; }
+  .ttl h4{ font-size:21px; font-weight:600; letter-spacing:-.02em; }
+  .ttl small{ display:block; color:#777; font-size:13px; margin-top:3px; font-weight:400; letter-spacing:0; }
+  .tools{ display:flex; align-items:center; gap:10px; }
+  .search{ width:240px; height:34px; border:1px solid #222; border-radius:8px; display:flex; align-items:center; gap:8px; padding:0 10px; color:#666; font-size:13px; background:#0d0d0d; }
+  .search svg{ width:14px; height:14px; } .search kbd{ margin-left:auto; font:500 11px var(--font); color:#777; border:1px solid #2a2a2a; border-radius:4px; padding:1px 5px; }
+  .ibtn{ width:34px; height:34px; border:1px solid #222; border-radius:8px; display:grid; place-items:center; color:#9a9a9a; } .ibtn svg{ width:15px; height:15px; }
+  .kpis{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .kpi{ border:1px solid #1c1c1c; border-radius:12px; background:#0d0d0d; padding:15px 16px 14px; }
+  .kpi span{ font-size:12.5px; color:#8a8a8a; }
+  .kpi b{ display:block; font-size:26px; font-weight:600; letter-spacing:-.025em; margin:7px 0 6px; font-variant-numeric:tabular-nums; }
+  .kpi em{ font-style:normal; font-size:12px; color:#777; } .kpi em i{ font-style:normal; color:var(--green); }
+  .row{ display:grid; grid-template-columns:1.75fr 1fr; gap:12px; }
+  .pane{ border:1px solid #1c1c1c; border-radius:12px; background:#0d0d0d; padding:15px 16px; min-width:0; }
+  .pane h5{ display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:500; margin-bottom:12px; }
+  .pane h5 span{ font:400 11.5px ui-monospace,SFMono-Regular,Menlo,monospace; color:#6f6f6f; }
+  .chart{ position:relative; height:196px; }
+  .chart svg{ position:absolute; inset:0 0 20px 34px; width:calc(100% - 34px); height:calc(100% - 20px); overflow:visible; }
+  .chart .yl{ position:absolute; left:0; top:0; bottom:20px; display:flex; flex-direction:column; justify-content:space-between; font:400 10.5px ui-monospace,Menlo,monospace; color:#5c5c5c; }
+  .chart .xl{ position:absolute; left:34px; right:0; bottom:0; display:flex; justify-content:space-between; font:400 10.5px ui-monospace,Menlo,monospace; color:#5c5c5c; }
+  .feed{ list-style:none; display:flex; flex-direction:column; }
+  .feed li{ display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-top:1px solid #181818; font-size:12.5px; color:#cfcfcf; }
+  .feed li:first-child{ border-top:0; padding-top:2px; }
+  .feed li i{ width:6px; height:6px; border-radius:50%; background:#3a3a3a; margin-top:6px; flex:none; } .feed li i.g{ background:var(--green); }
+  .feed li time{ margin-left:auto; font:400 11px ui-monospace,Menlo,monospace; color:#666; white-space:nowrap; }
+  .autos h5{ margin-bottom:10px; }
+  .autos .grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  .slot{ position:relative; height:84px; border-radius:10px; border:1px dashed #262626; }
+  .slot .in{ position:absolute; inset:-1px; border-radius:10px; border:1px solid #1f1f1f; background:#0d0d0d; padding:11px 13px; display:flex; flex-direction:column; justify-content:space-between; opacity:var(--on,0); }
+  .slot .lb{ display:flex; align-items:center; gap:7px; font-size:12px; color:#8a8a8a; } .slot .lb svg{ width:14px; height:14px; }
+  .slot .val{ font-size:15px; font-weight:600; letter-spacing:-.015em; color:#f2f2f2; font-variant-numeric:tabular-nums; }
+  .slot .meta{ display:flex; align-items:center; gap:6px; font:400 11px ui-monospace,SFMono-Regular,Menlo,monospace; color:#7d7d7d; white-space:nowrap; overflow:hidden; }
+  .slot .meta i{ width:6px; height:6px; border-radius:50%; background:var(--green); flex:none; }
   .hero .stage-label{ position:absolute; z-index:2; left:50%; transform:translateX(-50%); width:min(760px,90vw); text-align:center; font-size:clamp(24px,3vw,36px); font-weight:700; letter-spacing:-.025em; line-height:1.2; opacity:0; margin:0; text-wrap:balance; }
   .hero .stage-label span{ color:var(--gray); }
   .hero .stage-label{ max-width:none; color:var(--white); font-family:var(--font); }
   #labelA{ top:50%; margin:0; } #labelB{ top:11svh; } #labelB span{ color:var(--green); }
   @media (max-width:760px){
     .hero{ padding:84px 20px 30px !important; }
-    .dash{ transform:translate(-50%,-40%); }
-    .dash-top{ height:40px; padding:0 12px; } .dash-top .tt span{ display:none; }
-    .dash-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .slot{ height:92px; }
-    .face.order{ padding:11px 12px; } .face.order .val{ font-size:14.5px; } .face.order .lb{ font-size:11.5px; } .face.order .meta{ font-size:11px; }
+    .laptop{ --lw:92vw; top:46%; } .base{ width:106%; left:-3%; }
     .face.chaos{ font-size:10.5px; } .face.chaos > div{ padding:8px 10px; }
     #labelB{ top:9svh; }
   }
@@ -413,7 +451,7 @@
     .hero-stage{ height:auto; } .hero{ position:relative; height:auto; min-height:100svh !important; }
     .js .reveal{ opacity:1; transform:none; transition:none; }
     html{ scroll-behavior:auto; }
-    .cards,.dash,.stage-label{ display:none; }
+    .cards,.laptop,.stage-label{ display:none; }
   }
   /* ===== Movimiento ===== */
   /* Palabras que entran (títulos) */
@@ -439,6 +477,37 @@
   .js .feature-row.visible .f-tags span{ opacity:1; transform:none; }
   .js .feature-row.visible .f-tags span:nth-child(1){ transition-delay:.35s } .js .feature-row.visible .f-tags span:nth-child(2){ transition-delay:.42s }
   .js .feature-row.visible .f-tags span:nth-child(3){ transition-delay:.49s } .js .feature-row.visible .f-tags span:nth-child(4){ transition-delay:.56s }
+
+  /* Servicios: pantalla del producto flotando sobre la foto (estilo Coinbase) */
+  .ui{ position:absolute; z-index:2; width:min(290px, 62%); background:rgba(12,12,12,.94); border:1px solid #262626; border-radius:14px; padding:14px; color:#e8e8e8; font-size:13px; line-height:1.4; text-align:left;
+    box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -16px rgba(0,0,0,.85); }
+  .ui.bl{ left:16px; bottom:16px; } .ui.br{ right:16px; bottom:16px; } .ui.tr{ right:16px; top:16px; }
+  .ui .hd{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; font-size:12px; color:#8f8f8f; }
+  .ui .hd b{ display:flex; align-items:center; gap:8px; color:#e8e8e8; font-weight:500; font-size:12.5px; }
+  .ui .hd b svg{ width:14px; height:14px; color:#9a9a9a; }
+  .ui .mono{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:#7d7d7d; }
+  .ui .st{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:#9a9a9a; margin-top:10px; }
+  .ui .st i{ width:6px; height:6px; border-radius:50%; background:var(--green); }
+  .ui .bub{ max-width:86%; padding:7px 10px; border-radius:10px; font-size:12.5px; margin-top:6px; }
+  .ui .bub.in{ background:#1b1b1b; } .ui .bub.out{ background:#e9e9e9; color:#0a0a0a; margin-left:auto; }
+  .ui .rowx{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid #1d1d1d; font-size:12.5px; color:#bdbdbd; }
+  .ui .rowx:first-of-type{ border-top:0; }
+  .ui .rowx span:last-child{ color:#e8e8e8; font-variant-numeric:tabular-nums; }
+  .ui .rowx .no{ color:#8a8a8a !important; }
+  .ui .big{ font-size:24px; font-weight:600; letter-spacing:-.025em; font-variant-numeric:tabular-nums; }
+  .ui .big em{ font-style:normal; font-size:12px; font-weight:500; color:var(--green); margin-left:8px; letter-spacing:0; }
+  .ui .bars{ display:flex; align-items:flex-end; gap:6px; height:54px; margin-top:12px; }
+  .ui .bars i{ flex:1; background:#262626; border-radius:3px 3px 1px 1px; height:var(--h); transform-origin:bottom; }
+  .ui .bars i:last-child{ background:var(--green); }
+  .js .feature-row .ui{ opacity:0; transform:translateY(18px) scale(.97); transition:opacity .8s var(--ease) .55s, transform 1s var(--ease) .55s; }
+  .js .feature-row.visible .ui{ opacity:1; transform:none; }
+  .js .feature-row .ui .bars i{ transform:scaleY(.1); transition:transform .9s var(--ease); }
+  .js .feature-row.visible .ui .bars i{ transform:none; }
+  .js .feature-row.visible .ui .bars i:nth-child(2){ transition-delay:.75s } .js .feature-row.visible .ui .bars i:nth-child(3){ transition-delay:.8s }
+  .js .feature-row.visible .ui .bars i:nth-child(4){ transition-delay:.85s } .js .feature-row.visible .ui .bars i:nth-child(5){ transition-delay:.9s }
+  .js .feature-row.visible .ui .bars i:nth-child(6){ transition-delay:.95s } .js .feature-row.visible .ui .bars i:nth-child(7){ transition-delay:1s }
+  .js .feature-row.visible .ui .bars i:nth-child(1){ transition-delay:.7s }
+  @media (max-width:560px){ .ui{ width:min(214px, 60%); padding:10px; font-size:11.5px; border-radius:12px; } .ui .hd{ margin-bottom:6px; font-size:11px; } .ui .hd .mono{ display:none; } .ui .st{ margin-top:6px; font-size:10.5px; } .ui .bars{ height:36px; margin-top:8px; } .ui.bl{ left:12px; bottom:12px; } .ui.br{ right:12px; bottom:12px; } .ui.tr{ right:12px; top:12px; } .ui .big{ font-size:18px; } .ui .bub{ font-size:11px; padding:5px 8px; margin-top:4px; } .ui .rowx{ font-size:11px; padding:5px 0; } }
 
   /* Vitrina de casos: se arrastra con el mouse y tiene un brillo que sigue al cursor */
   .shelf.drag{ cursor:grabbing; scroll-snap-type:none; user-select:none; }
@@ -495,19 +564,59 @@
 
 <div class="hero-stage" id="heroStage">
 <header class="hero">
-  <div class="dash" aria-hidden="true">
-    <div class="dash-top"><div class="tt"><img src="logo-binarioh.png" alt=""> <span>/ Panel de tu negocio</span></div><div class="rt"><i></i>8 procesos en marcha</div></div>
-    <div class="dash-grid"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+  <div class="laptop" aria-hidden="true">
+    <div class="lid"><div class="bezel"><div class="screen"><span class="notch"></span>
+      <div class="app">
+        <aside class="side">
+          <img src="logo-binarioh.png" alt="">
+          <a class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5L8 3l5.5 4.5V13h-4v-3h-3v3h-4z"/></svg>Inicio</a><a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Ventas</a><a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><path d="M2 13c.4-2.2 2-3.4 4-3.4s3.6 1.2 4 3.4"/><path d="M10.5 4a2 2 0 010 4M12 9.8c1.1.5 1.8 1.6 2 3.2"/></svg>Clientes</a><a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Facturas</a><a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5L8 3l5.5 2.5v5L8 13l-5.5-2.5z"/><path d="M2.5 5.5L8 8l5.5-2.5M8 8v5"/></svg>Inventario</a><a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Agenda</a>
+          <span class="grp">Automatización</span>
+          <a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>WhatsApp</a><a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L3.5 9H8l-1 5 5.5-7H8z"/></svg>Flujos</a><a><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2M3.8 3.8l1.4 1.4M10.8 10.8l1.4 1.4M3.8 12.2l1.4-1.4M10.8 5.2l1.4-1.4"/></svg>Ajustes</a>
+          <div class="me"><b>TN</b><div>Tu negocio<small>Plan a la medida</small></div></div>
+        </aside>
+        <div class="main">
+          <div class="ttl"><h4>Buenos días<small>Resumen de hoy, en tiempo real</small></h4><div class="tools"><div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg>Buscar clientes, facturas…<kbd>⌘K</kbd></div><span class="ibtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V7.5a4 4 0 018 0V11l1 1.5H3z"/><path d="M6.5 14h3"/></svg></span></div></div>
+          <div class="kpis">
+            <div class="kpi"><span>Ventas de hoy</span><b data-to="2480.5" data-pre="$" data-dec="2">$0.00</b><em><i>+12%</i> vs. ayer</em></div>
+            <div class="kpi"><span>Pedidos</span><b data-to="38">0</b><em><i>+5</i> vs. ayer</em></div>
+            <div class="kpi"><span>Mensajes atendidos</span><b data-to="126">0</b><em><i>98%</i> automáticos</em></div>
+            <div class="kpi"><span>Facturas emitidas</span><b data-to="41">0</b><em>0 rechazadas</em></div>
+          </div>
+          <div class="row">
+            <div class="pane"><h5>Ventas por hora<span>hoy · todos los canales</span></h5>
+              <div class="chart"><div class="yl"><span>$800</span><span>$600</span><span>$400</span><span>$200</span><span>$0</span></div>
+                <svg viewBox="0 0 600 176" preserveAspectRatio="none"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEB5B" stop-opacity=".22"/><stop offset="1" stop-color="#5EEB5B" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="#1a1a1a" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M0 0H600M0 44H600M0 88H600M0 132H600M0 176H600" vector-effect="non-scaling-stroke"/></g>
+                  <path id="chArea" fill="url(#ga)" opacity="0"/><path id="chLine" fill="none" stroke="#5EEB5B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle id="chDot" r="4" fill="#5EEB5B" opacity="0"/></svg>
+                <div class="xl"><span>8 a. m.</span><span>10</span><span>12 m.</span><span>2</span><span>4</span><span>6</span><span>8 p. m.</span></div></div>
+            </div>
+            <div class="pane"><h5>Actividad<span>en vivo</span></h5>
+              <ul class="feed">
+                <li><i class="g"></i>Cita agendada por WhatsApp<time>10:32</time></li>
+                <li><i class="g"></i>Factura DTE sellada<time>10:31</time></li>
+                <li><i class="g"></i>Pedido web #1043 pagado<time>10:29</time></li>
+                <li><i></i>Café 1 lb bajo el mínimo<time>10:24</time></li>
+                <li><i class="g"></i>Cotización enviada<time>10:18</time></li>
+                <li><i></i>Respaldo cifrado completo<time>07:00</time></li>
+              </ul>
+            </div>
+          </div>
+          <div class="pane autos"><h5>Automatizaciones<span>8 activas</span></h5><div class="grid"><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>WhatsApp</span><span class="val">Cita agendada · 10:30</span><span class="meta"><i></i>respondido en 4 s</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Facturación</span><span class="val">DTE 01-000231</span><span class="meta"><i></i>sellado por Hacienda</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5L8 3l5.5 2.5v5L8 13l-5.5-2.5z"/><path d="M2.5 5.5L8 8l5.5-2.5M8 8v5"/></svg>Inventario</span><span class="val">128 unidades</span><span class="meta"><i></i>hace 1 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h2l1.5 7h6.5l1.5-5H5"/><circle cx="6.5" cy="12.8" r=".8"/><circle cx="11" cy="12.8" r=".8"/></svg>Compras</span><span class="val">Pedido #482 enviado</span><span class="meta"><i></i>stock mínimo</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5l-11 4.5 4.5 2 2 4.5z"/><path d="M7 9l6.5-6.5"/></svg>Cotizaciones</span><span class="val">$1,240.00</span><span class="meta"><i></i>enviada en 3 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Agenda</span><span class="val">6 citas hoy</span><span class="meta"><i></i>avisos enviados</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7"/></svg>Accesos</span><span class="val">3 roles activos</span><span class="meta"><i></i>cifrado AES-256</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Reportes</span><span class="val">Resumen del día</span><span class="meta"><i></i>listo a las 7:00</span></div></div></div></div>
+        </div>
+      </div>
+      <div class="glare"></div>
+    </div></div></div>
+    <div class="base"><span></span></div>
   </div>
   <div class="cards" aria-hidden="true">
-      <div class="card" data-k="wa"><div class="face chaos"><div class="c-wa"><span class="badge">12</span><i>¿Tienen disponible?</i><i>¿Hola??</i><i class="o">…</i></div></div><div class="face order"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>WhatsApp</span><span class="val">Cita agendada · 10:30</span><span class="meta"><i></i>respondido en 4 s</span></div></div>
-      <div class="card" data-k="fac"><div class="face chaos"><div class="c-paper"><b>FACTURA N° 0231</b><i></i><i></i><i class="s"></i><em>pendiente</em></div></div><div class="face order"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Facturación</span><span class="val">DTE 01-000231</span><span class="meta"><i></i>sellado por Hacienda</span></div></div>
-      <div class="card" data-k="xls"><div class="face chaos"><div class="c-xls"><span>A</span><span>B</span><span>C</span><span>12</span><span class="err">#¡REF!</span><span>?</span><span></span><span>45</span><span></span></div></div><div class="face order"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5L8 3l5.5 2.5v5L8 13l-5.5-2.5z"/><path d="M2.5 5.5L8 8l5.5-2.5M8 8v5"/></svg>Inventario</span><span class="val">128 unidades</span><span class="meta"><i></i>hace 1 min</span></div></div>
-      <div class="card" data-k="note"><div class="face chaos"><div class="c-note"><b>¡Llamar al proveedor!</b>ya se acabó…</div></div><div class="face order"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h2l1.5 7h6.5l1.5-5H5"/><circle cx="6.5" cy="12.8" r=".8"/><circle cx="11" cy="12.8" r=".8"/></svg>Compras</span><span class="val">Pedido #482 enviado</span><span class="meta"><i></i>stock mínimo</span></div></div>
-      <div class="card" data-k="mail"><div class="face chaos"><div class="c-mail"><b>Re: Re: cotización (3)</b><span>Sin responder · 2 días</span></div></div><div class="face order"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 2.5l-11 4.5 4.5 2 2 4.5z"/><path d="M7 9l6.5-6.5"/></svg>Cotizaciones</span><span class="val">$1,240.00</span><span class="meta"><i></i>enviada en 3 min</span></div></div>
-      <div class="card" data-k="cal"><div class="face chaos"><div class="c-cal"><i></i><i class="x"></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><em>¿cita doble?</em></div></div><div class="face order"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Agenda</span><span class="val">6 citas hoy</span><span class="meta"><i></i>avisos enviados</span></div></div>
-      <div class="card" data-k="pass"><div class="face chaos"><div class="c-note c-pass">clave: 123456<span>(la de todos)</span></div></div><div class="face order"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7"/></svg>Accesos</span><span class="val">3 roles activos</span><span class="meta"><i></i>cifrado AES-256</span></div></div>
-      <div class="card" data-k="file"><div class="face chaos"><div class="c-file"><span class="ic"></span>reporte_FINAL_v3_ahorasi.xlsx</div></div><div class="face order"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Reportes</span><span class="val">Resumen del día</span><span class="meta"><i></i>listo a las 7:00</span></div></div>
+      <div class="card" data-k="wa"><div class="face chaos"><div class="c-wa"><span class="badge">12</span><i>¿Tienen disponible?</i><i>¿Hola??</i><i class="o">…</i></div></div></div>
+      <div class="card" data-k="fac"><div class="face chaos"><div class="c-paper"><b>FACTURA N° 0231</b><i></i><i></i><i class="s"></i><em>pendiente</em></div></div></div>
+      <div class="card" data-k="xls"><div class="face chaos"><div class="c-xls"><span>A</span><span>B</span><span>C</span><span>12</span><span class="err">#¡REF!</span><span>?</span><span></span><span>45</span><span></span></div></div></div>
+      <div class="card" data-k="note"><div class="face chaos"><div class="c-note"><b>¡Llamar al proveedor!</b>ya se acabó…</div></div></div>
+      <div class="card" data-k="mail"><div class="face chaos"><div class="c-mail"><b>Re: Re: cotización (3)</b><span>Sin responder · 2 días</span></div></div></div>
+      <div class="card" data-k="cal"><div class="face chaos"><div class="c-cal"><i></i><i class="x"></i><i></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><em>¿cita doble?</em></div></div></div>
+      <div class="card" data-k="pass"><div class="face chaos"><div class="c-note c-pass">clave: 123456<span>(la de todos)</span></div></div></div>
+      <div class="card" data-k="file"><div class="face chaos"><div class="c-file"><span class="ic"></span>reporte_FINAL_v3_ahorasi.xlsx</div></div></div>
   </div>
   <p class="stage-label" id="labelA" aria-hidden="true">Así trabaja hoy la mayoría de negocios: <span>todo por separado.</span></p>
   <p class="stage-label" id="labelB" aria-hidden="true">Con Binarioh, todo conectado <span>y trabajando solo.</span></p>
@@ -534,7 +643,7 @@
     </div>
 
     <div class="feature-row reveal">
-      <div class="f-visual"><img src="img/servicios/automatizacion-1600.webp" srcset="img/servicios/automatizacion-900.webp 900w, img/servicios/automatizacion-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo diseñando una automatización que conecta WhatsApp con bases de datos" loading="lazy" decoding="async"></div>
+      <div class="f-visual"><img src="img/servicios/automatizacion-1600.webp" srcset="img/servicios/automatizacion-900.webp 900w, img/servicios/automatizacion-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo diseñando una automatización que conecta WhatsApp con bases de datos" loading="lazy" decoding="async"><div class="ui br" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>Asistente de WhatsApp</b><span class="mono">10:30</span></div><div class="bub in">¿Tienen cita para el jueves?</div><div class="bub out">Sí, a las 10:30 o a las 3:00 p. m. ¿Cuál prefieres?</div><span class="st"><i></i>Respondido en 4 s</span></div></div>
       <div class="f-text">
         <span class="num">01 / 05</span>
         <h3>Automatización para tu negocio</h3>
@@ -545,7 +654,7 @@
     </div>
 
     <div class="feature-row reverse reveal">
-      <div class="f-visual"><img src="img/servicios/facturacion-1600.webp" srcset="img/servicios/facturacion-900.webp 900w, img/servicios/facturacion-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo configurando la facturación electrónica junto al punto de venta" loading="lazy" decoding="async"></div>
+      <div class="f-visual"><img src="img/servicios/facturacion-1600.webp" srcset="img/servicios/facturacion-900.webp 900w, img/servicios/facturacion-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo configurando la facturación electrónica junto al punto de venta" loading="lazy" decoding="async"><div class="ui bl" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Factura electrónica</b><span class="mono">DTE 01-000231</span></div><div class="rowx"><span>Cliente</span><span>Consumidor final</span></div><div class="rowx"><span>Total</span><span>$48.50</span></div><span class="st"><i></i>Sellada por Hacienda</span></div></div>
       <div class="f-text">
         <span class="num">02 / 05</span>
         <h3>Facturación electrónica sin complicaciones</h3>
@@ -556,7 +665,7 @@
     </div>
 
     <div class="feature-row reveal">
-      <div class="f-visual"><img src="img/servicios/sistemas-1600.webp" srcset="img/servicios/sistemas-900.webp 900w, img/servicios/sistemas-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo planificando un sistema a la medida para un negocio" loading="lazy" decoding="async"></div>
+      <div class="f-visual"><img src="img/servicios/sistemas-1600.webp" srcset="img/servicios/sistemas-900.webp 900w, img/servicios/sistemas-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo planificando un sistema a la medida para un negocio" loading="lazy" decoding="async"><div class="ui br" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Ventas de hoy</b><span class="mono">en vivo</span></div><div class="big">$2,480.50<em>+12%</em></div><div class="bars"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:68%"></i><i style="--h:58%"></i><i style="--h:80%"></i><i style="--h:100%"></i></div></div></div>
       <div class="f-text">
         <span class="num">03 / 05</span>
         <h3>Sistemas para tu negocio</h3>
@@ -567,7 +676,7 @@
     </div>
 
     <div class="feature-row reverse reveal">
-      <div class="f-visual"><img src="img/servicios/ia-1600.webp" srcset="img/servicios/ia-900.webp 900w, img/servicios/ia-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Taller práctico de inteligencia artificial para un equipo de trabajo" loading="lazy" decoding="async"></div>
+      <div class="f-visual"><img src="img/servicios/ia-1600.webp" srcset="img/servicios/ia-900.webp 900w, img/servicios/ia-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Taller práctico de inteligencia artificial para un equipo de trabajo" loading="lazy" decoding="async"><div class="ui bl" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v3M8 10.5v3M2.5 8h3M10.5 8h3M4.2 4.2l2 2M9.8 9.8l2 2M4.2 11.8l2-2M9.8 6.2l2-2"/></svg>Asistente de IA</b><span class="mono">prompt guardado</span></div><div class="bub out">Resume este contrato en 5 puntos</div><div class="bub in">1. Vigencia de 12 meses · 2. Pago mensual · 3. Penalidad por atraso…</div></div></div>
       <div class="f-text">
         <span class="num">04 / 05</span>
         <h3>IA para tu equipo</h3>
@@ -578,7 +687,7 @@
     </div>
 
     <div class="feature-row reveal">
-      <div class="f-visual"><img src="img/servicios/datos-1600.webp" srcset="img/servicios/datos-900.webp 900w, img/servicios/datos-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Especialista revisando servidores y la seguridad de los datos" loading="lazy" decoding="async"></div>
+      <div class="f-visual"><img src="img/servicios/datos-1600.webp" srcset="img/servicios/datos-900.webp 900w, img/servicios/datos-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Especialista revisando servidores y la seguridad de los datos" loading="lazy" decoding="async"><div class="ui br" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7"/></svg>Roles y accesos</b><span class="mono">AES-256</span></div><div class="rowx"><span>Gerencia</span><span>Acceso total</span></div><div class="rowx"><span>Ventas</span><span>Clientes y pedidos</span></div><div class="rowx"><span>Caja</span><span class="no">Sin acceso a planilla</span></div></div></div>
       <div class="f-text">
         <span class="num">05 / 05</span>
         <h3>Protección de datos</h3>
@@ -716,32 +825,42 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 
-  /* Portada "De caos a orden": un solo loop; el scroll mueve las tarjetas del desorden al panel */
+  /* Portada "De caos a orden": el scroll abre la laptop y las tareas sueltas vuelan a su panel */
   (function(){
     const stage=document.getElementById('heroStage'); if(!stage) return;
     const hero=stage.querySelector('.hero'), copy=stage.querySelector('.hero-copy'), cue=stage.querySelector('.scroll-cue');
-    const dash=stage.querySelector('.dash'), slots=[...stage.querySelectorAll('.slot')], cards=[...stage.querySelectorAll('.card')];
+    const lap=stage.querySelector('.laptop'), lid=lap.querySelector('.lid'), scr=lap.querySelector('.screen'), app=lap.querySelector('.app');
+    const slots=[...stage.querySelectorAll('.slot')], cards=[...stage.querySelectorAll('.card')];
     const A=document.getElementById('labelA'), B=document.getElementById('labelB');
     const navCta=document.getElementById('navCta');
+    const kpis=[...app.querySelectorAll('[data-to]')];
+    const line=document.getElementById('chLine'), area=document.getElementById('chArea'), dot=document.getElementById('chDot');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, range=(v,a,b)=>clamp((v-a)/(b-a));
     const smooth=t=>t*t*(3-2*t), out=t=>1-(1-t)**3;
+    // Gráfica de ventas por hora (datos de ejemplo)
+    const data=[90,150,240,210,330,470,420,380,520,640,590,700,760], W0=600, H0=176;
+    const pts=data.map((v,k)=>[k*(W0/(data.length-1)), H0-(v/800)*H0]);
+    let d='M'+pts[0].join(' ');
+    for(let k=1;k<pts.length;k++){ const [x0,y0]=pts[k-1],[x1,y1]=pts[k], cx=(x0+x1)/2; d+=` C${cx} ${y0} ${cx} ${y1} ${x1} ${y1}`; }
+    line.setAttribute('d',d); area.setAttribute('d',d+` L${W0} ${H0} L0 ${H0} Z`);
+    const len=line.getTotalLength(); line.style.strokeDasharray=len; line.style.strokeDashoffset=len;
+    const fmt=(v,dec,pre)=>(pre||'')+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
     // Ventanas (progreso 0–1 de la sección):
-    // 0.04–0.16 el texto de portada se va    · 0.14–0.40 frase "todo por separado"
-    // 0.30–0.76 cada tarjeta vuela a su lugar · 0.48–0.66 aparece el panel · 0.70–0.82 frase final
-    // Desorden: centro de cada tarjeta en % de pantalla, giro y escala (escritorio / celular)
+    // 0.04–0.16 el texto de portada se va · 0.14–0.40 frase "todo por separado"
+    // 0.24–0.46 la laptop sube y se abre · 0.40–0.50 se enciende la pantalla
+    // 0.42–0.80 cada tarea vuela a su lugar · 0.50–0.82 cifras y gráfica · 0.82–0.92 frase final
     const D=[[12,26,-8],[87,24,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[31,19,12],[70,17,-6]];
     const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
-    let geo=[], mobile=false;
+    let geo=[], mobile=false, CW=230, CH=118;
     function measure(){
-      mobile=innerWidth<=760;
-      const prev=dash.style.transform; const hr=hero.getBoundingClientRect();
+      mobile=innerWidth<=760; CW=mobile?150:230; CH=mobile?84:118;
+      lap.classList.add('flat');
+      app.style.setProperty('--k', scr.clientWidth/1200);
+      const hr=hero.getBoundingClientRect();
       geo=slots.map(sl=>{const r=sl.getBoundingClientRect();return {x:r.left-hr.left,y:r.top-hr.top,w:r.width,h:r.height}});
-      const xs=geo.map(g=>g.x), ys=geo.map(g=>g.y), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
-      cards.forEach((c,i)=>{c.style.width=geo[i].w+'px';c.style.height=geo[i].h+'px';
-        const g=geo[i], t=[]; if(g.y===y1&&g.x===x0)t.push('bl'); if(g.y===y1&&g.x===x1)t.push('br'); c.dataset.c=t.join(' ');});
+      lap.classList.remove('flat');
     }
-    let ps=-1, target=0;
     function progress(){const r=stage.getBoundingClientRect();return {p:clamp(-r.top/Math.max(1,r.height-innerHeight)),r}}
     function render(p,time){
       const W=hero.clientWidth,H=hero.clientHeight;
@@ -751,28 +870,39 @@
       cue.style.opacity=String(1-range(p,0,0.06));
       A.style.opacity=String(out(range(p,0.14,0.22))*(1-range(p,0.32,0.40)));
       A.style.transform=`translate(-50%,calc(-50% + ${(1-range(p,0.14,0.26))*14}px))`;
-      const dIn=smooth(range(p,0.48,0.66));
-      dash.style.opacity=String(dIn);
-      B.style.opacity=String(out(range(p,0.70,0.82)));
-      B.style.transform=`translate(-50%,${(1-range(p,0.70,0.84))*14}px)`;
+      // Laptop: sube, se abre y se enciende
+      const lo=smooth(range(p,0.24,0.46));
+      lap.style.opacity=String(range(p,0.22,0.30));
+      lap.style.transform=`translate(-50%,-50%) translate3d(0,${(1-lo)*10}vh,0) scale(${0.9+0.1*lo})`;
+      lid.style.transform=`rotateX(${(lo-1)*80}deg)`;
+      app.style.opacity=String(range(p,0.40,0.50));
+      // Cifras y gráfica
+      const g2=out(range(p,0.50,0.80));
+      kpis.forEach(k=>{ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.textContent=fmt(to*g2,dec,k.dataset.pre); });
+      line.style.strokeDashoffset=String(len*(1-g2)); area.setAttribute('opacity',String(g2));
+      if(g2>0.02){ const pt=line.getPointAtLength(len*g2); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y); dot.setAttribute('opacity','1'); } else dot.setAttribute('opacity','0');
+      B.style.opacity=String(out(range(p,0.82,0.92)));
+      B.style.transform=`translate(-50%,${(1-range(p,0.82,0.94))*14}px)`;
       const pos=mobile?M:D, dim=lerp(0.45,1,range(p,0.04,0.16));
       cards.forEach((c,i)=>{
         const g=geo[i]; if(!g) return;
-        const t=smooth(range(p,0.30+i*0.025,0.58+i*0.025));
+        const t=smooth(range(p,0.42+i*0.022,0.64+i*0.022));
         const [px,py,rot]=pos[i]; const s0=mobile?0.82:1;
         const drift=(1-t)*(reduced?0:1);
         const dx=Math.sin(time/1400+i*1.7)*6*drift, dy=Math.cos(time/1700+i*2.3)*6*drift;
-        const cx=px/100*W-g.w/2+dx, cy=py/100*H-g.h/2+dy;
+        const w=lerp(CW,g.w,t), h=lerp(CH,g.h,t);
+        const cx=px/100*W-CW/2+dx, cy=py/100*H-CH/2+dy;
         const x=lerp(cx,g.x,t), y=lerp(cy,g.y,t), r=lerp(rot+Math.sin(time/2100+i)*2*drift,0,t), sc=lerp(s0,1,t);
+        c.style.width=w+'px'; c.style.height=h+'px';
         c.style.transform=`translate3d(${x}px,${y}px,0) rotate(${r}deg) scale(${sc})`;
-        const f=range(t,0.55,0.9);
-        c.firstElementChild.style.opacity=String((1-f)*(t<0.01?dim:1));
-        c.lastElementChild.style.opacity=String(f);
+        c.style.opacity=String((1-range(t,0.82,1))*(t<0.01?dim:1));
+        slots[i].style.setProperty('--on', range(t,0.78,1).toFixed(3));
       });
       if(navCta) navCta.classList.toggle('show',p>0.1);
     }
     if(reduced){ if(navCta){ new IntersectionObserver(e=>e.forEach(x=>navCta.classList.toggle('show',!x.isIntersecting))).observe(hero);} return; }
     measure(); addEventListener('resize',()=>{measure();ps=-1});
+    let ps=-1;
     function loop(time){
       const {p,r}=progress();
       if(r.bottom>-50 && r.top<innerHeight+50){
