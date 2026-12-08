@@ -149,8 +149,8 @@ function init() {
   }
   // distancia para que un ancho (cm) ocupe px en pantalla
   const distFor = (cm, px) => cm * vh / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * px);
-  let cur = { lo: 0, cam: 0 };
-  function apply(lo, cam) {
+  let cur = { lo: 0, cam: 0, zm: 0 };
+  function apply(lo, cam, zm = 0) {
     const a = -lo * (Math.PI / 2 + TILT);
     lid.rotation.x = a;
     cssLid.position.copy(lid.position); cssLid.rotation.x = a;
@@ -163,13 +163,26 @@ function init() {
     const pC = new THREE.Vector3(0, TB + dClosed * Math.sin(el), dClosed * Math.cos(el));
     const eyeY = TB + 3.2, tzO = -D / 2 - Math.sin(TILT) * DL * 0.4;
     const tO = new THREE.Vector3(0, eyeY, tzO), pO = new THREE.Vector3(0, eyeY, tzO + dOpen);
-    camera.position.lerpVectors(pC, pO, cam);
-    camera.lookAt(new THREE.Vector3().lerpVectors(tC, tO, cam));
+    // acercamiento final: la pantalla queda de frente y llena casi toda la vista (debajo del menú)
+    const ctr = new THREE.Vector3(0, lid.position.y + Math.cos(TILT) * (SZ0 + SH / 2) * lo, lid.position.z - Math.sin(TILT) * (SZ0 + SH / 2) * lo);
+    const navH = mobile ? 76 : 84;
+    const dispPx = mobile ? vw * 1.0 : Math.min(vw * 0.94, (vh - navH - 26) * 1.6);
+    const dZ = distFor(SW, dispPx);
+    const pZ = ctr.clone().add(new THREE.Vector3(0, Math.sin(TILT), Math.cos(TILT)).multiplyScalar(dZ));
+    const pos = new THREE.Vector3().lerpVectors(pC, pO, cam), tgt = new THREE.Vector3().lerpVectors(tC, tO, cam);
+    camera.position.lerpVectors(pos, pZ, zm);
+    camera.lookAt(tgt.lerp(ctr, zm));
     camera.clearViewOffset(); camera.updateMatrixWorld();
-    // encuadre: el punto de interés (centro de la laptop cerrada → centro de la pantalla) cae a cierta altura
-    const focus = new THREE.Vector3().lerpVectors(new THREE.Vector3(0, TB, 1.5),
-      new THREE.Vector3(0, TB + Math.cos(TILT) * (SZ0 + SH / 2) * lo, -D / 2 + 0.05 - Math.sin(TILT) * (SZ0 + SH / 2) * lo), cam).project(camera);
-    const want = mobile ? lerp(0.47, 0.46, cam) : lerp(0.56, (topR + avail * 0.45) / vh, cam);
+    // encuadre: el centro vertical de la laptop (de la tapa al frente de la base) cae en el centro del espacio libre;
+    // al acercar, manda el centro de la pantalla
+    scene.updateMatrixWorld(true);
+    const ys = [new THREE.Vector3(0, 0, DL).applyMatrix4(lid.matrixWorld), new THREE.Vector3(0, 0, D / 2),
+      new THREE.Vector3(0, TB, D / 2), new THREE.Vector3(0, 0, -D / 2)].map(v => v.project(camera).y);
+    const bodyY = (Math.max(...ys) + Math.min(...ys)) / 2, scrY = ctr.clone().project(camera).y;
+    const focus = { y: lerp(bodyY, scrY, zm) };
+    const freeTop = lerp(mobile ? 70 : 60, mobile ? topR * 0.6 : topR, cam);
+    const want0 = (freeTop + (vh - freeTop) / 2) / vh;
+    const want = lerp(want0, (navH + (vh - navH) / 2 + (mobile ? -40 : 0)) / vh, zm);
     const fy = (1 - focus.y) / 2 * vh;
     camera.setViewOffset(vw, vh, 0, fy - want * vh, vw, vh);
     camera.updateMatrixWorld();
@@ -181,20 +194,20 @@ function init() {
     screenEl.style.visibility = facing ? '' : 'hidden';
   }
   function draw(force) {
-    const k = cur.lo.toFixed(4) + cur.cam.toFixed(4) + vw + 'x' + vh;
+    const k = cur.lo.toFixed(4) + cur.cam.toFixed(4) + cur.zm.toFixed(4) + vw + 'x' + vh;
     if (!force && k === last) return; last = k;
-    apply(cur.lo, cur.cam);
+    apply(cur.lo, cur.cam, cur.zm);
     renderer.render(scene, camera); css.render(cssScene, camera);
   }
   size();
   addEventListener('resize', () => { size(); draw(true); });
 
   window.Lap3D = {
-    pose(lo, cam) { cur.lo = lo; cur.cam = cam; draw(false); },
-    // mide algo (los huecos del panel) con la laptop ya abierta y de frente
+    pose(lo, cam, zm = 0) { cur.lo = lo; cur.cam = cam; cur.zm = zm; draw(false); },
+    // mide algo (los huecos del panel) con la laptop abierta y la pantalla ya acercada
     measureOpen(fn) {
       if (host.clientWidth !== vw || host.clientHeight !== vh) size();
-      apply(1, 1); css.render(cssScene, camera);
+      apply(1, 1, 1); css.render(cssScene, camera);
       const out = fn();
       last = ''; draw(true);
       return out;

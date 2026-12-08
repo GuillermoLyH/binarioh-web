@@ -346,7 +346,7 @@
 
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
-  .hero-stage{ position:relative; height:520svh; }
+  .hero-stage{ position:relative; height:580svh; }
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; will-change:opacity,transform; }
   .hero .scroll-cue{ z-index:3; }
@@ -801,9 +801,10 @@
     const smooth=t=>t*t*(3-2*t), out=t=>1-(1-t)**3;
     const fmt=(v,dec,pre)=>(pre||'')+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
     // Ventanas (progreso 0–1 de la sección):
-    // 0.03–0.11 el texto de portada se va · 0.09–0.35 frase "todo por separado" (se queda quieta para leerla)
-    // 0.34–0.41 aparece la laptop CERRADA · 0.41–0.62 la tapa se abre y la cámara baja hasta quedar de frente
-    // 0.50–0.58 se enciende la pantalla · 0.58–0.92 cada tarea vuela a su lugar · 0.91–0.97 frase final
+    // 0.03–0.11 el texto de portada se va · 0.09–0.33 frase "todo por separado" (se queda quieta para leerla)
+    // 0.32–0.38 aparece la laptop CERRADA · 0.38–0.56 la tapa se abre y la cámara baja hasta quedar de frente
+    // 0.46–0.54 se enciende la pantalla · 0.56–0.67 frase "todo conectado" · 0.66–0.80 la cámara se acerca a la pantalla
+    // 0.70–0.97 cada tarea vuela a su lugar en el panel, ya de cerca
     const D=[[12,26,-8],[87,24,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[31,19,12],[70,17,-6]];
     const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
     let geo=[], mobile=false, CW=230, CH=118;
@@ -821,24 +822,24 @@
       copy.style.opacity=String(1-cOut); copy.style.transform=`translate3d(0,${-cOut*8}vh,0)`;
       copy.style.pointerEvents=cOut>0.6?'none':'';
       cue.style.opacity=String(1-range(p,0,0.05));
-      A.style.opacity=String(out(range(p,0.09,0.14))*(1-range(p,0.30,0.35)));
-      A.style.transform=`translate(-50%,calc(-50% + ${((1-range(p,0.09,0.16))*14 - range(p,0.30,0.35)*18)}px))`;
+      A.style.opacity=String(out(range(p,0.09,0.14))*(1-range(p,0.28,0.33)));
+      A.style.transform=`translate(-50%,calc(-50% + ${((1-range(p,0.09,0.16))*14 - range(p,0.28,0.33)*18)}px))`;
       // Laptop: aparece cerrada, la tapa se levanta y la cámara baja hasta quedar de frente
-      const lo=smooth(range(p,0.41,0.62)), cam=smooth(range(p,0.42,0.68));
-      lap.style.opacity=String(range(p,0.34,0.40));
-      if(window.Lap3D) window.Lap3D.pose(lo,cam);
-      app.style.opacity=String(range(p,0.50,0.58));
+      const lo=smooth(range(p,0.38,0.56)), cam=smooth(range(p,0.39,0.60)), zm=smooth(range(p,0.66,0.80));
+      lap.style.opacity=String(range(p,0.32,0.37));
+      if(window.Lap3D) window.Lap3D.pose(lo,cam,zm);
+      app.style.opacity=String(range(p,0.46,0.54));
       // Cifras, barras y anillo
-      const g2=out(range(p,0.60,0.90));
+      const g2=out(range(p,0.72,0.96));
       kpis.forEach(k=>{ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.textContent=fmt(to*g2,dec,k.dataset.pre); });
       bars.forEach((el,i)=>{ el.style.transform=`scaleY(${out(range(g2,i*0.06,0.55+i*0.06)).toFixed(3)})`; });
       if(ring) ring.style.strokeDashoffset=String(194.8*(1-0.977*g2));
-      B.style.opacity=String(out(range(p,0.91,0.97)));
-      B.style.transform=`translate(-50%,${(1-range(p,0.91,0.98))*14}px)`;
+      B.style.opacity=String(out(range(p,0.56,0.61))*(1-range(p,0.63,0.67)));
+      B.style.transform=`translate(-50%,${(1-range(p,0.56,0.62))*14 - range(p,0.63,0.67)*24}px)`;
       const pos=mobile?M:D, dim=lerp(0.45,1,range(p,0.04,0.16));
       cards.forEach((c,i)=>{
         const g=geo[i]; if(!g) return;
-        const t=smooth(range(p,0.58+i*0.02,0.78+i*0.02));
+        const t=smooth(range(p,0.70+i*0.016,0.86+i*0.016));
         const [px,py,rot]=pos[i]; const s0=mobile?0.82:1;
         const drift=(1-t)*(reduced?0:1);
         const dx=Math.sin(time/1400+i*1.7)*6*drift, dy=Math.cos(time/1700+i*2.3)*6*drift;
