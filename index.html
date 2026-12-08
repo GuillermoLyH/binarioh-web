@@ -478,37 +478,6 @@
   .js .feature-row.visible .f-tags span:nth-child(1){ transition-delay:.35s } .js .feature-row.visible .f-tags span:nth-child(2){ transition-delay:.42s }
   .js .feature-row.visible .f-tags span:nth-child(3){ transition-delay:.49s } .js .feature-row.visible .f-tags span:nth-child(4){ transition-delay:.56s }
 
-  /* Servicios: pantalla del producto flotando sobre la foto (estilo Coinbase) */
-  .ui{ position:absolute; z-index:2; width:min(290px, 62%); background:rgba(12,12,12,.94); border:1px solid #262626; border-radius:14px; padding:14px; color:#e8e8e8; font-size:13px; line-height:1.4; text-align:left;
-    box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 24px 48px -16px rgba(0,0,0,.85); }
-  .ui.bl{ left:16px; bottom:16px; } .ui.br{ right:16px; bottom:16px; } .ui.tr{ right:16px; top:16px; }
-  .ui .hd{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; font-size:12px; color:#8f8f8f; }
-  .ui .hd b{ display:flex; align-items:center; gap:8px; color:#e8e8e8; font-weight:500; font-size:12.5px; }
-  .ui .hd b svg{ width:14px; height:14px; color:#9a9a9a; }
-  .ui .mono{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:#7d7d7d; }
-  .ui .st{ display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:#9a9a9a; margin-top:10px; }
-  .ui .st i{ width:6px; height:6px; border-radius:50%; background:var(--green); }
-  .ui .bub{ max-width:86%; padding:7px 10px; border-radius:10px; font-size:12.5px; margin-top:6px; }
-  .ui .bub.in{ background:#1b1b1b; } .ui .bub.out{ background:#e9e9e9; color:#0a0a0a; margin-left:auto; }
-  .ui .rowx{ display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-top:1px solid #1d1d1d; font-size:12.5px; color:#bdbdbd; }
-  .ui .rowx:first-of-type{ border-top:0; }
-  .ui .rowx span:last-child{ color:#e8e8e8; font-variant-numeric:tabular-nums; }
-  .ui .rowx .no{ color:#8a8a8a !important; }
-  .ui .big{ font-size:24px; font-weight:600; letter-spacing:-.025em; font-variant-numeric:tabular-nums; }
-  .ui .big em{ font-style:normal; font-size:12px; font-weight:500; color:var(--green); margin-left:8px; letter-spacing:0; }
-  .ui .bars{ display:flex; align-items:flex-end; gap:6px; height:54px; margin-top:12px; }
-  .ui .bars i{ flex:1; background:#262626; border-radius:3px 3px 1px 1px; height:var(--h); transform-origin:bottom; }
-  .ui .bars i:last-child{ background:var(--green); }
-  .js .feature-row .ui{ opacity:0; transform:translateY(18px) scale(.97); transition:opacity .8s var(--ease) .55s, transform 1s var(--ease) .55s; }
-  .js .feature-row.visible .ui{ opacity:1; transform:none; }
-  .js .feature-row .ui .bars i{ transform:scaleY(.1); transition:transform .9s var(--ease); }
-  .js .feature-row.visible .ui .bars i{ transform:none; }
-  .js .feature-row.visible .ui .bars i:nth-child(2){ transition-delay:.75s } .js .feature-row.visible .ui .bars i:nth-child(3){ transition-delay:.8s }
-  .js .feature-row.visible .ui .bars i:nth-child(4){ transition-delay:.85s } .js .feature-row.visible .ui .bars i:nth-child(5){ transition-delay:.9s }
-  .js .feature-row.visible .ui .bars i:nth-child(6){ transition-delay:.95s } .js .feature-row.visible .ui .bars i:nth-child(7){ transition-delay:1s }
-  .js .feature-row.visible .ui .bars i:nth-child(1){ transition-delay:.7s }
-  @media (max-width:560px){ .ui{ width:min(214px, 60%); padding:10px; font-size:11.5px; border-radius:12px; } .ui .hd{ margin-bottom:6px; font-size:11px; } .ui .hd .mono{ display:none; } .ui .st{ margin-top:6px; font-size:10.5px; } .ui .bars{ height:36px; margin-top:8px; } .ui.bl{ left:12px; bottom:12px; } .ui.br{ right:12px; bottom:12px; } .ui.tr{ right:12px; top:12px; } .ui .big{ font-size:18px; } .ui .bub{ font-size:11px; padding:5px 8px; margin-top:4px; } .ui .rowx{ font-size:11px; padding:5px 0; } }
-
   /* Vitrina de casos: se arrastra con el mouse y tiene un brillo que sigue al cursor */
   .shelf.drag{ cursor:grabbing; scroll-snap-type:none; user-select:none; }
   .shelf.drag .tile{ pointer-events:none; }
@@ -643,7 +612,7 @@
     </div>
 
     <div class="feature-row reveal">
-      <div class="f-visual"><img src="img/servicios/automatizacion-1600.webp" srcset="img/servicios/automatizacion-900.webp 900w, img/servicios/automatizacion-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo diseñando una automatización que conecta WhatsApp con bases de datos" loading="lazy" decoding="async"><div class="ui br" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>Asistente de WhatsApp</b><span class="mono">10:30</span></div><div class="bub in">¿Tienen cita para el jueves?</div><div class="bub out">Sí, a las 10:30 o a las 3:00 p. m. ¿Cuál prefieres?</div><span class="st"><i></i>Respondido en 4 s</span></div></div>
+      <div class="f-visual"><img src="img/servicios/automatizacion-1600.webp" srcset="img/servicios/automatizacion-900.webp 900w, img/servicios/automatizacion-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo diseñando una automatización que conecta WhatsApp con bases de datos" loading="lazy" decoding="async"></div>
       <div class="f-text">
         <span class="num">01 / 05</span>
         <h3>Automatización para tu negocio</h3>
@@ -654,7 +623,7 @@
     </div>
 
     <div class="feature-row reverse reveal">
-      <div class="f-visual"><img src="img/servicios/facturacion-1600.webp" srcset="img/servicios/facturacion-900.webp 900w, img/servicios/facturacion-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo configurando la facturación electrónica junto al punto de venta" loading="lazy" decoding="async"><div class="ui bl" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Factura electrónica</b><span class="mono">DTE 01-000231</span></div><div class="rowx"><span>Cliente</span><span>Consumidor final</span></div><div class="rowx"><span>Total</span><span>$48.50</span></div><span class="st"><i></i>Sellada por Hacienda</span></div></div>
+      <div class="f-visual"><img src="img/servicios/facturacion-1600.webp" srcset="img/servicios/facturacion-900.webp 900w, img/servicios/facturacion-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo configurando la facturación electrónica junto al punto de venta" loading="lazy" decoding="async"></div>
       <div class="f-text">
         <span class="num">02 / 05</span>
         <h3>Facturación electrónica sin complicaciones</h3>
@@ -665,7 +634,7 @@
     </div>
 
     <div class="feature-row reveal">
-      <div class="f-visual"><img src="img/servicios/sistemas-1600.webp" srcset="img/servicios/sistemas-900.webp 900w, img/servicios/sistemas-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo planificando un sistema a la medida para un negocio" loading="lazy" decoding="async"><div class="ui br" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Ventas de hoy</b><span class="mono">en vivo</span></div><div class="big">$2,480.50<em>+12%</em></div><div class="bars"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:68%"></i><i style="--h:58%"></i><i style="--h:80%"></i><i style="--h:100%"></i></div></div></div>
+      <div class="f-visual"><img src="img/servicios/sistemas-1600.webp" srcset="img/servicios/sistemas-900.webp 900w, img/servicios/sistemas-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Equipo planificando un sistema a la medida para un negocio" loading="lazy" decoding="async"></div>
       <div class="f-text">
         <span class="num">03 / 05</span>
         <h3>Sistemas para tu negocio</h3>
@@ -676,7 +645,7 @@
     </div>
 
     <div class="feature-row reverse reveal">
-      <div class="f-visual"><img src="img/servicios/ia-1600.webp" srcset="img/servicios/ia-900.webp 900w, img/servicios/ia-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Taller práctico de inteligencia artificial para un equipo de trabajo" loading="lazy" decoding="async"><div class="ui bl" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v3M8 10.5v3M2.5 8h3M10.5 8h3M4.2 4.2l2 2M9.8 9.8l2 2M4.2 11.8l2-2M9.8 6.2l2-2"/></svg>Asistente de IA</b><span class="mono">prompt guardado</span></div><div class="bub out">Resume este contrato en 5 puntos</div><div class="bub in">1. Vigencia de 12 meses · 2. Pago mensual · 3. Penalidad por atraso…</div></div></div>
+      <div class="f-visual"><img src="img/servicios/ia-1600.webp" srcset="img/servicios/ia-900.webp 900w, img/servicios/ia-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Taller práctico de inteligencia artificial para un equipo de trabajo" loading="lazy" decoding="async"></div>
       <div class="f-text">
         <span class="num">04 / 05</span>
         <h3>IA para tu equipo</h3>
@@ -687,7 +656,7 @@
     </div>
 
     <div class="feature-row reveal">
-      <div class="f-visual"><img src="img/servicios/datos-1600.webp" srcset="img/servicios/datos-900.webp 900w, img/servicios/datos-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Especialista revisando servidores y la seguridad de los datos" loading="lazy" decoding="async"><div class="ui br" aria-hidden="true"><div class="hd"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7"/></svg>Roles y accesos</b><span class="mono">AES-256</span></div><div class="rowx"><span>Gerencia</span><span>Acceso total</span></div><div class="rowx"><span>Ventas</span><span>Clientes y pedidos</span></div><div class="rowx"><span>Caja</span><span class="no">Sin acceso a planilla</span></div></div></div>
+      <div class="f-visual"><img src="img/servicios/datos-1600.webp" srcset="img/servicios/datos-900.webp 900w, img/servicios/datos-1600.webp 1600w" sizes="(max-width:860px) 100vw, 560px" width="1600" height="1000" alt="Especialista revisando servidores y la seguridad de los datos" loading="lazy" decoding="async"></div>
       <div class="f-text">
         <span class="num">05 / 05</span>
         <h3>Protección de datos</h3>
