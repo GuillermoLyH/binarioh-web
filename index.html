@@ -346,7 +346,7 @@
 
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
-  .hero-stage{ position:relative; height:440svh; }
+  .hero-stage{ position:relative; height:520svh; }
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; will-change:opacity,transform; }
   .hero .scroll-cue{ z-index:3; }
@@ -378,28 +378,18 @@
   .c-cal em{ position:absolute; bottom:6px; right:10px; font-size:11px; color:#7a4f45; background:#f3f2ee; padding:0 4px; }
   .c-file{ background:#1b1d1c; color:#bfc4c0 !important; display:flex; align-items:center; gap:10px; font-size:12px; word-break:break-all; }
   .c-file .ic{ flex:none; width:24px; height:30px; border-radius:3px; background:#3a3f3b; box-shadow: inset 0 -8px 0 #2c302d; }
-  /* ===== Laptop con el panel ===== */
-  .laptop{ --lw:min(900px, 80vw, calc((100svh - 250px) * 1.45)); position:absolute; z-index:0; left:50%; top:56%; width:var(--lw); transform:translate(-50%,-50%); perspective:2400px; perspective-origin:50% 100%; opacity:0; will-change:transform,opacity; }
-  .rig{ position:relative; transform-style:preserve-3d; }
-  .lid{ position:relative; z-index:2; transform-origin:50% 100%; transform-style:preserve-3d; will-change:transform; }
-  .bezel{ position:relative; background:#0b0b0c; border-radius:3.2% 3.2% 1% 1% / 5% 5% 1.6% 1.6%; padding:2% 2% 2.4%; box-shadow:0 0 0 1px #3a3a3d, inset 0 0 0 1px #1d1d1f; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
-  .lback{ position:absolute; inset:0;  border-radius:3.2% 3.2% 1% 1% / 5% 5% 1.6% 1.6%; transform:rotateX(180deg); backface-visibility:hidden; -webkit-backface-visibility:hidden; background:radial-gradient(120% 90% at 50% 0%, #5d5e63, #3b3c40 55%, #2e2f33); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.4); display:grid; place-items:center; }
-  .lback img{ width:13%; opacity:.42; filter:brightness(0) invert(1); }
-  .screen{ position:relative; aspect-ratio:16/10; overflow:hidden; border-radius:.6% / 1%; background:#050505; }
-  .notch{ position:absolute; z-index:3; left:50%; top:0; width:11%; height:3.4%; transform:translateX(-50%); background:#0b0b0c; border-radius:0 0 8px 8px; }
-  .notch::after{ content:''; position:absolute; left:50%; top:38%; width:5px; height:5px; border-radius:50%; background:#1b2a1e; box-shadow:inset 0 0 0 1px #2a2a2c; transform:translateX(-50%); }
-  .glare{ position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(118deg, rgba(255,255,255,.07), transparent 32%); }
-  /* Base: una plancha que se acuesta hacia quien mira, con su canto frontal */
-  .deck{ position:absolute; left:-3.5%; width:107%; top:100%; height:84%; backface-visibility:hidden; transform-origin:50% 0; transform:translateY(2px) rotateX(90deg); transform-style:preserve-3d; border-radius:0 0 3% 3% / 0 0 5% 5%; background:linear-gradient(#3a3b3e, #2b2c2f 70%, #303134); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); }
-  .deck::before{ content:''; position:absolute; left:9%; right:9%; top:6%; height:44%; border-radius:6px; background:repeating-linear-gradient(0deg, transparent 0 calc(20% - 3px), #303134 calc(20% - 3px) 20%), repeating-linear-gradient(90deg, #1b1c1e 0 6.4%, #303134 6.4% 7.1%); }
-  .deck::after{ content:''; position:absolute; left:34%; right:34%; top:56%; height:34%; border-radius:8px; background:#333437; box-shadow:inset 0 0 0 1px rgba(255,255,255,.07); }
-  .lip{ position:absolute; left:0; right:0; top:100%; height:clamp(9px,1.5vw,16px); transform-origin:50% 0; transform:rotateX(-90deg); border-radius:0 0 16px 16px / 0 0 10px 10px; background:linear-gradient(#56575b, #2a2a2c 45%, #161618); }
-  .lip span{ position:absolute; left:50%; top:0; width:15%; height:46%; transform:translateX(-50%); border-radius:0 0 9px 9px; background:linear-gradient(#1c1c1e, #303033); }
-  .shadow{ position:absolute; left:-4%; right:-4%; top:96%; height:90px; background:radial-gradient(closest-side, rgba(0,0,0,.85), transparent); z-index:-1; pointer-events:none; }
-  .laptop.flat{ transform:translate(-50%,-50%) !important; } .laptop.flat .lid,.laptop.flat .rig{ transform:none !important; }
-
+  /* ===== Laptop 3D con el panel (js/laptop3d.js) ===== */
+  .laptop{ position:absolute; inset:0; z-index:0; opacity:0; pointer-events:none; will-change:opacity; }
+  .laptop .gl,.laptop .css3d{ position:absolute; inset:0; width:100%; height:100%; }
+  .screen-el{ width:1200px; height:750px; overflow:hidden; background:#050505; border-radius:4px; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .screen-el .notch{ position:absolute; z-index:3; left:50%; top:0; width:132px; height:24px; transform:translateX(-50%); background:#050505; border-radius:0 0 12px 12px; }
+  .screen-el .glare{ position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(118deg, rgba(255,255,255,.06), transparent 34%); }
+  .laptop:not(.ready) .screen-el{ visibility:hidden; }
+  /* Sin WebGL: pantalla plana con un marco simple */
+  .laptop.no3d{ display:grid; place-items:center; }
+  .laptop.no3d .screen-el{ visibility:visible; position:relative; transform:scale(var(--k,.6)); transform-origin:center; border:14px solid #0b0b0c; border-radius:18px; box-shadow:0 0 0 1px #3a3a3d; }
   /* Panel claro (diseñado a 1200×750 y escalado a la pantalla) */
-  .app{ position:absolute; left:0; top:0; width:1200px; height:750px; transform-origin:0 0; transform:scale(var(--k,.5)); display:grid; grid-template-columns:200px 1fr; background:#f6f6f3; color:#161616; font-family:var(--font); font-size:13px; line-height:1.35; text-align:left; opacity:0; --ink:#161616; --mut:#7b7b76; --line:#e7e6e1; --ok:#1f9a47; }
+  .app{ position:absolute; left:0; top:0; width:1200px; height:750px; display:grid; grid-template-columns:200px 1fr; background:#f6f6f3; color:#161616; font-family:var(--font); font-size:13px; line-height:1.35; text-align:left; opacity:0; --ink:#161616; --mut:#7b7b76; --line:#e7e6e1; --ok:#1f9a47; }
   .app svg{ flex:none; }
   .side{ background:#efefeb; border-right:1px solid var(--line); padding:24px 14px 16px; display:flex; flex-direction:column; gap:2px; }
   .side img{ height:16px; width:auto; align-self:flex-start; margin:0 10px 28px; filter:invert(1) hue-rotate(180deg) saturate(1.4); }
@@ -457,7 +447,6 @@
   #labelA{ top:50%; margin:0; } #labelB{ top:11svh; } #labelB span{ color:var(--green); }
   @media (max-width:760px){
     .hero{ padding:84px 20px 30px !important; }
-    .laptop{ --lw:92vw; top:46%; } .base{ width:106%; left:-3%; }
     .face.chaos{ font-size:10.5px; } .face.chaos > div{ padding:8px 10px; }
     #labelB{ top:9svh; }
   }
@@ -547,10 +536,8 @@
 
 <div class="hero-stage" id="heroStage">
 <header class="hero">
-  <div class="laptop" aria-hidden="true">
-    <div class="rig">
-      <div class="lid">
-        <div class="bezel"><div class="screen"><span class="notch"></span>
+  <div class="laptop" id="lap3d" aria-hidden="true">
+    <div class="screen-el"><span class="notch"></span>
       <div class="app">
         <aside class="side">
           <img src="logo-binarioh.png" alt="">
@@ -579,12 +566,7 @@
         </div>
       </div>
       <div class="glare"></div>
-        </div></div>
-        <div class="lback"><img src="favicon.svg" alt=""></div>
-      </div>
-      <div class="deck"><div class="lip"><span></span></div></div>
     </div>
-    <div class="shadow"></div>
   </div>
   <div class="cards" aria-hidden="true">
       <div class="card" data-k="wa"><div class="face chaos"><div class="c-wa"><span class="badge">12</span><i>¿Tienen disponible?</i><i>¿Hola??</i><i class="o">…</i></div></div></div>
@@ -807,7 +789,7 @@
   (function(){
     const stage=document.getElementById('heroStage'); if(!stage) return;
     const hero=stage.querySelector('.hero'), copy=stage.querySelector('.hero-copy'), cue=stage.querySelector('.scroll-cue');
-    const lap=stage.querySelector('.laptop'), rig=lap.querySelector('.rig'), lid=lap.querySelector('.lid'), scr=lap.querySelector('.screen'), app=lap.querySelector('.app');
+    const lap=stage.querySelector('.laptop'), scr=lap.querySelector('.screen-el'), app=lap.querySelector('.app');
     const slots=[...stage.querySelectorAll('.slot')], cards=[...stage.querySelectorAll('.card')];
     const A=document.getElementById('labelA'), B=document.getElementById('labelB');
     const navCta=document.getElementById('navCta');
@@ -818,47 +800,44 @@
     const smooth=t=>t*t*(3-2*t), out=t=>1-(1-t)**3;
     const fmt=(v,dec,pre)=>(pre||'')+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
     // Ventanas (progreso 0–1 de la sección):
-    // 0.04–0.16 el texto de portada se va · 0.12–0.29 frase "todo por separado"
-    // 0.27–0.36 aparece la laptop CERRADA (vista desde arriba) · 0.36–0.60 la tapa se abre y la cámara baja
-    // 0.44–0.54 se enciende la pantalla · 0.52–0.88 cada tarea vuela a su lugar · 0.86–0.94 frase final
+    // 0.03–0.11 el texto de portada se va · 0.09–0.35 frase "todo por separado" (se queda quieta para leerla)
+    // 0.34–0.41 aparece la laptop CERRADA · 0.41–0.62 la tapa se abre y la cámara baja hasta quedar de frente
+    // 0.50–0.58 se enciende la pantalla · 0.58–0.92 cada tarea vuela a su lugar · 0.91–0.97 frase final
     const D=[[12,26,-8],[87,24,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[31,19,12],[70,17,-6]];
     const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
     let geo=[], mobile=false, CW=230, CH=118;
     function measure(){
       mobile=innerWidth<=760; CW=mobile?150:230; CH=mobile?84:118;
-      lap.classList.add('flat');
-      app.style.setProperty('--k', scr.clientWidth/1200);
+      if(lap.classList.contains('no3d')) app.closest('.screen-el').style.setProperty('--k', Math.min(hero.clientWidth*(mobile?.92:.8), 900)/1228);
       const hr=hero.getBoundingClientRect();
-      geo=slots.map(sl=>{const r=sl.getBoundingClientRect();return {x:r.left-hr.left,y:r.top-hr.top,w:r.width,h:r.height}});
-      lap.classList.remove('flat');
+      const read=()=>slots.map(sl=>{const r=sl.getBoundingClientRect();return {x:r.left-hr.left,y:r.top-hr.top,w:r.width,h:r.height}});
+      geo = window.Lap3D ? window.Lap3D.measureOpen(read) : read();
     }
     function progress(){const r=stage.getBoundingClientRect();return {p:clamp(-r.top/Math.max(1,r.height-innerHeight)),r}}
     function render(p,time){
       const W=hero.clientWidth,H=hero.clientHeight;
-      const cOut=range(p,0.04,0.16);
+      const cOut=range(p,0.03,0.11);
       copy.style.opacity=String(1-cOut); copy.style.transform=`translate3d(0,${-cOut*8}vh,0)`;
       copy.style.pointerEvents=cOut>0.6?'none':'';
-      cue.style.opacity=String(1-range(p,0,0.06));
-      A.style.opacity=String(out(range(p,0.12,0.19))*(1-range(p,0.24,0.29)));
-      A.style.transform=`translate(-50%,calc(-50% + ${(1-range(p,0.12,0.22))*14}px))`;
+      cue.style.opacity=String(1-range(p,0,0.05));
+      A.style.opacity=String(out(range(p,0.09,0.14))*(1-range(p,0.30,0.35)));
+      A.style.transform=`translate(-50%,calc(-50% + ${((1-range(p,0.09,0.16))*14 - range(p,0.30,0.35)*18)}px))`;
       // Laptop: aparece cerrada, la tapa se levanta y la cámara baja hasta quedar de frente
-      const lo=smooth(range(p,0.36,0.60)), cam=smooth(range(p,0.38,0.66));
-      lap.style.opacity=String(range(p,0.27,0.32));
-      lap.style.transform=`translate(-50%,-50%) translate3d(0,${(1-cam)*-(mobile?14:27)}vh,0) scale(${0.74+0.26*cam})`;
-      rig.style.transform=`rotateX(${-36*(1-cam)}deg)`;
-      lid.style.transform=`rotateX(${-90*(1-lo)}deg)`;
-      app.style.opacity=String(range(p,0.44,0.54));
+      const lo=smooth(range(p,0.41,0.62)), cam=smooth(range(p,0.42,0.68));
+      lap.style.opacity=String(range(p,0.34,0.40));
+      if(window.Lap3D) window.Lap3D.pose(lo,cam);
+      app.style.opacity=String(range(p,0.50,0.58));
       // Cifras, barras y anillo
-      const g2=out(range(p,0.54,0.86));
+      const g2=out(range(p,0.60,0.90));
       kpis.forEach(k=>{ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.textContent=fmt(to*g2,dec,k.dataset.pre); });
       bars.forEach((el,i)=>{ el.style.transform=`scaleY(${out(range(g2,i*0.06,0.55+i*0.06)).toFixed(3)})`; });
       if(ring) ring.style.strokeDashoffset=String(194.8*(1-0.977*g2));
-      B.style.opacity=String(out(range(p,0.86,0.94)));
-      B.style.transform=`translate(-50%,${(1-range(p,0.86,0.96))*14}px)`;
+      B.style.opacity=String(out(range(p,0.91,0.97)));
+      B.style.transform=`translate(-50%,${(1-range(p,0.91,0.98))*14}px)`;
       const pos=mobile?M:D, dim=lerp(0.45,1,range(p,0.04,0.16));
       cards.forEach((c,i)=>{
         const g=geo[i]; if(!g) return;
-        const t=smooth(range(p,0.52+i*0.02,0.74+i*0.02));
+        const t=smooth(range(p,0.58+i*0.02,0.78+i*0.02));
         const [px,py,rot]=pos[i]; const s0=mobile?0.82:1;
         const drift=(1-t)*(reduced?0:1);
         const dx=Math.sin(time/1400+i*1.7)*6*drift, dy=Math.cos(time/1700+i*2.3)*6*drift;
@@ -874,6 +853,8 @@
     }
     if(reduced){ if(navCta){ new IntersectionObserver(e=>e.forEach(x=>navCta.classList.toggle('show',!x.isIntersecting))).observe(hero);} return; }
     measure(); addEventListener('resize',()=>{measure();ps=-1});
+    addEventListener('lap3d:ready',()=>{ lap.classList.add('ready'); measure(); ps=-1; });
+    if(window.Lap3D) lap.classList.add('ready');
     let ps=-1;
     function loop(time){
       const {p,r}=progress();
@@ -1096,5 +1077,6 @@
   })();
 </script>
 
+<script type="module" src="js/laptop3d.js"></script>
 </body>
 </html>
