@@ -151,10 +151,11 @@ function init() {
   const distFor = (cm, px) => cm * ch / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * px);
   let cur = { lo: 0, cam: 0, zm: 0, sd: 0 };
   // pose "a un lado" (servicios): centro y ancho de la laptop en px dentro de la portada, y cámara un poco elevada
-  let side = { cx: 0, cy: 0, w: 600, el: 8 };
+  // tf: inclinación de la tapa (1 natural, 0 recta) · scr: encuadrar por la pantalla en vez del cuerpo (celular)
+  let side = { cx: 0, cy: 0, w: 600, el: 8, tf: 1, scr: false };
   function apply(lo, cam, zm = 0, sd = 0) {
     // al acercarse, la tapa queda recta para ver la pantalla de frente; a un lado vuelve a su inclinación natural
-    const tilt = TILT * lerp(1 - zm, 1, sd);
+    const tilt = TILT * lerp(1 - zm, side.tf, sd);
     const a = -lo * (Math.PI / 2 + tilt);
     lid.rotation.x = a;
     cssLid.position.copy(lid.position); cssLid.rotation.x = a;
@@ -190,7 +191,7 @@ function init() {
     const ys = [new THREE.Vector3(0, 0, DL).applyMatrix4(lid.matrixWorld), new THREE.Vector3(0, 0, D / 2),
       new THREE.Vector3(0, TB, D / 2), new THREE.Vector3(0, 0, -D / 2)].map(v => v.project(camera).y);
     const bodyY = (Math.max(...ys) + Math.min(...ys)) / 2, scrY = ctr.clone().project(camera).y;
-    const focus = { y: lerp(lerp(bodyY, scrY, zm), bodyY, sd) };
+    const focus = { y: lerp(lerp(bodyY, scrY, zm), side.scr ? scrY : bodyY, sd) };
     const freeTop = lerp(mobile ? 70 : 60, mobile ? topR * 0.6 : topR, cam);
     const want0 = freeTop + (vh - freeTop) / 2;
     const want = lerp(lerp(want0, navH + (vh - navH) / 2 + (mobile ? -40 : 0), zm), side.cy, sd); // px desde arriba

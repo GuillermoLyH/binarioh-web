@@ -171,6 +171,27 @@
   const GAP = 104; // % del ancho: deja una franja oscura entre pantallas, como al cambiar de escritorio en una Mac
   const slide = s => smooth(range(s, 0.3, 0.56));
 
+  // En celular la pantalla es muy pequeña para leerla entera: una "cámara" se acerca a lo que está pasando
+  // en cada momento y se mueve con suavidad. Cuadros clave: [avance q, centro x, centro y, acercamiento] (px de la pantalla 1200×750)
+  const CAM = [
+    [[0, 261, 270, 2.3], [.34, 261, 270, 2.3], [.44, 745, 283, 1.85], [.84, 745, 283, 1.85], [.93, 700, 600, 2.2]], // chat → flujo → horas ahorradas
+    [[0, 300, 300, 2.3], [.3, 300, 300, 2.3], [.4, 300, 520, 2.3], [.84, 300, 520, 2.3], [.94, 900, 470, 2.1]],    // factura → firma y sello → aceptado
+    [[0, 280, 260, 2.3], [.26, 280, 260, 2.3], [.34, 280, 560, 2.0], [.47, 280, 560, 2.0], [.56, 880, 230, 2.2], [.65, 880, 230, 2.2], [.74, 880, 540, 2.2]], // tienda → pago → pedidos → inventario
+    [[0, 834, 187, 2.0], [.3, 834, 187, 2.0], [.39, 716, 290, 1.55]],                                               // pedido → respuesta
+    [[0, 370, 215, 1.75], [.47, 370, 215, 1.75], [.55, 322, 537, 2.0], [.66, 322, 537, 2.0], [.75, 900, 537, 2.0]], // datos → roles → servidor
+  ];
+  function camAt(i, q) {
+    const k = CAM[i]; let c = k[k.length - 1];
+    if (q <= k[0][0]) c = k[0];
+    else for (let j = 0; j < k.length - 1; j++) {
+      const a = k[j], b = k[j + 1];
+      if (q <= b[0]) { const t = smooth((q - a[0]) / (b[0] - a[0])); c = [q, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t]; break; }
+    }
+    const z = c[3], hx = 600 / z, hy = 375 / z; // que nunca se salga de la pantalla
+    return [clamp(c[1], hx, 1200 - hx), clamp(c[2], hy, 750 - hy), z];
+  }
+  const phoneMQ = matchMedia('(max-width:760px)');
+
   window.Svc = {
     slide, GAP,
     render(s, t) {
@@ -187,8 +208,11 @@
         const on = kin > 0.001 && kout < 0.999, sv = svs[i];
         if (sv) {
           css(sv, 'visibility', on ? 'visible' : 'hidden'); css(sv, 'opacity', on ? '1' : '0');
-          css(sv, 'transform', `translateX(${(((1 - kin) - kout) * GAP).toFixed(2)}%)`);
-          if (on) R[i](range(u, 0.06, 0.8), t);
+          const q = range(u, 0.06, 0.8);
+          let tf = `translateX(${(((1 - kin) - kout) * GAP).toFixed(2)}%)`;
+          if (phoneMQ.matches) { const [cx, cy, z] = camAt(i, q); tf += ` translate(600px,375px) scale(${z.toFixed(3)}) translate(${(-cx).toFixed(1)}px,${(-cy).toFixed(1)}px)`; }
+          css(sv, 'transform', tf);
+          if (on) R[i](q, t);
         }
         // texto: sale el anterior y luego entra el siguiente (sin encimarse)
         const cIn = i === 0 ? range(s, 0.46, 0.68) : range(u, -0.01, 0.1), cOut = i === 4 ? 0 : range(u, 0.86, 0.95);
