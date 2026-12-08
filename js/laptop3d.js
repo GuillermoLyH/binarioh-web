@@ -117,20 +117,7 @@ function init() {
   // cara de la pantalla (y=0, mira hacia abajo cuando está cerrada)
   const bez = new THREE.Mesh(flatRR(W - 0.34, DL - 0.34, R - 0.17), glass);
   bez.rotation.x = Math.PI; bez.position.set(0, -0.003, DL / 2); lid.add(bez);
-  // logo en la parte de atrás
-  const logo = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), new THREE.MeshPhysicalMaterial({ color: 0xd9dbe0, metalness: 1, roughness: 0.12, transparent: true, opacity: 0 }));
-  logo.rotation.x = -Math.PI / 2; logo.position.set(0, TL + 0.004, DL / 2); lid.add(logo);
-  fetch('favicon.svg').then(r => r.text()).then(svg => {
-    svg = svg.replace(/<style>.*?<\/style>/s, '').replace('<path', '<path fill="#fff"');
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas'); c.width = c.height = 512;
-      c.getContext('2d').drawImage(img, 0, 0, 512, 512);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-      logo.material.map = t; logo.material.opacity = 0.9; logo.material.needsUpdate = true; draw(true);
-    };
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }).catch(() => {});
+  // Tapa limpia, sin logo (aluminio liso como una laptop de producto)
 
   // Sombra de contacto
   const sc = document.createElement('canvas'); sc.width = sc.height = 256;
