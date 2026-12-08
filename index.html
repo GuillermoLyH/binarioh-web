@@ -346,8 +346,10 @@
 
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
-  .hero-stage{ position:relative; height:580svh; }
-  .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; }
+  .hero-stage{ position:relative; z-index:2; height:580svh; }
+  .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; overflow:visible; }
+  .hero .cards{ overflow:hidden; }
+  @media (min-width:761px){ .hero-stage + section{ padding-top:210px; } } /* aire bajo la base de la laptop */
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; will-change:opacity,transform; }
   .hero .scroll-cue{ z-index:3; }
   .cards{ position:absolute; inset:0; z-index:1; pointer-events:none; }
@@ -379,7 +381,7 @@
   .c-file{ background:#1b1d1c; color:#bfc4c0 !important; display:flex; align-items:center; gap:10px; font-size:12px; word-break:break-all; }
   .c-file .ic{ flex:none; width:24px; height:30px; border-radius:3px; background:#3a3f3b; box-shadow: inset 0 -8px 0 #2c302d; }
   /* ===== Laptop 3D con el panel (js/laptop3d.js) ===== */
-  .laptop{ position:absolute; inset:0; z-index:0; opacity:0; pointer-events:none; will-change:opacity; }
+  .laptop{ position:absolute; left:0; right:0; top:0; height:calc(100% + 30svh); z-index:0; opacity:0; pointer-events:none; will-change:opacity; }
   .laptop .gl,.laptop .css3d{ position:absolute; inset:0; width:100%; height:100%; }
   .screen-el{ width:1200px; height:750px; overflow:hidden; background:#050505; border-radius:4px; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
   .screen-el .notch{ position:absolute; z-index:3; left:50%; top:0; width:132px; height:24px; transform:translateX(-50%); background:#050505; border-radius:0 0 12px 12px; }
@@ -443,7 +445,7 @@
   .slot .meta i{ width:6px; height:6px; border-radius:50%; background:#3cc84a; flex:none; }
   .hero .stage-label{ position:absolute; z-index:2; left:50%; transform:translateX(-50%); width:min(760px,90vw); text-align:center; font-size:clamp(24px,3vw,36px); font-weight:700; letter-spacing:-.025em; line-height:1.2; opacity:0; margin:0; text-wrap:balance; }
   .hero .stage-label span{ color:var(--gray); }
-  .hero .stage-label{ max-width:none; color:var(--white); font-family:var(--font); }
+  .hero .stage-label{ max-width:none; color:var(--white); font-family:var(--font); z-index:4; text-shadow:0 2px 14px rgba(0,0,0,.95), 0 0 34px rgba(0,0,0,.9), 0 0 70px rgba(0,0,0,.8); }
   #labelA{ top:50%; margin:0; } #labelB{ top:max(86px, 10svh); } #labelB span{ color:var(--green); }
   @media (min-width:1000px){ #labelB{ width:min(1100px,92vw); font-size:clamp(26px,2.2vw,34px); } }
   @media (max-width:760px){
@@ -805,7 +807,7 @@
     // 0.32–0.38 aparece la laptop CERRADA · 0.38–0.56 la tapa se abre y la cámara baja hasta quedar de frente
     // 0.46–0.54 se enciende la pantalla · 0.56–0.67 frase "todo conectado" · 0.66–0.80 la cámara se acerca a la pantalla
     // 0.70–0.97 cada tarea vuela a su lugar en el panel, ya de cerca
-    const D=[[12,26,-8],[87,24,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[31,19,12],[70,17,-6]];
+    const D=[[11,32,-8],[88,30,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[30,30,12],[70,28,-6]];
     const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
     let geo=[], mobile=false, CW=230, CH=118;
     function measure(){
@@ -836,7 +838,7 @@
       if(ring) ring.style.strokeDashoffset=String(194.8*(1-0.977*g2));
       B.style.opacity=String(out(range(p,0.56,0.61))*(1-range(p,0.63,0.67)));
       B.style.transform=`translate(-50%,${(1-range(p,0.56,0.62))*14 - range(p,0.63,0.67)*24}px)`;
-      const pos=mobile?M:D, dim=lerp(0.45,1,range(p,0.04,0.16));
+      const pos=mobile?M:D, dim=lerp(0.45,1,range(p,0.04,0.16))*(1-0.7*Math.max(+A.style.opacity||0,+B.style.opacity||0));
       cards.forEach((c,i)=>{
         const g=geo[i]; if(!g) return;
         const t=smooth(range(p,0.70+i*0.016,0.86+i*0.016));

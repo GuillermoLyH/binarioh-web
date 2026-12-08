@@ -137,21 +137,22 @@ function init() {
 
   // ---- Pose: abrir (0 cerrada → 1 abierta) y cámara (0 desde arriba → 1 de frente) ----
   const TILT = 7 * Math.PI / 180;
-  let vw = 1, vh = 1, mobile = false, last = '', topR = 0;
+  let vw = 1, vh = 1, ch = 1, mobile = false, last = '', topR = 0; // vh: alto visible de la portada · ch: alto del lienzo (sigue por debajo)
   const labelB = document.getElementById('labelB');
   const lerp = (a, b, t) => a + (b - a) * t;
   function size() {
-    vw = host.clientWidth; vh = host.clientHeight; mobile = vw <= 760;
+    vw = host.clientWidth; ch = host.clientHeight; vh = host.parentElement.clientHeight || ch; mobile = vw <= 760;
     // espacio que ocupa la frase final de arriba (la laptop abierta va debajo)
     topR = labelB ? labelB.offsetTop + labelB.offsetHeight + 22 : vh * 0.2;
-    renderer.setSize(vw, vh, false); css.setSize(vw, vh);
-    camera.aspect = vw / vh; camera.updateProjectionMatrix(); last = '';
+    renderer.setSize(vw, ch, false); css.setSize(vw, ch);
+    camera.aspect = vw / ch; camera.updateProjectionMatrix(); last = '';
   }
   // distancia para que un ancho (cm) ocupe px en pantalla
-  const distFor = (cm, px) => cm * vh / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * px);
+  const distFor = (cm, px) => cm * ch / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * px);
   let cur = { lo: 0, cam: 0, zm: 0 };
   function apply(lo, cam, zm = 0) {
-    const a = -lo * (Math.PI / 2 + TILT);
+    const tilt = TILT * (1 - zm); // al acercarse, la tapa queda recta para ver la pantalla de frente
+    const a = -lo * (Math.PI / 2 + tilt);
     lid.rotation.x = a;
     cssLid.position.copy(lid.position); cssLid.rotation.x = a;
     const avail = Math.max(240, vh - topR - 16); // alto libre para la laptop abierta
@@ -164,14 +165,15 @@ function init() {
     const eyeY = TB + 3.2, tzO = -D / 2 - Math.sin(TILT) * DL * 0.4;
     const tO = new THREE.Vector3(0, eyeY, tzO), pO = new THREE.Vector3(0, eyeY, tzO + dOpen);
     // acercamiento final: la pantalla queda de frente y llena casi toda la vista (debajo del menú)
-    const ctr = new THREE.Vector3(0, lid.position.y + Math.cos(TILT) * (SZ0 + SH / 2) * lo, lid.position.z - Math.sin(TILT) * (SZ0 + SH / 2) * lo);
+    const ctr = new THREE.Vector3(0, lid.position.y + Math.cos(tilt) * (SZ0 + SH / 2) * lo, lid.position.z - Math.sin(tilt) * (SZ0 + SH / 2) * lo);
     const navH = mobile ? 76 : 84;
     const dispPx = mobile ? vw * 1.0 : Math.min(vw * 0.94, (vh - navH - 26) * 1.6);
     const dZ = distFor(SW, dispPx);
-    const pZ = ctr.clone().add(new THREE.Vector3(0, Math.sin(TILT), Math.cos(TILT)).multiplyScalar(dZ));
+    // cámara baja (a la altura de la base) y mirando recto: la pantalla se ve de frente y la base como una línea fina
+    const pZ = new THREE.Vector3(0, TB + 1.6, ctr.z + dZ), tZ = new THREE.Vector3(0, TB + 1.6, ctr.z);
     const pos = new THREE.Vector3().lerpVectors(pC, pO, cam), tgt = new THREE.Vector3().lerpVectors(tC, tO, cam);
     camera.position.lerpVectors(pos, pZ, zm);
-    camera.lookAt(tgt.lerp(ctr, zm));
+    camera.lookAt(tgt.lerp(tZ, zm));
     camera.clearViewOffset(); camera.updateMatrixWorld();
     // encuadre: el centro vertical de la laptop (de la tapa al frente de la base) cae en el centro del espacio libre;
     // al acercar, manda el centro de la pantalla
@@ -181,10 +183,10 @@ function init() {
     const bodyY = (Math.max(...ys) + Math.min(...ys)) / 2, scrY = ctr.clone().project(camera).y;
     const focus = { y: lerp(bodyY, scrY, zm) };
     const freeTop = lerp(mobile ? 70 : 60, mobile ? topR * 0.6 : topR, cam);
-    const want0 = (freeTop + (vh - freeTop) / 2) / vh;
-    const want = lerp(want0, (navH + (vh - navH) / 2 + (mobile ? -40 : 0)) / vh, zm);
-    const fy = (1 - focus.y) / 2 * vh;
-    camera.setViewOffset(vw, vh, 0, fy - want * vh, vw, vh);
+    const want0 = freeTop + (vh - freeTop) / 2;
+    const want = lerp(want0, navH + (vh - navH) / 2 + (mobile ? -40 : 0), zm); // px desde arriba
+    const fy = (1 - focus.y) / 2 * ch;
+    camera.setViewOffset(vw, ch, 0, fy - want, vw, ch);
     camera.updateMatrixWorld();
     // la pantalla HTML solo se ve cuando mira hacia la cámara (CSS3D no respeta bien backface-visibility)
     cssScene.updateMatrixWorld(true);
@@ -194,7 +196,7 @@ function init() {
     screenEl.style.visibility = facing ? '' : 'hidden';
   }
   function draw(force) {
-    const k = cur.lo.toFixed(4) + cur.cam.toFixed(4) + cur.zm.toFixed(4) + vw + 'x' + vh;
+    const k = cur.lo.toFixed(4) + cur.cam.toFixed(4) + cur.zm.toFixed(4) + vw + 'x' + vh + 'x' + ch;
     if (!force && k === last) return; last = k;
     apply(cur.lo, cur.cam, cur.zm);
     renderer.render(scene, camera); css.render(cssScene, camera);
@@ -206,7 +208,7 @@ function init() {
     pose(lo, cam, zm = 0) { cur.lo = lo; cur.cam = cam; cur.zm = zm; draw(false); },
     // mide algo (los huecos del panel) con la laptop abierta y la pantalla ya acercada
     measureOpen(fn) {
-      if (host.clientWidth !== vw || host.clientHeight !== vh) size();
+      if (host.clientWidth !== vw || host.clientHeight !== ch) size();
       apply(1, 1, 1); css.render(cssScene, camera);
       const out = fn();
       last = ''; draw(true);
