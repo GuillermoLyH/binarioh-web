@@ -983,12 +983,39 @@
   .btn-outline{ background-image: radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,calc(var(--hl) * .14)), transparent 70%); }
   .btn-primary.swell, .btn-outline.swell, nav .cta.swell, .contact-form button.swell{ scale:1.035; --hl:1; }
   @property --hl{ syntax:'<number>'; inherits:true; initial-value:0; }
+  /* ===== Vidrio con el dedo (solo táctil) ===== */
+  @media (hover:none) and (pointer:coarse){
+    .btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"], .menu-btn, .arrow{ transition:background-color .2s ease, box-shadow .35s ease, scale .55s var(--spring-pop), transform .55s var(--spring), opacity .3s ease, --hl .25s ease; }
+    .btn-primary:active, .btn-outline:active, .contact-form button[type="submit"]:active, .arrow:active, .menu-btn:active{ transform:none; }
+    .btn-primary.lg-press, .btn-outline.lg-press, nav .cta.lg-press, .contact-form button.lg-press, .menu-btn.lg-press, .arrow.lg-press{
+      scale:1.06; --hl:1; transition-duration:.2s, .2s, .22s, .2s, .2s, .15s;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.32), inset 0 1px 0 rgba(255,255,255,.55), 0 10px 28px -8px rgba(0,0,0,.6), 0 0 22px -6px rgba(255,255,255,.28); }
+    .menu-btn.lg-press, .arrow.lg-press{ background-color:rgba(255,255,255,.1); }
+    .js .shelf .tile, .tile{ transition:opacity .8s var(--ease), transform .9s var(--ease), border-color .2s ease, scale .6s var(--spring); transition-delay:calc(var(--ti,0) * 80ms), calc(var(--ti,0) * 80ms), 0s, 0s; }
+    .js .shelf .tile.lg-press, .tile.lg-press{ scale:.985; border-color:rgba(255,255,255,.22); transition-duration:.8s, .9s, .2s, .25s; }
+    .tile.lg-press::before{ opacity:1; transition-duration:.15s; background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.12), transparent 65%); }
+  }
+  /* barra de servicios táctil: lente de vidrio que viaja y se infla bajo el dedo */
+  .svc-prog.lg-tabs{ position:relative; pointer-events:auto; touch-action:pan-y; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; }
+  .svc-prog.lg-tabs::after{ content:''; position:absolute; inset:-18px -6px; }
+  .lg-lens{ position:absolute; left:0; top:50%; width:calc(var(--lw,40px) + 10px); height:12px; margin:-6px 0 0 -5px; border-radius:99px; pointer-events:none; opacity:0;
+    transform:translateX(var(--lx,0px)); background:rgba(255,255,255,.07);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.26), inset 0 1px 1px rgba(255,255,255,.45), 0 4px 14px rgba(0,0,0,.45);
+    -webkit-backdrop-filter:blur(1.5px) brightness(1.5); backdrop-filter:blur(1.5px) brightness(1.5);
+    transition:transform .6s var(--spring), scale .45s var(--spring-pop), opacity .3s ease; }
+  .lg-on .lg-lens{ opacity:1; }
+  .lg-drag .lg-lens{ opacity:1; scale:1.12 1.6; background:rgba(255,255,255,.16); transition:transform .09s linear, scale .35s var(--spring-pop), opacity .2s ease, background-color .2s ease; }
+  /* el menú del celular nace del botón que lo abre y vuelve a él al cerrarse */
+  @media (max-width:800px){
+    nav .links{ clip-path:circle(22px at var(--mbx, calc(100% - 40px)) var(--mby, 36px)); transition:opacity .35s ease .1s, visibility 0s linear .6s, clip-path .55s cubic-bezier(.5,0,.75,0); }
+    nav.open .links{ clip-path:circle(150% at var(--mbx, calc(100% - 40px)) var(--mby, 36px)); transition:opacity .2s ease, clip-path .8s var(--spring); }
+  }
   /* interruptores: la perilla se vuelve vidrio mientras cruza y se asienta blanca */
   .tg::after{ animation:tgOff .6s var(--ease); }
   .tg.on::after{ animation:tgOn .6s var(--ease); }
   @keyframes tgOn{ 40%{ scale:1.5 1.3; background:rgba(255,255,255,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 2px 3px rgba(255,255,255,.8), 0 3px 8px rgba(0,0,0,.22); } }
   @keyframes tgOff{ 40%{ scale:1.5 1.3; background:rgba(255,255,255,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 2px 3px rgba(255,255,255,.8), 0 3px 8px rgba(0,0,0,.22); } }
-  @media (prefers-reduced-motion: reduce){ .btn-primary.swell, .btn-outline.swell, nav .cta.swell, .contact-form button.swell{ scale:1; } .tg::after, .tg.on::after{ animation:none; } }
+  @media (prefers-reduced-motion: reduce){ .btn-primary.swell, .btn-outline.swell, nav .cta.swell, .contact-form button.swell{ scale:1; } .tg::after, .tg.on::after{ animation:none; } nav .links, nav.open .links{ clip-path:none !important; } }
 </style>
 </head>
 <body>
@@ -1415,7 +1442,10 @@
   window.addEventListener('scroll', onScrollNav, { passive:true }); onScrollNav();
 
   const menuBtn = document.getElementById('menuBtn');
-  const setMenu = open => { navEl.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.querySelector('.lbl').textContent = open ? 'Cerrar' : 'Menú'; document.body.style.overflow = open ? 'hidden' : ''; };
+  // el menú nace del botón: su círculo de recorte parte del centro del botón
+  const menuOrigin = () => { const mr = menuBtn.getBoundingClientRect(), nl = document.getElementById('navLinks'); if (!mr.width) return; const x = (mr.left + mr.width / 2).toFixed(0) + 'px', y = (mr.top + mr.height / 2).toFixed(0) + 'px'; if (nl.style.getPropertyValue('--mbx') === x && nl.style.getPropertyValue('--mby') === y) return; const tr = nl.style.transition; nl.style.transition = 'none'; nl.style.setProperty('--mbx', x); nl.style.setProperty('--mby', y); void nl.offsetWidth; nl.style.transition = tr; };
+  menuOrigin(); addEventListener('resize', menuOrigin); navEl.addEventListener('transitionend', e => { if (e.target.classList && e.target.classList.contains('wrap')) menuOrigin(); });
+  const setMenu = open => { menuOrigin(); navEl.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.querySelector('.lbl').textContent = open ? 'Cerrar' : 'Menú'; document.body.style.overflow = open ? 'hidden' : ''; };
   menuBtn.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
   document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -1443,6 +1473,7 @@
     // 0.46–0.54 se enciende la pantalla · 0.56–0.67 frase "todo conectado" · 0.66–0.80 la cámara se acerca a la pantalla
     // 0.70–0.97 cada tarea vuela a su lugar en el panel, ya de cerca
     // Después (s de 0 a 5.9): la laptop se va a un lado, el panel cambia a cada servicio (s = 0.5 + i) y su texto aparece al lado
+    let lensSync=null;
     let F=480/1188; const SN=5.9; // parte del recorrido para la portada (se lee del CSS) · largo de los servicios
     const D=[[11,32,-8],[88,30,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[30,30,12],[70,28,-6]];
     const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
@@ -1545,6 +1576,7 @@
       });
       if(navCta) navCta.classList.toggle('show',p>0.1);
       if(window.Svc) window.Svc.render(s,time);
+      if(lensSync) lensSync(s);
       if(tel) window.Tel.render(p,s,time,window.Svc?window.Svc.capH:0,window.Svc?window.Svc.capVis:0);
     }
     if(reduced){ if(navCta){ new IntersectionObserver(e=>e.forEach(x=>navCta.classList.toggle('show',!x.isIntersecting))).observe(hero);} return; }
@@ -1556,6 +1588,30 @@
       const tot=stage.offsetHeight-innerHeight, y=stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*(0.95+i)/SN);
       if(Math.abs(scrollY-y)>innerHeight*0.3) scrollTo({top:y,behavior:'auto'});
     });
+    // en pantallas táctiles la barra de servicios es un control de vidrio: tocar o deslizar el dedo
+    // por ella lleva a ese servicio, y una lente de vidrio viaja sobre el servicio actual
+    const prog=capsEl&&capsEl.querySelector('.svc-prog');
+    if(prog&&matchMedia('(hover:none) and (pointer:coarse)').matches){
+      prog.classList.add('lg-tabs');
+      const lens=document.createElement('span'); lens.className='lg-lens'; prog.appendChild(lens);
+      const segs=[...prog.querySelectorAll('i')];
+      let drag=false, last=-1, idx=-1;
+      const yFor=v=>{const tot=stage.offsetHeight-innerHeight; return stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*v/SN);};
+      const place=(x,live)=>{ // x en px dentro de la barra
+        const w=prog.clientWidth, sw=w/5, lx=Math.max(0,Math.min(w-sw,x-sw/2));
+        lens.style.setProperty('--lx',lx.toFixed(1)+'px'); lens.style.setProperty('--lw',sw.toFixed(1)+'px');
+      };
+      lensSync=s=>{ const on=s>0.4; if(prog.classList.contains('lg-on')!==on) prog.classList.toggle('lg-on',on); if(drag) return; const i=Math.max(0,Math.min(4,Math.floor(s-0.5))); if(i===idx) return; idx=i; const sw=prog.clientWidth/5; place(sw*i+sw/2); };
+      const at=e=>{const r=prog.getBoundingClientRect(); return Math.max(0,Math.min(r.width,e.clientX-r.left));};
+      const go=(x,smooth)=>{ const w=prog.clientWidth, v=Math.max(0.55,Math.min(4.95,0.5+x/w*5)); const i=Math.min(4,Math.floor(v-0.5));
+        if(i!==last){ last=i; if(drag&&navigator.vibrate) navigator.vibrate(6); }
+        scrollTo({top:yFor(smooth?0.95+i:v),behavior:smooth?'smooth':'auto'}); };
+      let x0=0, moved=false;
+      prog.addEventListener('pointerdown',e=>{ drag=true; moved=false; x0=e.clientX; last=-1; prog.setPointerCapture(e.pointerId); prog.classList.add('lg-drag'); place(at(e)); });
+      prog.addEventListener('pointermove',e=>{ if(!drag) return; if(Math.abs(e.clientX-x0)>6) moved=true; if(moved){ place(at(e)); go(at(e),false); } });
+      const end=e=>{ if(!drag) return; drag=false; prog.classList.remove('lg-drag'); const x=at(e); go(x,!moved); idx=-1; const sw=prog.clientWidth/5; place(sw*Math.min(4,Math.floor(x/sw))+sw/2); };
+      prog.addEventListener('pointerup',end); prog.addEventListener('pointercancel',()=>{drag=false;prog.classList.remove('lg-drag');idx=-1;});
+    }
     measure(); addEventListener('resize',()=>{measure();ps=-1});
     addEventListener('lap3d:ready',()=>{ lap.classList.add('ready'); measure(); ps=-1; });
     if(window.Lap3D) lap.classList.add('ready');

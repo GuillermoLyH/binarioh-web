@@ -131,3 +131,27 @@
   addEventListener('resize', () => { lastW = 0; setTimeout(update, 200); });
   update();
 })();
+
+// Vidrio con el dedo (solo pantallas táctiles): al tocar, el botón o la tarjeta se infla
+// como vidrio con un brillo justo donde está el dedo, y al soltar vuelve con resorte.
+(function () {
+  const touch = matchMedia('(hover: none) and (pointer: coarse)');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SEL = '.btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"], .menu-btn, .tile, .arrow';
+  let cur = null;
+  const off = () => { if (cur) { cur.classList.remove('lg-press'); cur = null; } };
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || !touch.matches) return;
+    const el = e.target.closest(SEL); if (!el) return;
+    off();
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+    el.classList.add('lg-press'); cur = el;
+  }, { passive: true });
+  // al soltar se queda un instante inflado para que se vea, luego se asienta
+  const up = () => { const el = cur; if (!el) return; cur = null; setTimeout(() => el.classList.remove('lg-press'), 90); };
+  document.addEventListener('pointerup', up, { passive: true });
+  document.addEventListener('pointercancel', off, { passive: true }); // el dedo empezó a hacer scroll
+  addEventListener('scroll', off, { passive: true });
+})();
