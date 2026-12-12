@@ -160,9 +160,9 @@
   }
   .btn-primary .arr{ width:15px; height:15px; margin-right:-2px; transition:transform .25s var(--ease); }
   @media (hover:hover){
-    .btn-primary:hover{ background:#ffffff; }
+    .btn-primary:hover{ background-color:#ffffff; }
     .btn-primary:hover .arr{ transform:translateX(2px); }
-    .btn-outline:hover{ background:rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+    .btn-outline:hover{ background-color:rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
   }
   .btn-primary:active, .btn-outline:active, .contact-form button[type="submit"]:active{ transform:scale(.98); }
   .btn-lg{ height:48px; padding:0 20px; font-size:15.5px; }
@@ -208,7 +208,7 @@
   .contact-form textarea{ min-height:120px; resize:vertical; }
   .contact-form button[type="submit"]{ width:100%; height:48px; margin-top:6px; background:#ededed; color:#0a0a0a; border:0;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.5); }
-  @media (hover:hover) and (pointer:fine){ .contact-form button[type="submit"]:hover{ background:#fff; } }
+  @media (hover:hover) and (pointer:fine){ .contact-form button[type="submit"]:hover{ background-color:#fff; } }
   .contact-form button[type="submit"]:disabled{ opacity:.6; cursor:default; transform:none; }
   .form-msg{ display:none; text-align:center; font-size:14px; padding:12px; border-radius:10px; }
   .form-msg.success{ background:rgba(94,235,91,.1); color:var(--green); }
@@ -956,6 +956,39 @@
   @media (prefers-reduced-motion: reduce){
     .js .reveal{ filter:none; } .sw-in, .sw-out, .form-msg{ animation:none; }
   }
+
+  /* ===== Vidrio líquido: menú, botones que se inflan bajo el cursor e interruptores ===== */
+  nav.scrolled .wrap{
+    background:rgba(16,16,16,.68); border-color:rgba(255,255,255,.09); border-radius:18px;
+    -webkit-backdrop-filter:blur(18px) saturate(180%) brightness(1.08); backdrop-filter:blur(18px) saturate(180%) brightness(1.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.04), inset 1px 0 0 rgba(255,255,255,.05), inset -1px 0 0 rgba(255,255,255,.05), 0 14px 40px -16px rgba(0,0,0,.85);
+  }
+  /* en Chrome el vidrio además dobla lo que pasa por detrás, en el borde, como un lente */
+  nav.scrolled.lg-refract .wrap{ -webkit-backdrop-filter:url(#lgRefract) blur(16px) saturate(180%) brightness(1.08); backdrop-filter:url(#lgRefract) blur(16px) saturate(180%) brightness(1.08); }
+  nav .ind{ background:rgba(255,255,255,.07); border-radius:10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.06);
+    transition: transform .6s var(--spring), width .6s var(--spring), opacity .25s ease; }
+  /* la cápsula funciona como lupa: el texto que queda bajo ella se agranda un poco */
+  nav .links a{ transition:color .25s ease, scale .5s var(--spring); }
+  @media (hover:hover) and (pointer:fine){ nav .links a:hover{ scale:1.06; } }
+  @media (max-width:800px){
+    nav .links{ background:rgba(6,6,6,.88); -webkit-backdrop-filter:blur(28px) saturate(170%); backdrop-filter:blur(28px) saturate(170%); }
+    nav.open .wrap{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  }
+  /* botones que se inflan bajo el cursor, con un brillo que lo sigue */
+  .btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"]{
+    --mx:50%; --my:50%; --hl:0;
+    background-image: radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,calc(var(--hl) * .55)), transparent 70%);
+    transition: background-color .2s ease, box-shadow .2s ease, transform .55s var(--spring), scale .6s var(--spring), translate .6s var(--spring), opacity .3s ease, --hl .3s ease;
+  }
+  .btn-outline{ background-image: radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,calc(var(--hl) * .14)), transparent 70%); }
+  .btn-primary.swell, .btn-outline.swell, nav .cta.swell, .contact-form button.swell{ scale:1.035; --hl:1; }
+  @property --hl{ syntax:'<number>'; inherits:true; initial-value:0; }
+  /* interruptores: la perilla se vuelve vidrio mientras cruza y se asienta blanca */
+  .tg::after{ animation:tgOff .6s var(--ease); }
+  .tg.on::after{ animation:tgOn .6s var(--ease); }
+  @keyframes tgOn{ 40%{ scale:1.5 1.3; background:rgba(255,255,255,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 2px 3px rgba(255,255,255,.8), 0 3px 8px rgba(0,0,0,.22); } }
+  @keyframes tgOff{ 40%{ scale:1.5 1.3; background:rgba(255,255,255,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 2px 3px rgba(255,255,255,.8), 0 3px 8px rgba(0,0,0,.22); } }
+  @media (prefers-reduced-motion: reduce){ .btn-primary.swell, .btn-outline.swell, nav .cta.swell, .contact-form button.swell{ scale:1; } .tg::after, .tg.on::after{ animation:none; } }
 </style>
 </head>
 <body>
@@ -1371,6 +1404,7 @@
 </footer>
 
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgRefract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="lgMap" result="map" preserveAspectRatio="none" x="0" y="0" width="100%" height="100%"/><feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <script src="js/motion.js"></script>
 <script src="js/servicios.js"></script>
 <script src="js/telefono.js"></script>
