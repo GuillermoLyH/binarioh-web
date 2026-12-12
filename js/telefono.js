@@ -176,7 +176,7 @@
       nds.forEach((n, k) => { cls(n, 'done', q >= Q[k] + 0.035); cls(n, 'act', q >= Q[k] - 0.025 && q < Q[k] + 0.035); });
       cns.forEach((l, k) => css(l, 'transform', `scaleY(${range(q, Q[k] + 0.03, Q[k + 1] - 0.02).toFixed(3)})`));
       const g = out(range(q, 0.76, 0.88));
-      txt(hrs, (12.5 * g).toFixed(1) + ' h'); txt(tk, String(Math.round(248 * g)));
+      Motion.roll(hrs, '0.0 h', '12.5 h', g); Motion.roll(tk, '0', '248', g);
       const max = Math.max(0, c.offsetHeight - vis), flT = fl.offsetTop - 6;
       const lastB = nds[5].offsetTop + fl.offsetTop + nds[5].offsetHeight + 14;
       let y = lerp(0, flT, smooth(range(q, 0.29, 0.36)));
@@ -205,13 +205,13 @@
       });
       items.forEach(it => { const k = out(range(q, +it.dataset.at, +it.dataset.at + 0.04)); css(it, 'opacity', k.toFixed(3)); css(it, 'transform', `translateX(${((1 - k) * -10).toFixed(1)}px)`); });
       const g = out(range(q, 0.32, 0.42));
-      tv.forEach(b => txt(b, money(+b.dataset.to * g)));
+      tv.forEach(b => Motion.roll(b, money(0), money(+b.dataset.to), g));
       css(sig, 'strokeDashoffset', (L * (1 - range(q, 0.44, 0.58))).toFixed(1));
       const k = range(q, 0.76, 0.81);
       css(stamp, 'opacity', k > 0 ? '1' : '0');
       css(stamp, 'transform', `rotate(-8deg) scale(${(1.6 - 0.6 * back(k)).toFixed(3)})`);
       let si = 0; STEPS.forEach((s, j) => { if (q >= s[0]) si = j; });
-      txt(state, STEPS[si][1]); cls(state, 'ok', q >= 0.76);
+      Motion.swap(state, STEPS[si][1]); cls(state, 'ok', q >= 0.76);
       css(pr, 'transform', `scaleX(${(0.08 + 0.92 * range(q, 0.02, 0.9)).toFixed(3)})`);
       const max = Math.max(0, c.offsetHeight - vis);
       let y = lerp(0, tot.offsetTop + tot.offsetHeight + 20 - vis, smooth(range(q, 0.3, 0.38)));
@@ -236,8 +236,8 @@
       const press = (q > 0.2 && q < 0.24) || (q > 0.43 && q < 0.47);
       css(tap, 'transform', `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${press ? 0.72 : 1})`);
       css(tap, 'opacity', (range(q, 0.02, 0.06) * (1 - range(q, 0.5, 0.55))).toFixed(3));
-      const added = q >= 0.23; cls(add, 'added', added); txt(add, added ? 'Agregado' : 'Agregar');
-      txt(badge, added ? '1' : '0'); css(badge, '--bp', back(range(q, 0.23, 0.28)).toFixed(3));
+      const added = q >= 0.23; cls(add, 'added', added); Motion.swap(add, added ? 'Agregado' : 'Agregar');
+      Motion.roll(badge, '0', '1', smooth(range(q, 0.23, 0.27))); css(badge, '--bp', back(range(q, 0.23, 0.28)).toFixed(3));
       const kc = out(range(q, 0.26, 0.32)); css(ck, 'opacity', kc.toFixed(3)); css(ck, 'transform', `translateY(${((1 - kc) * 20).toFixed(1)}px)`);
       const tt = out(range(q, 0.46, 0.5)) * (1 - range(q, 0.58, 0.62)); css(toast, 'opacity', tt.toFixed(3)); css(toast, 'transform', `translate(-50%,${((1 - out(range(q, 0.46, 0.5))) * -10).toFixed(1)}px)`);
       // del lado del negocio: la venta aparece sola en el panel
@@ -248,8 +248,8 @@
       const k = smooth(range(q, 0.6, 0.68));
       rows.forEach(r => css(r, 'transform', `translateY(${((1 - k) * -100).toFixed(1)}%)`));
       css(nw, 'opacity', k.toFixed(3));
-      txt(sales, money(1248 + 8.5 * out(range(q, 0.62, 0.7)))); txt(ords, q >= 0.64 ? '38' : '37');
-      const v = range(q, 0.72, 0.76); css(c1, '--w', (0.46 - 0.02 * v).toFixed(3)); txt(c1n, v >= 0.5 ? '22' : '23');
+      Motion.roll(sales, money(1248), money(1256.5), range(q, 0.62, 0.7)); Motion.roll(ords, '37', '38', range(q, 0.63, 0.67));
+      const v = range(q, 0.72, 0.76); css(c1, '--w', (0.46 - 0.02 * v).toFixed(3)); Motion.roll(c1n, '23', '22', v);
       appear(rs, out(range(q, 0.8, 0.85)), 8);
       const max = Math.max(0, cB.offsetHeight - vis);
       return { b: clamp(lerp(0, ih.offsetTop - 8, smooth(range(q, 0.72, 0.79))), 0, max) };
@@ -297,7 +297,7 @@
         css(pz[ri], 'opacity', range(q, end, end + 0.03).toFixed(3));
       });
       const locked = q >= 0.44;
-      cls(lp, 'on', locked); txt(lk, locked ? 'Cifrado' : 'Sin cifrar');
+      cls(lp, 'on', locked); Motion.swap(lk, locked ? 'Cifrado' : 'Sin cifrar');
       css(sh, 'transform', `translateY(${locked ? 0 : -3}px)`);
       tgs.forEach((g, k) => cls(g, 'on', g.dataset.on === '1' && q >= 0.55 + k * 0.012));
       cks.forEach((el, k) => cls(el, 'on', q >= 0.74 + k * 0.035));
@@ -365,7 +365,7 @@
       const vb = fy - B - 26; // en px de la pantalla: hasta dónde se ve con claridad
       // 3) pantalla de inicio: cifras y barras
       const g2 = out(range(p, 0.72, 0.96));
-      home.kpis.forEach(el => { const to = +el.dataset.to; txt(el, (el.dataset.pre || '') + Math.round(to * g2).toLocaleString('en-US')); });
+      home.kpis.forEach(el => { const to = +el.dataset.to, pre = el.dataset.pre || ''; Motion.roll(el, pre + '0', pre + to.toLocaleString('en-US'), g2); });
       home.bars.forEach((el, i) => css(el, 'transform', `scaleY(${out(range(g2, i * 0.06, 0.55 + i * 0.06)).toFixed(3)})`));
       // 4) apps de servicios: cambian como cuando se pasa de una app a otra
       const GAP = (window.Svc && window.Svc.GAP) || 104, k0 = window.Svc ? window.Svc.slide(s) : smooth(range(s, 0.3, 0.56));

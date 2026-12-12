@@ -906,6 +906,56 @@
     #binario{ display:none; }
     nav .wrap, nav .links a{ transition:none !important; }
   }
+
+  /* ===== Fluidez estilo producto: resortes, números que ruedan y textos que cambian con desenfoque ===== */
+  :root{
+    --spring: linear(0, .006, .025 2.8%, .101 6.1%, .539 18.9%, .721 25.3%, .849 31.5%, .937 38.1%, .968 41.8%, .991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+    --spring-pop: linear(0, .034 1.2%, .143 2.5%, .559 6.9%, .818 10.5%, .988 14.4%, 1.092 18.7%, 1.13 22.7%, 1.12 27%, 1.077 31.7%, 1.007 41.5%, .987 47.4%, .985 53.4%, 1.001 72%, 1);
+  }
+  /* números que ruedan */
+  .roll{ display:inline-flex; white-space:nowrap; font-variant-numeric:tabular-nums; vertical-align:top; }
+  .roll .rc, .roll .rt{ display:inline-block; height:1.2em; line-height:1.2em; overflow:hidden; white-space:pre; }
+  .roll .rc{ -webkit-mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+  .roll .rs{ display:block; white-space:pre; text-align:center; will-change:transform; }
+  .roll span{ font-size:inherit !important; font-weight:inherit !important; color:inherit !important; letter-spacing:inherit !important; background:none !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; position:static !important; }
+  .roll .rc{ margin:0 -.035em !important; } .roll .rt{ margin:0 -.01em !important; font-variant-numeric:normal; }
+  /* texto que cambia: el anterior se va hacia arriba desenfocado y el nuevo entra desde abajo */
+  .swp{ display:inline-grid; } button.swp{ display:grid; place-items:center; } .swp > span{ grid-area:1 / 1; color:inherit !important; font-size:inherit !important; font-weight:inherit !important; margin:0 !important; }
+  .sw-in{ animation:swIn .42s var(--ease) both; }
+  .sw-out{ animation:swOut .3s var(--ease) both; }
+  @keyframes swIn{ from{ opacity:0; filter:blur(4px); transform:translateY(.45em); } }
+  @keyframes swOut{ to{ opacity:0; filter:blur(4px); transform:translateY(-.45em); } }
+  /* checks que aparecen con un pequeño rebote */
+  .nd em, .t1-nd em, .st .si, .ck i{ transition:background-color .25s ease, box-shadow .25s ease; }
+  .nd em::after{ content:''; display:block; width:9px; height:5px; border:solid #fff; border-width:0 0 2px 2px; transform:translate(6px,7px) rotate(-45deg) scale(0); transition:transform .5s var(--spring-pop); }
+  .nd.done em::after{ transform:translate(6px,7px) rotate(-45deg) scale(1); }
+  .t1-nd em::after{ content:''; position:absolute; left:6px; top:6px; width:8px; height:4.5px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg) scale(0); transition:transform .5s var(--spring-pop); }
+  .t1-nd.done em::after{ transform:rotate(-45deg) scale(1); }
+  .t1-nd{ transition:box-shadow .3s ease; }
+  .st .si::after{ content:''; position:absolute; left:8px; top:8px; width:10px; height:6px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg) scale(0); transition:transform .5s var(--spring-pop); }
+  .st.done .si::after{ transform:rotate(-45deg) scale(1); }
+  .ck{ transition:color .3s ease; }
+  .ck i::after{ content:''; position:absolute; left:6px; top:6px; width:8px; height:5px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg) scale(0); transition:transform .5s var(--spring-pop); }
+  .ck.on i::after{ transform:rotate(-45deg) scale(1); }
+  .tel .t5-s .ck i::after{ left:4.5px; top:4.5px; width:7px; height:4px; }
+  /* interruptores, botones y etiquetas de estado */
+  .tg{ transition:background-color .3s ease; } .tg::after{ transition:transform .55s var(--spring); }
+  .pd button, .t3-pd button{ transition:background-color .3s ease, transform .5s var(--spring); }
+  .pd button.added, .t3-pd button.added{ transform:scale(1.02); }
+  .lockp, .t5-lp{ transition:background-color .35s ease, color .35s ease, box-shadow .35s ease; }
+  .dtes em, .t-ab .t2-state{ transition:color .3s ease, background-color .3s ease; }
+  /* entradas con desenfoque al hacer scroll */
+  .js .reveal{ filter:blur(6px); transition:opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); }
+  .js .reveal.visible{ filter:none; }
+  /* botones: se hunden al tocar y regresan con resorte */
+  .btn-primary, .btn-outline, .contact-form button[type="submit"], .arrow{ transition:background-color .2s ease, box-shadow .2s ease, transform .55s var(--spring); }
+  .btn-primary:active, .btn-outline:active, .contact-form button[type="submit"]:active, .arrow:active{ transform:scale(.96); transition-duration:.2s, .2s, .12s; }
+  /* formulario: mensajes que entran suaves y campos que responden al enfocar */
+  .form-msg{ animation:swIn .45s var(--ease) both; }
+  .contact-form input, .contact-form textarea{ transition:border-color .25s ease, box-shadow .35s var(--ease), background-color .25s ease; }
+  @media (prefers-reduced-motion: reduce){
+    .js .reveal{ filter:none; } .sw-in, .sw-out, .form-msg{ animation:none; }
+  }
 </style>
 </head>
 <body>
@@ -1321,6 +1371,7 @@
 </footer>
 
 
+<script src="js/motion.js"></script>
 <script src="js/servicios.js"></script>
 <script src="js/telefono.js"></script>
 <script>
@@ -1437,7 +1488,7 @@
       }
       // Cifras, barras y anillo
       const g2=out(range(p,0.72,0.96));
-      kpis.forEach(k=>{ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.textContent=fmt(to*g2,dec,k.dataset.pre); });
+      kpis.forEach(k=>{ const to=+k.dataset.to, dec=+(k.dataset.dec||0); window.Motion.roll(k,fmt(0,dec,k.dataset.pre),fmt(to,dec,k.dataset.pre),g2); });
       bars.forEach((el,i)=>{ el.style.transform=`scaleY(${out(range(g2,i*0.06,0.55+i*0.06)).toFixed(3)})`; });
       if(ring) ring.style.strokeDashoffset=String(194.8*(1-0.977*g2));
       B.style.opacity=String(out(range(p,0.56,0.61))*(1-range(p,0.63,0.67)));
@@ -1520,7 +1571,7 @@
       errorMsg.style.display = 'none';
       submitBtn.disabled = true;
       const bt = submitBtn.querySelector('.t');
-      submitBtn.classList.add('sending'); bt.textContent = 'Enviando';
+      submitBtn.classList.add('sending'); window.Motion.swap(bt, 'Enviando');
 
       const data = new FormData(contactForm);
       fetch('/', {
@@ -1532,12 +1583,12 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         successMsg.style.display = 'block';
         contactForm.reset();
-        submitBtn.classList.remove('sending'); submitBtn.classList.add('sent'); bt.textContent = 'Enviado';
-        setTimeout(() => { submitBtn.classList.remove('sent'); bt.textContent = 'Enviar mensaje'; submitBtn.disabled = false; }, 2600);
+        submitBtn.classList.remove('sending'); submitBtn.classList.add('sent'); window.Motion.swap(bt, 'Enviado');
+        setTimeout(() => { submitBtn.classList.remove('sent'); window.Motion.swap(bt, 'Enviar mensaje'); submitBtn.disabled = false; }, 2600);
       })
       .catch(() => {
         errorMsg.style.display = 'block';
-        submitBtn.classList.remove('sending'); bt.textContent = 'Enviar mensaje';
+        submitBtn.classList.remove('sending'); window.Motion.swap(bt, 'Enviar mensaje');
         submitBtn.disabled = false;
       });
     });
