@@ -362,8 +362,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
-  .hero-stage{ position:relative; z-index:2; --intro:480; --svc:708; height:calc((var(--intro) + var(--svc) + 100) * 1svh); } /* portada + servicios (en svh) */
-  @media (max-width:760px){ .hero-stage{ --intro:400; --svc:600; } } /* en celular el recorrido es más corto */
+  .hero-stage{ position:relative; z-index:2; --hold:85; --intro:480; --svc:708; height:calc((var(--intro) + var(--hold) + var(--svc) + 100) * 1svh); } /* portada + servicios (en svh) */
+  @media (max-width:760px){ .hero-stage{ --hold:75; --intro:400; --svc:600; } } /* en celular el recorrido es más corto */
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; overflow:visible; }
   .hero .cards{ overflow:hidden; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; will-change:opacity,transform; }
@@ -1483,7 +1483,9 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     // 0.46–0.54 se enciende la pantalla · 0.56–0.67 frase "todo conectado" · 0.66–0.80 la cámara se acerca a la pantalla
     // 0.70–0.97 cada tarea vuela a su lugar en el panel, ya de cerca
     // Después (s de 0 a 5.9): la laptop se va a un lado, el panel cambia a cada servicio (s = 0.5 + i) y su texto aparece al lado
-    let lensSync=null;
+    let lensSync=null, HOLD=0;
+    // pausa en la frase "todo conectado": el recorrido de la portada se alarga y esa frase se queda quieta un tramo para leerla
+    const HQ=0.62, hold=p=>{ if(!HOLD) return p; const a=HQ*(1-HOLD); return p<a ? p/(1-HOLD) : p<a+HOLD ? HQ : (p-HOLD)/(1-HOLD); };
     let F=480/1188; const SN=5.9; // parte del recorrido para la portada (se lee del CSS) · largo de los servicios
     const D=[[11,32,-8],[88,30,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[30,30,12],[70,28,-6]];
     const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
@@ -1491,8 +1493,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     // dónde va la laptop y el texto de servicios: al lado en pantallas anchas, uno debajo del otro en angostas
     function layout(){
       const vw=hero.clientWidth, vh=hero.clientHeight, navH=vw<=760?76:84;
-      const cs=getComputedStyle(stage), iv=parseFloat(cs.getPropertyValue('--intro'))||480, sv=parseFloat(cs.getPropertyValue('--svc'))||708;
-      F=iv/(iv+sv);
+      const cs=getComputedStyle(stage), hd=parseFloat(cs.getPropertyValue('--hold'))||0, iv=(parseFloat(cs.getPropertyValue('--intro'))||480)+hd, sv=parseFloat(cs.getPropertyValue('--svc'))||708;
+      F=iv/(iv+sv); HOLD=hd/iv;
       const stack=!(vw>=900 && vw/vh>=1.15);
       const tel=vw<=760 && window.Tel && window.Tel.ensure();
       hero.classList.toggle('is-tel',!!tel);
@@ -1545,7 +1547,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     let sy=scrollY, ih=innerHeight; addEventListener('scroll',()=>{sy=scrollY},{passive:true}); addEventListener('resize',()=>{ih=innerHeight});
     function progress(){const top=stTop-sy, r={top,bottom:top+stH};return {p:clamp(-top/Math.max(1,stH-ih)),r}}
     function render(x,time){
-      const p=clamp(x/F), s=clamp((x-F)/(1-F))*SN, sd=smooth(range(s,0,0.5));
+      const p=hold(clamp(x/F)), s=clamp((x-F)/(1-F))*SN, sd=smooth(range(s,0,0.5));
       const W=heroW,H=heroH;
       const cOut=range(p,0.03,0.11);
       copy.style.opacity=String(1-cOut); copy.style.transform=`translate3d(0,${-cOut*8}vh,0)`;
