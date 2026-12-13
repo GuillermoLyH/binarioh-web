@@ -30,7 +30,10 @@ function init() {
   const SW = 28.4, SH = SW / 1.6, SZ0 = 1.9; // pantalla 16:10 y su borde inferior
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  // nitidez: hasta 1.75x (a 2x el costo crece mucho y casi no se nota); 1x en modo ligero
+  const lite = () => document.documentElement.classList.contains('lite');
+  const dprFor = () => Math.min(devicePixelRatio || 1, lite() ? 1 : 1.75);
+  renderer.setPixelRatio(dprFor());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -217,8 +220,9 @@ function init() {
   }
   size();
   addEventListener('resize', () => { size(); draw(true); });
+  addEventListener('perf:lite', () => { renderer.setPixelRatio(dprFor()); size(); draw(true); });
 
-  window.Lap3D = {
+  const api = {
     pose(lo, cam, zm = 0, sd = 0) { cur.lo = lo; cur.cam = cam; cur.zm = zm; cur.sd = sd; draw(false); },
     // dónde va la laptop cuando se pone a un lado (la portada lo calcula junto con el texto de servicios)
     setSide(o) { side = Object.assign({}, side, o); last = ''; draw(true); },
@@ -231,6 +235,9 @@ function init() {
       return out;
     },
   };
-  draw(true);
-  window.dispatchEvent(new Event('lap3d:ready'));
+  // los shaders se compilan en paralelo (si el navegador lo permite) para no congelar la página al cargar
+  const ready = () => { window.Lap3D = api; draw(true); window.dispatchEvent(new Event('lap3d:ready')); };
+  apply(0, 0);
+  if (renderer.compileAsync) renderer.compileAsync(scene, camera).then(ready, ready);
+  else ready();
 }

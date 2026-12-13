@@ -2,6 +2,11 @@
 <html lang="es" class="no-js">
 <head>
 <meta charset="UTF-8">
+<script>/* rendimiento: en equipos muy limitados (o si el usuario pidió ahorrar datos) se usa el modo ligero desde el inicio */
+(function(){var d=document.documentElement,n=navigator,c=n.connection,ss;try{ss=sessionStorage}catch(e){}
+window.LITE=function(){return d.classList.contains('lite')};
+window.goLite=function(why){if(d.classList.contains('lite'))return;d.classList.add('lite');try{ss&&ss.setItem('lite','1')}catch(e){}dispatchEvent(new CustomEvent('perf:lite',{detail:why}))};
+if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceMemory<=2)||(c&&c.saveData)||(ss&&ss.getItem('lite')==='1'))d.classList.add('lite')})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Binarioh</title>
 <meta name="description" content="Automatización, facturación electrónica, sistemas a la medida, IA para tu equipo y protección de datos para negocios en El Salvador. Cotización sin costo.">
@@ -160,9 +165,9 @@
   }
   .btn-primary .arr{ width:15px; height:15px; margin-right:-2px; transition:transform .25s var(--ease); }
   @media (hover:hover){
-    .btn-primary:hover{ background:#ffffff; }
+    .btn-primary:hover{ background-color:#ffffff; }
     .btn-primary:hover .arr{ transform:translateX(2px); }
-    .btn-outline:hover{ background:rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+    .btn-outline:hover{ background-color:rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
   }
   .btn-primary:active, .btn-outline:active, .contact-form button[type="submit"]:active{ transform:scale(.98); }
   .btn-lg{ height:48px; padding:0 20px; font-size:15.5px; }
@@ -208,7 +213,7 @@
   .contact-form textarea{ min-height:120px; resize:vertical; }
   .contact-form button[type="submit"]{ width:100%; height:48px; margin-top:6px; background:#ededed; color:#0a0a0a; border:0;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.5); }
-  @media (hover:hover) and (pointer:fine){ .contact-form button[type="submit"]:hover{ background:#fff; } }
+  @media (hover:hover) and (pointer:fine){ .contact-form button[type="submit"]:hover{ background-color:#fff; } }
   .contact-form button[type="submit"]:disabled{ opacity:.6; cursor:default; transform:none; }
   .form-msg{ display:none; text-align:center; font-size:14px; padding:12px; border-radius:10px; }
   .form-msg.success{ background:rgba(94,235,91,.1); color:var(--green); }
@@ -852,7 +857,7 @@
   /* ===== Movimiento ===== */
   /* Palabras que entran (títulos) */
   .split .w{ display:inline-block; vertical-align:top; }
-  .split .w > span{ display:inline-block; will-change:transform; }
+  .split .w > span{ display:inline-block; }
   .js .split.mask .w{ overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; }
   .js .split.mask .w > span{ transform:translateY(105%); transition:transform 1s var(--ease); transition-delay:calc(var(--wi) * 55ms); }
   .js .split.mask.in .w > span{ transform:none; }
@@ -906,6 +911,121 @@
     #binario{ display:none; }
     nav .wrap, nav .links a{ transition:none !important; }
   }
+
+  /* ===== Fluidez estilo producto: resortes, números que ruedan y textos que cambian con desenfoque ===== */
+  :root{
+    --spring: linear(0, .006, .025 2.8%, .101 6.1%, .539 18.9%, .721 25.3%, .849 31.5%, .937 38.1%, .968 41.8%, .991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+    --spring-pop: linear(0, .034 1.2%, .143 2.5%, .559 6.9%, .818 10.5%, .988 14.4%, 1.092 18.7%, 1.13 22.7%, 1.12 27%, 1.077 31.7%, 1.007 41.5%, .987 47.4%, .985 53.4%, 1.001 72%, 1);
+  }
+  /* números que ruedan */
+  .roll{ display:inline-flex; white-space:nowrap; font-variant-numeric:tabular-nums; vertical-align:top; }
+  .roll .rc, .roll .rt{ display:inline-block; height:1.2em; line-height:1.2em; overflow:hidden; white-space:pre; }
+  .roll .rc{ -webkit-mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+  .roll .rs{ display:block; white-space:pre; text-align:center; }
+  .roll span{ font-size:inherit !important; font-weight:inherit !important; color:inherit !important; letter-spacing:inherit !important; background:none !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; position:static !important; }
+  .roll .rc{ margin:0 -.035em !important; } .roll .rt{ margin:0 -.01em !important; font-variant-numeric:normal; }
+  /* texto que cambia: el anterior se va hacia arriba desenfocado y el nuevo entra desde abajo */
+  .swp{ display:inline-grid; } button.swp{ display:grid; place-items:center; } .swp > span{ grid-area:1 / 1; color:inherit !important; font-size:inherit !important; font-weight:inherit !important; margin:0 !important; }
+  .sw-in{ animation:swIn .42s var(--ease) both; }
+  .sw-out{ animation:swOut .3s var(--ease) both; }
+  @keyframes swIn{ from{ opacity:0; filter:blur(4px); transform:translateY(.45em); } }
+  @keyframes swOut{ to{ opacity:0; filter:blur(4px); transform:translateY(-.45em); } }
+  /* checks que aparecen con un pequeño rebote */
+  .nd em, .t1-nd em, .st .si, .ck i{ transition:background-color .25s ease, box-shadow .25s ease; }
+  .nd em::after{ content:''; display:block; width:9px; height:5px; border:solid #fff; border-width:0 0 2px 2px; transform:translate(6px,7px) rotate(-45deg) scale(0); transition:transform .5s var(--spring-pop); }
+  .nd.done em::after{ transform:translate(6px,7px) rotate(-45deg) scale(1); }
+  .t1-nd em::after{ content:''; position:absolute; left:6px; top:6px; width:8px; height:4.5px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg) scale(0); transition:transform .5s var(--spring-pop); }
+  .t1-nd.done em::after{ transform:rotate(-45deg) scale(1); }
+  .t1-nd{ transition:box-shadow .3s ease; }
+  .st .si::after{ content:''; position:absolute; left:8px; top:8px; width:10px; height:6px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg) scale(0); transition:transform .5s var(--spring-pop); }
+  .st.done .si::after{ transform:rotate(-45deg) scale(1); }
+  .ck{ transition:color .3s ease; }
+  .ck i::after{ content:''; position:absolute; left:6px; top:6px; width:8px; height:5px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg) scale(0); transition:transform .5s var(--spring-pop); }
+  .ck.on i::after{ transform:rotate(-45deg) scale(1); }
+  .tel .t5-s .ck i::after{ left:4.5px; top:4.5px; width:7px; height:4px; }
+  /* interruptores, botones y etiquetas de estado */
+  .tg{ transition:background-color .3s ease; } .tg::after{ transition:transform .55s var(--spring); }
+  .pd button, .t3-pd button{ transition:background-color .3s ease, transform .5s var(--spring); }
+  .pd button.added, .t3-pd button.added{ transform:scale(1.02); }
+  .lockp, .t5-lp{ transition:background-color .35s ease, color .35s ease, box-shadow .35s ease; }
+  .dtes em, .t-ab .t2-state{ transition:color .3s ease, background-color .3s ease; }
+  /* entradas con desenfoque al hacer scroll */
+  .js .reveal{ filter:blur(6px); transition:opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); }
+  .js .reveal.visible{ filter:none; }
+  /* botones: se hunden al tocar y regresan con resorte */
+  .btn-primary, .btn-outline, .contact-form button[type="submit"], .arrow{ transition:background-color .2s ease, box-shadow .2s ease, transform .55s var(--spring); }
+  .btn-primary:active, .btn-outline:active, .contact-form button[type="submit"]:active, .arrow:active{ transform:scale(.96); transition-duration:.2s, .2s, .12s; }
+  /* formulario: mensajes que entran suaves y campos que responden al enfocar */
+  .form-msg{ animation:swIn .45s var(--ease) both; }
+  .contact-form input, .contact-form textarea{ transition:border-color .25s ease, box-shadow .35s var(--ease), background-color .25s ease; }
+  @media (prefers-reduced-motion: reduce){
+    .js .reveal{ filter:none; } .sw-in, .sw-out, .form-msg{ animation:none; }
+  }
+
+  /* ===== Vidrio líquido: menú, botones que se inflan bajo el cursor e interruptores ===== */
+  nav.scrolled .wrap{
+    background:rgba(16,16,16,.68); border-color:rgba(255,255,255,.09); border-radius:18px;
+    -webkit-backdrop-filter:blur(18px) saturate(180%) brightness(1.08); backdrop-filter:blur(18px) saturate(180%) brightness(1.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.04), inset 1px 0 0 rgba(255,255,255,.05), inset -1px 0 0 rgba(255,255,255,.05), 0 14px 40px -16px rgba(0,0,0,.85);
+  }
+  /* en Chrome el vidrio además dobla lo que pasa por detrás, en el borde, como un lente */
+  nav.scrolled.lg-refract .wrap{ -webkit-backdrop-filter:url(#lgRefract) blur(16px) saturate(180%) brightness(1.08); backdrop-filter:url(#lgRefract) blur(16px) saturate(180%) brightness(1.08); }
+  nav .ind{ background:rgba(255,255,255,.07); border-radius:10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.06);
+    transition: transform .6s var(--spring), width .6s var(--spring), opacity .25s ease; }
+  /* la cápsula funciona como lupa: el texto que queda bajo ella se agranda un poco */
+  nav .links a{ transition:color .25s ease, scale .5s var(--spring); }
+  @media (hover:hover) and (pointer:fine){ nav .links a:hover{ scale:1.06; } }
+  @media (max-width:800px){
+    nav .links{ background:rgba(6,6,6,.88); -webkit-backdrop-filter:blur(28px) saturate(170%); backdrop-filter:blur(28px) saturate(170%); }
+    nav.open .wrap{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  }
+  /* botones que se inflan bajo el cursor, con un brillo que lo sigue */
+  .btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"]{
+    --mx:50%; --my:50%; --hl:0;
+    background-image: radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,calc(var(--hl) * .55)), transparent 70%);
+    transition: background-color .2s ease, box-shadow .2s ease, transform .55s var(--spring), scale .6s var(--spring), translate .6s var(--spring), opacity .3s ease, --hl .3s ease;
+  }
+  .btn-outline{ background-image: radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,calc(var(--hl) * .14)), transparent 70%); }
+  .btn-primary.swell, .btn-outline.swell, nav .cta.swell, .contact-form button.swell{ scale:1.035; --hl:1; }
+  @property --hl{ syntax:'<number>'; inherits:true; initial-value:0; }
+  /* ===== Vidrio con el dedo (solo táctil) ===== */
+  @media (hover:none) and (pointer:coarse){
+    .btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"], .menu-btn, .arrow{ transition:background-color .2s ease, box-shadow .35s ease, scale .55s var(--spring-pop), transform .55s var(--spring), opacity .3s ease, --hl .25s ease; }
+    .btn-primary:active, .btn-outline:active, .contact-form button[type="submit"]:active, .arrow:active, .menu-btn:active{ transform:none; }
+    .btn-primary.lg-press, .btn-outline.lg-press, nav .cta.lg-press, .contact-form button.lg-press, .menu-btn.lg-press, .arrow.lg-press{
+      scale:1.06; --hl:1; transition-duration:.2s, .2s, .22s, .2s, .2s, .15s;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.32), inset 0 1px 0 rgba(255,255,255,.55), 0 10px 28px -8px rgba(0,0,0,.6), 0 0 22px -6px rgba(255,255,255,.28); }
+    .menu-btn.lg-press, .arrow.lg-press{ background-color:rgba(255,255,255,.1); }
+    .js .shelf .tile, .tile{ transition:opacity .8s var(--ease), transform .9s var(--ease), border-color .2s ease, scale .6s var(--spring); transition-delay:calc(var(--ti,0) * 80ms), calc(var(--ti,0) * 80ms), 0s, 0s; }
+    .js .shelf .tile.lg-press, .tile.lg-press{ scale:.985; border-color:rgba(255,255,255,.22); transition-duration:.8s, .9s, .2s, .25s; }
+    .tile.lg-press::before{ opacity:1; transition-duration:.15s; background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.12), transparent 65%); }
+  }
+  /* barra de servicios táctil: lente de vidrio que viaja y se infla bajo el dedo */
+  .svc-prog.lg-tabs{ position:relative; pointer-events:auto; touch-action:pan-y; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; }
+  .svc-prog.lg-tabs::after{ content:''; position:absolute; inset:-18px -6px; }
+  .lg-lens{ position:absolute; left:0; top:50%; width:calc(var(--lw,40px) + 10px); height:12px; margin:-6px 0 0 -5px; border-radius:99px; pointer-events:none; opacity:0;
+    transform:translateX(var(--lx,0px)); background:rgba(255,255,255,.07);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.26), inset 0 1px 1px rgba(255,255,255,.45), 0 4px 14px rgba(0,0,0,.45);
+    -webkit-backdrop-filter:blur(1.5px) brightness(1.5); backdrop-filter:blur(1.5px) brightness(1.5);
+    transition:transform .6s var(--spring), scale .45s var(--spring-pop), opacity .3s ease; }
+  .lg-on .lg-lens{ opacity:1; }
+  .lg-drag .lg-lens{ opacity:1; scale:1.12 1.6; background:rgba(255,255,255,.16); transition:transform .09s linear, scale .35s var(--spring-pop), opacity .2s ease, background-color .2s ease; }
+  /* el menú del celular nace del botón que lo abre y vuelve a él al cerrarse */
+  @media (max-width:800px){
+    nav .links{ clip-path:circle(22px at var(--mbx, calc(100% - 40px)) var(--mby, 36px)); transition:opacity .35s ease .1s, visibility 0s linear .6s, clip-path .55s cubic-bezier(.5,0,.75,0); }
+    nav.open .links{ clip-path:circle(150% at var(--mbx, calc(100% - 40px)) var(--mby, 36px)); transition:opacity .2s ease, clip-path .8s var(--spring); }
+  }
+  /* ===== Modo ligero (equipos lentos): mismo diseño, sin los efectos que más cuestan al GPU ===== */
+  .lite nav .wrap, .lite nav.scrolled .wrap, .lite nav.scrolled.lg-refract .wrap, .lite nav .links, .lite .lg-lens, .lite nav .ind{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  .lite nav.scrolled .wrap{ background:rgba(14,14,14,.95); }
+  @media (max-width:800px){ .lite nav .links{ background:#050505; } }
+  .lite .reveal, .lite .split .w > span, .lite nav .links a, .lite .swp span, .lite .roll .rs{ filter:none !important; }
+  /* interruptores: la perilla se vuelve vidrio mientras cruza y se asienta blanca */
+  .tg::after{ animation:tgOff .6s var(--ease); }
+  .tg.on::after{ animation:tgOn .6s var(--ease); }
+  @keyframes tgOn{ 40%{ scale:1.5 1.3; background:rgba(255,255,255,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 2px 3px rgba(255,255,255,.8), 0 3px 8px rgba(0,0,0,.22); } }
+  @keyframes tgOff{ 40%{ scale:1.5 1.3; background:rgba(255,255,255,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 2px 3px rgba(255,255,255,.8), 0 3px 8px rgba(0,0,0,.22); } }
+  @media (prefers-reduced-motion: reduce){ .btn-primary.swell, .btn-outline.swell, nav .cta.swell, .contact-form button.swell{ scale:1; } .tg::after, .tg.on::after{ animation:none; } nav .links, nav.open .links{ clip-path:none !important; } }
 </style>
 </head>
 <body>
@@ -1321,6 +1441,8 @@
 </footer>
 
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgRefract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="lgMap" result="map" preserveAspectRatio="none" x="0" y="0" width="100%" height="100%"/><feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<script src="js/motion.js"></script>
 <script src="js/servicios.js"></script>
 <script src="js/telefono.js"></script>
 <script>
@@ -1330,7 +1452,10 @@
   window.addEventListener('scroll', onScrollNav, { passive:true }); onScrollNav();
 
   const menuBtn = document.getElementById('menuBtn');
-  const setMenu = open => { navEl.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.querySelector('.lbl').textContent = open ? 'Cerrar' : 'Menú'; document.body.style.overflow = open ? 'hidden' : ''; };
+  // el menú nace del botón: su círculo de recorte parte del centro del botón
+  const menuOrigin = () => { const mr = menuBtn.getBoundingClientRect(), nl = document.getElementById('navLinks'); if (!mr.width) return; const x = (mr.left + mr.width / 2).toFixed(0) + 'px', y = (mr.top + mr.height / 2).toFixed(0) + 'px'; if (nl.style.getPropertyValue('--mbx') === x && nl.style.getPropertyValue('--mby') === y) return; const tr = nl.style.transition; nl.style.transition = 'none'; nl.style.setProperty('--mbx', x); nl.style.setProperty('--mby', y); void nl.offsetWidth; nl.style.transition = tr; };
+  menuOrigin(); addEventListener('resize', menuOrigin); navEl.addEventListener('transitionend', e => { if (e.target.classList && e.target.classList.contains('wrap')) menuOrigin(); });
+  const setMenu = open => { menuOrigin(); navEl.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.querySelector('.lbl').textContent = open ? 'Cerrar' : 'Menú'; document.body.style.overflow = open ? 'hidden' : ''; };
   menuBtn.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
   document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
@@ -1351,13 +1476,14 @@
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, range=(v,a,b)=>clamp((v-a)/(b-a));
     const smooth=t=>t*t*(3-2*t), out=t=>1-(1-t)**3;
-    const fmt=(v,dec,pre)=>(pre||'')+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    const fmt=(v,dec,pre)=>(pre||'')+window.Motion.num(v,dec);
     // Ventanas (progreso 0–1 de la sección):
     // 0.03–0.11 el texto de portada se va · 0.09–0.33 frase "todo por separado" (se queda quieta para leerla)
     // 0.32–0.38 aparece la laptop CERRADA · 0.38–0.56 la tapa se abre y la cámara baja hasta quedar de frente
     // 0.46–0.54 se enciende la pantalla · 0.56–0.67 frase "todo conectado" · 0.66–0.80 la cámara se acerca a la pantalla
     // 0.70–0.97 cada tarea vuela a su lugar en el panel, ya de cerca
     // Después (s de 0 a 5.9): la laptop se va a un lado, el panel cambia a cada servicio (s = 0.5 + i) y su texto aparece al lado
+    let lensSync=null;
     let F=480/1188; const SN=5.9; // parte del recorrido para la portada (se lee del CSS) · largo de los servicios
     const D=[[11,32,-8],[88,30,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[30,30,12],[70,28,-6]];
     const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
@@ -1401,6 +1527,7 @@
       if(anchor){ const tot=stage.offsetHeight-innerHeight, top=tot*(F+(1-F)*0.66/SN); anchor.style.top=top+'px'; anchor.style.height=(stage.offsetHeight-top+innerHeight*0.4)+'px'; }
     }
     function measure(){
+      sizes();
       mobile=innerWidth<=760; CW=mobile?150:230; CH=mobile?84:118;
       layout();
       if(lap.classList.contains('no3d')) app.closest('.screen-el').style.setProperty('--k', Math.min(hero.clientWidth*(mobile?.92:.8), 900)/1228);
@@ -1411,10 +1538,15 @@
       else geo = window.Lap3D ? window.Lap3D.measureOpen(read) : read();
       app.style.transform=tf;
     }
-    function progress(){const r=stage.getBoundingClientRect();return {p:clamp(-r.top/Math.max(1,r.height-innerHeight)),r}}
+    // medidas guardadas (se renuevan al cambiar el tamaño): leerlas en cada cuadro obligaba a recalcular el diseño
+    let stTop=0, stH=1, heroW=1, heroH=1, lapW=1, lapH=1;
+    function sizes(){ const r=stage.getBoundingClientRect(); sy=scrollY; ih=innerHeight; stTop=r.top+sy; stH=r.height; heroW=hero.clientWidth; heroH=hero.clientHeight; lapW=lap.clientWidth; lapH=lap.clientHeight; }
+    // el scroll se lee en su evento (no dentro del cuadro, donde obligaría a recalcular el diseño)
+    let sy=scrollY, ih=innerHeight; addEventListener('scroll',()=>{sy=scrollY},{passive:true}); addEventListener('resize',()=>{ih=innerHeight});
+    function progress(){const top=stTop-sy, r={top,bottom:top+stH};return {p:clamp(-top/Math.max(1,stH-ih)),r}}
     function render(x,time){
       const p=clamp(x/F), s=clamp((x-F)/(1-F))*SN, sd=smooth(range(s,0,0.5));
-      const W=hero.clientWidth,H=hero.clientHeight;
+      const W=heroW,H=heroH;
       const cOut=range(p,0.03,0.11);
       copy.style.opacity=String(1-cOut); copy.style.transform=`translate3d(0,${-cOut*8}vh,0)`;
       copy.style.pointerEvents=cOut>0.6?'none':'';
@@ -1427,7 +1559,7 @@
       if(window.Lap3D) window.Lap3D.pose(lo,cam,zm,sd);
       else if(lap.classList.contains('no3d')){ // sin WebGL: la pantalla plana también se hace a un lado
         const k0=+(scr.style.getPropertyValue('--k')||.6), k1=L.w*0.93/1228;
-        scr.style.transform=`translate(${(L.cx-lap.clientWidth/2)*sd}px,${(L.cy-lap.clientHeight/2)*sd}px) scale(${lerp(k0,k1,sd)})`;
+        scr.style.transform=`translate(${(L.cx-lapW/2)*sd}px,${(L.cy-lapH/2)*sd}px) scale(${lerp(k0,k1,sd)})`;
       }
       app.style.opacity=String(range(p,0.46,0.54));
       { // el panel sale hacia la izquierda cuando entra el primer servicio
@@ -1437,7 +1569,7 @@
       }
       // Cifras, barras y anillo
       const g2=out(range(p,0.72,0.96));
-      kpis.forEach(k=>{ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.textContent=fmt(to*g2,dec,k.dataset.pre); });
+      kpis.forEach(k=>{ if(!k.$f){ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.$f=[fmt(0,dec,k.dataset.pre),fmt(to,dec,k.dataset.pre)]; } window.Motion.roll(k,k.$f[0],k.$f[1],g2); });
       bars.forEach((el,i)=>{ el.style.transform=`scaleY(${out(range(g2,i*0.06,0.55+i*0.06)).toFixed(3)})`; });
       if(ring) ring.style.strokeDashoffset=String(194.8*(1-0.977*g2));
       B.style.opacity=String(out(range(p,0.56,0.61))*(1-range(p,0.63,0.67)));
@@ -1460,6 +1592,7 @@
       });
       if(navCta) navCta.classList.toggle('show',p>0.1);
       if(window.Svc) window.Svc.render(s,time);
+      if(lensSync) lensSync(s);
       if(tel) window.Tel.render(p,s,time,window.Svc?window.Svc.capH:0,window.Svc?window.Svc.capVis:0);
     }
     if(reduced){ if(navCta){ new IntersectionObserver(e=>e.forEach(x=>navCta.classList.toggle('show',!x.isIntersecting))).observe(hero);} return; }
@@ -1471,16 +1604,52 @@
       const tot=stage.offsetHeight-innerHeight, y=stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*(0.95+i)/SN);
       if(Math.abs(scrollY-y)>innerHeight*0.3) scrollTo({top:y,behavior:'auto'});
     });
+    // en pantallas táctiles la barra de servicios es un control de vidrio: tocar o deslizar el dedo
+    // por ella lleva a ese servicio, y una lente de vidrio viaja sobre el servicio actual
+    const prog=capsEl&&capsEl.querySelector('.svc-prog');
+    if(prog&&matchMedia('(hover:none) and (pointer:coarse)').matches){
+      prog.classList.add('lg-tabs');
+      const lens=document.createElement('span'); lens.className='lg-lens'; prog.appendChild(lens);
+      const segs=[...prog.querySelectorAll('i')];
+      let drag=false, last=-1, idx=-1;
+      const yFor=v=>{const tot=stage.offsetHeight-innerHeight; return stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*v/SN);};
+      const place=(x,live)=>{ // x en px dentro de la barra
+        const w=prog.clientWidth, sw=w/5, lx=Math.max(0,Math.min(w-sw,x-sw/2));
+        lens.style.setProperty('--lx',lx.toFixed(1)+'px'); lens.style.setProperty('--lw',sw.toFixed(1)+'px');
+      };
+      lensSync=s=>{ const on=s>0.4; if(prog.classList.contains('lg-on')!==on) prog.classList.toggle('lg-on',on); if(drag) return; const i=Math.max(0,Math.min(4,Math.floor(s-0.5))); if(i===idx) return; idx=i; const sw=prog.clientWidth/5; place(sw*i+sw/2); };
+      const at=e=>{const r=prog.getBoundingClientRect(); return Math.max(0,Math.min(r.width,e.clientX-r.left));};
+      const go=(x,smooth)=>{ const w=prog.clientWidth, v=Math.max(0.55,Math.min(4.95,0.5+x/w*5)); const i=Math.min(4,Math.floor(v-0.5));
+        if(i!==last){ last=i; if(drag&&navigator.vibrate) navigator.vibrate(6); }
+        scrollTo({top:yFor(smooth?0.95+i:v),behavior:smooth?'smooth':'auto'}); };
+      let x0=0, moved=false;
+      prog.addEventListener('pointerdown',e=>{ drag=true; moved=false; x0=e.clientX; last=-1; prog.setPointerCapture(e.pointerId); prog.classList.add('lg-drag'); place(at(e)); });
+      prog.addEventListener('pointermove',e=>{ if(!drag) return; if(Math.abs(e.clientX-x0)>6) moved=true; if(moved){ place(at(e)); go(at(e),false); } });
+      const end=e=>{ if(!drag) return; drag=false; prog.classList.remove('lg-drag'); const x=at(e); go(x,!moved); idx=-1; const sw=prog.clientWidth/5; place(sw*Math.min(4,Math.floor(x/sw))+sw/2); };
+      prog.addEventListener('pointerup',end); prog.addEventListener('pointercancel',()=>{drag=false;prog.classList.remove('lg-drag');idx=-1;});
+    }
     measure(); addEventListener('resize',()=>{measure();ps=-1});
     addEventListener('lap3d:ready',()=>{ lap.classList.add('ready'); measure(); ps=-1; });
     if(window.Lap3D) lap.classList.add('ready');
-    let ps=-1, sleeping=false;
+    let ps=-1, sleeping=false, lastT=0, lastR=-1e9;
+    // modo ligero automático: si mientras se hace scroll los cuadros tardan demasiado, se quitan los efectos más caros
+    const fr=[]; let checks=0;
+    function perf(dt,moving){
+      if(!moving||LITE()||checks>4||document.hidden) return;
+      if(dt<4) return; fr.push(dt); if(fr.length<90) return;
+      const v=fr.sort((a,b)=>a-b)[Math.floor(fr.length*0.75)]; fr.length=0; checks++;
+      if(v>24) goLite('fps');
+    }
     function loop(time){
       const {p,r}=progress();
-      if(r.bottom>-50 && r.top<innerHeight+50){
-        ps = ps<0 ? p : ps+(p-ps)*0.14;
+      if(r.bottom>-50 && r.top<ih+50){
+        // suavizado que no depende de los Hz de la pantalla (igual en 60 y 120 Hz)
+        const dt=Math.min(64,lastT?time-lastT:16.7); lastT=time;
+        const moving=ps<0||ps!==p;
+        ps = ps<0 ? p : ps+(p-ps)*(1-Math.pow(0.86,dt/16.7));
         if(Math.abs(p-ps)<0.0002) ps=p;
-        render(ps,time);
+        // quieta: solo flotan las tareas (unos px por segundo), así que basta con dibujar a ~30 cuadros (o ~20 en modo ligero)
+        if(moving || time-lastR>=(LITE()?48:31)){ lastR=time; render(ps,time); perf(dt,moving); }
       } else {
         // fuera de pantalla: la portada se duerme y despierta al volver a hacer scroll (ahorra batería)
         if(navCta && r.bottom<=0) navCta.classList.add('show');
@@ -1520,7 +1689,7 @@
       errorMsg.style.display = 'none';
       submitBtn.disabled = true;
       const bt = submitBtn.querySelector('.t');
-      submitBtn.classList.add('sending'); bt.textContent = 'Enviando';
+      submitBtn.classList.add('sending'); window.Motion.swap(bt, 'Enviando');
 
       const data = new FormData(contactForm);
       fetch('/', {
@@ -1532,12 +1701,12 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         successMsg.style.display = 'block';
         contactForm.reset();
-        submitBtn.classList.remove('sending'); submitBtn.classList.add('sent'); bt.textContent = 'Enviado';
-        setTimeout(() => { submitBtn.classList.remove('sent'); bt.textContent = 'Enviar mensaje'; submitBtn.disabled = false; }, 2600);
+        submitBtn.classList.remove('sending'); submitBtn.classList.add('sent'); window.Motion.swap(bt, 'Enviado');
+        setTimeout(() => { submitBtn.classList.remove('sent'); window.Motion.swap(bt, 'Enviar mensaje'); submitBtn.disabled = false; }, 2600);
       })
       .catch(() => {
         errorMsg.style.display = 'block';
-        submitBtn.classList.remove('sending'); bt.textContent = 'Enviar mensaje';
+        submitBtn.classList.remove('sending'); window.Motion.swap(bt, 'Enviar mensaje');
         submitBtn.disabled = false;
       });
     });
@@ -1720,13 +1889,17 @@
     const U = k => gl.getUniformLocation(pr, k); const uR = U('R'), uT = U('T'), uC = U('C'), uM = U('M'), uMA = U('MA');
     const sec = document.getElementById('contacto');
     let dpr = 1, W = 0, H = 0, run = false, mx = -999, my = -999, ma = 0, mt = 0, t0 = performance.now();
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height); };
-    size(); addEventListener('resize', size);
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, LITE() ? 1 : 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height); };
+    size(); addEventListener('resize', size); addEventListener('perf:lite', size);
     sec.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) * dpr; my = (e.clientY - r.top) * dpr; mt = 1; });
     sec.addEventListener('pointerleave', () => { mt = 0; });
     const cellPx = () => (innerWidth < 760 ? 15 : 18) * dpr;
+    let lastF = 0;
     const frame = now => {
       if (!run) return;
+      // en modo ligero la lluvia se dibuja a ~30 cuadros: se mueve lento y no se nota
+      if (LITE() && now - lastF < 30) { requestAnimationFrame(frame); return; }
+      lastF = now;
       ma += (mt - ma) * .06;
       gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (now - t0) / 1000); gl.uniform1f(uC, cellPx());
       gl.uniform2f(uM, mx, my); gl.uniform1f(uMA, ma);

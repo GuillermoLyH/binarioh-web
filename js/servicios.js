@@ -16,7 +16,7 @@
   const smooth = t => t * t * (3 - 2 * t);
   const out = t => 1 - (1 - t) ** 3;
   const back = t => { const c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
-  const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = v => '$' + Motion.num(v, 2);
 
   // escribe en el DOM solo si el valor cambió
   const memo = new WeakMap();
@@ -51,7 +51,7 @@
         if (isOut) cls(m, 'typing', q < at);
       });
       const g = out(range(q, 0.1, 0.95));
-      txt(hrs, (12.5 * g).toFixed(1) + ' h'); txt(tk, String(Math.round(248 * g)));
+      Motion.roll(hrs, '0.0 h', '12.5 h', g); Motion.roll(tk, '0', '248', g);
       bars.forEach((b, j) => css(b, '--g', out(range(q, 0.18 + j * 0.06, 0.42 + j * 0.06)).toFixed(3)));
     };
   }
@@ -75,13 +75,13 @@
       });
       items.forEach(it => { const k = out(range(q, +it.dataset.at, +it.dataset.at + 0.04)); css(it, 'opacity', k.toFixed(3)); css(it, 'transform', `translateX(${((1 - k) * -10).toFixed(1)}px)`); });
       const g = out(range(q, 0.34, 0.44));
-      tv.forEach(b => txt(b, money(+b.dataset.to * g)));
+      tv.forEach(b => Motion.roll(b, money(0), money(+b.dataset.to), g));
       css(sig, 'strokeDashoffset', (L * (1 - range(q, 0.44, 0.58))).toFixed(1));
       const k = range(q, 0.76, 0.81);
       css(stamp, 'opacity', k > 0 ? '1' : '0');
       css(stamp, 'transform', `rotate(-9deg) scale(${(1.6 - 0.6 * back(k)).toFixed(3)})`);
       steps.forEach(st => { const a = +st.dataset.a, b = +st.dataset.b; cls(st, 'done', q >= b); cls(st, 'act', q >= a && q < b); });
-      const ok = q >= 0.8; txt(state, ok ? 'Aceptado' : 'Procesando'); cls(state, 'ok', ok);
+      const ok = q >= 0.8; Motion.swap(state, ok ? 'Aceptado' : 'Procesando'); cls(state, 'ok', ok);
     };
   }
 
@@ -104,15 +104,15 @@
       const press = (q > 0.235 && q < 0.27) || (q > 0.45 && q < 0.48);
       css(cur, 'transform', `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${press ? 0.82 : 1})`);
       css(cur, 'opacity', (range(q, 0.02, 0.06) * (1 - range(q, 0.56, 0.62))).toFixed(3));
-      const added = q >= 0.26; cls(add, 'added', added); txt(add, added ? 'Agregado' : 'Agregar');
-      txt(badge, added ? '1' : '0'); css(badge, '--bp', back(range(q, 0.26, 0.31)).toFixed(3));
+      const added = q >= 0.26; cls(add, 'added', added); Motion.swap(add, added ? 'Agregado' : 'Agregar');
+      Motion.roll(badge, '0', '1', smooth(range(q, 0.26, 0.3))); css(badge, '--bp', back(range(q, 0.26, 0.31)).toFixed(3));
       const ck = out(range(q, 0.29, 0.35)); css(chk, 'opacity', ck.toFixed(3)); css(chk, 'transform', `translateY(${((1 - ck) * 20).toFixed(1)}px)`);
       const tt = out(range(q, 0.47, 0.52)); css(toast, 'opacity', tt.toFixed(3)); css(toast, 'transform', `translate(-50%,${((1 - tt) * -10).toFixed(1)}px)`);
       const k = smooth(range(q, 0.5, 0.6));
       rows.forEach(r => css(r, 'transform', `translateY(${((1 - k) * -50).toFixed(1)}px)`));
       css(nw, 'opacity', k.toFixed(3));
-      txt(sales, money(1248 + 8.5 * out(range(q, 0.52, 0.62)))); txt(ords, q >= 0.54 ? '38' : '37');
-      const v = range(q, 0.6, 0.68); css(c1, '--w', (0.46 - 0.02 * v).toFixed(3)); txt(c1n, v >= 0.5 ? '22' : '23');
+      Motion.roll(sales, money(1248), money(1256.5), range(q, 0.52, 0.62)); Motion.roll(ords, '37', '38', range(q, 0.53, 0.57));
+      const v = range(q, 0.6, 0.68); css(c1, '--w', (0.46 - 0.02 * v).toFixed(3)); Motion.roll(c1n, '23', '22', v);
       const rs = out(range(q, 0.72, 0.78)); css(restock, 'opacity', rs.toFixed(3)); css(restock, 'transform', `translateY(-50%) scale(${(0.9 + 0.1 * rs).toFixed(3)})`);
     };
   }
@@ -160,7 +160,7 @@
         css(pz[ri], 'opacity', range(q, end, end + 0.03).toFixed(3));
       });
       const locked = q >= 0.48;
-      cls(lockp, 'on', locked); txt(lk, locked ? 'Cifrado activo' : 'Sin cifrar');
+      cls(lockp, 'on', locked); Motion.swap(lk, locked ? 'Cifrado activo' : 'Sin cifrar');
       css(sh, 'transform', `translateY(${locked ? 0 : -3}px)`);
       tgs.forEach((g, k) => cls(g, 'on', g.dataset.on === '1' && q >= 0.55 + k * 0.022));
       cks.forEach((c, k) => cls(c, 'on', q >= 0.62 + k * 0.06));
