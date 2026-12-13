@@ -923,7 +923,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .roll .rc{ -webkit-mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); }
   .roll .rs{ display:block; white-space:pre; text-align:center; }
   .roll span{ font-size:inherit !important; font-weight:inherit !important; color:inherit !important; letter-spacing:inherit !important; background:none !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; position:static !important; }
-  .roll .rc{ margin:0 -.035em !important; } .roll .rt{ margin:0 -.01em !important; font-variant-numeric:normal; }
+  /* --rm: 1 = ajuste normal; los dígitos y separadores que aún no aparecen lo bajan a 0 para no encimar lo de al lado (el "$0") */
+  .roll .rc{ margin:0 calc(var(--rm,1) * -.035em) !important; } .roll .rt{ margin:0 calc(var(--rm,1) * -.01em) !important; font-variant-numeric:normal; }
   /* texto que cambia: el anterior se va hacia arriba desenfocado y el nuevo entra desde abajo */
   .swp{ display:inline-grid; } button.swp{ display:grid; place-items:center; } .swp > span{ grid-area:1 / 1; color:inherit !important; font-size:inherit !important; font-weight:inherit !important; margin:0 !important; }
   .sw-in{ animation:swIn .42s var(--ease) both; }
@@ -1691,6 +1692,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       errorMsg.style.display = 'none';
       submitBtn.disabled = true;
       const bt = submitBtn.querySelector('.t');
+      if (bt.dataset.sw === undefined) bt.dataset.sw = bt.textContent; // así el primer cambio ("Enviando") también se anima
       submitBtn.classList.add('sending'); window.Motion.swap(bt, 'Enviando');
 
       const data = new FormData(contactForm);

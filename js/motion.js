@@ -49,7 +49,7 @@
     let r = ROLL.get(el);
     if (!r || r.key !== from + '>' + to) { r = build(el, from, to); ROLL.set(el, r); }
     for (const o of r.cols) {
-      if (o.txt) { const k = o.ref ? o.ref.k ?? 0 : 1, w = (o.w * k).toFixed(1); if (o.lw !== w) { o.lw = w; if (o.w) o.txt.style.maxWidth = w + 'px'; o.txt.style.opacity = k.toFixed(3); } continue; }
+      if (o.txt) { const k = o.ref ? o.ref.k ?? 0 : 1, w = (o.w * k).toFixed(1); if (o.lw !== w) { o.lw = w; if (o.w) o.txt.style.maxWidth = w + 'px'; o.txt.style.opacity = k.toFixed(3); o.txt.style.setProperty('--rm', k.toFixed(3)); } continue; }
       const k = reduced ? (g > 0.5 ? 1 : 0) : smooth(clamp((g - o.t0) / (o.t1 - o.t0), 0, 1));
       const pos = o.a + (o.b - o.a) * k; o.k = k;
       const key = pos.toFixed(3);
@@ -61,7 +61,7 @@
       o.s.style.transform = `translateY(${(-pos * 1.2).toFixed(3)}em)`; // 2D: no crea una capa por dígito
       o.s.style.filter = f;
       // un dígito que aún no existía (p. ej. el "1" de 14,820 cuando vale 0) aparece al empezar a girar
-      if (o.lead) { o.c.style.opacity = k.toFixed(3); if (o.w) o.c.style.maxWidth = (o.w * Math.min(1, k * 1.6)).toFixed(1) + 'px'; }
+      if (o.lead) { const m = Math.min(1, k * 1.6); o.c.style.opacity = k.toFixed(3); if (o.w) o.c.style.maxWidth = (o.w * m).toFixed(1) + 'px'; o.c.style.setProperty('--rm', m.toFixed(3)); }
     }
   }
 
