@@ -55,10 +55,10 @@
       const key = pos.toFixed(3);
       // un poco de desenfoque mientras gira, nada cuando está quieto
       const mv = Math.min(1, Math.abs(pos - (o.p ?? pos)) * 6); o.p = pos;
-      const f = mv > 0.05 ? `blur(${(mv * 1.4).toFixed(2)}px)` : '';
+      const f = mv > 0.05 && !(window.LITE && window.LITE()) ? `blur(${(mv * 1.4).toFixed(2)}px)` : '';
       if (o.last === key && o.f === f) continue;
       o.last = key; o.f = f;
-      o.s.style.transform = `translate3d(0,${(-pos * 1.2).toFixed(3)}em,0)`;
+      o.s.style.transform = `translateY(${(-pos * 1.2).toFixed(3)}em)`; // 2D: no crea una capa por dígito
       o.s.style.filter = f;
       // un dígito que aún no existía (p. ej. el "1" de 14,820 cuando vale 0) aparece al empezar a girar
       if (o.lead) { o.c.style.opacity = k.toFixed(3); if (o.w) o.c.style.maxWidth = (o.w * Math.min(1, k * 1.6)).toFixed(1) + 'px'; }
@@ -81,7 +81,9 @@
     setTimeout(() => old.remove(), 420);
   }
 
-  window.Motion = { roll, swap };
+  // números con separador de miles, sin toLocaleString (su primera llamada es lenta en equipos modestos)
+  const num = (v, dec = 0) => { const [i, d] = (+v).toFixed(dec).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (d ? '.' + d : ''); };
+  window.Motion = { roll, swap, num };
 })();
 
 // ---- Vidrio líquido ----
@@ -126,9 +128,10 @@
     g.putImageData(img, 0, 0);
     map.setAttribute('href', c.toDataURL());
   };
-  const update = () => { const on = nav.classList.contains('scrolled') && innerWidth > 800; if (on) build(); if (nav.classList.contains('lg-refract') !== on) nav.classList.toggle('lg-refract', on); };
+  const update = () => { const on = nav.classList.contains('scrolled') && innerWidth > 800 && !(window.LITE && window.LITE()); if (on) build(); if (nav.classList.contains('lg-refract') !== on) nav.classList.toggle('lg-refract', on); };
   new MutationObserver(() => setTimeout(update, 650)).observe(nav, { attributes: true, attributeFilter: ['class'] });
   addEventListener('resize', () => { lastW = 0; setTimeout(update, 200); });
+  addEventListener('perf:lite', update);
   update();
 })();
 

@@ -2,6 +2,11 @@
 <html lang="es" class="no-js">
 <head>
 <meta charset="UTF-8">
+<script>/* rendimiento: en equipos muy limitados (o si el usuario pidió ahorrar datos) se usa el modo ligero desde el inicio */
+(function(){var d=document.documentElement,n=navigator,c=n.connection,ss;try{ss=sessionStorage}catch(e){}
+window.LITE=function(){return d.classList.contains('lite')};
+window.goLite=function(why){if(d.classList.contains('lite'))return;d.classList.add('lite');try{ss&&ss.setItem('lite','1')}catch(e){}dispatchEvent(new CustomEvent('perf:lite',{detail:why}))};
+if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceMemory<=2)||(c&&c.saveData)||(ss&&ss.getItem('lite')==='1'))d.classList.add('lite')})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Binarioh</title>
 <meta name="description" content="Automatización, facturación electrónica, sistemas a la medida, IA para tu equipo y protección de datos para negocios en El Salvador. Cotización sin costo.">
@@ -852,7 +857,7 @@
   /* ===== Movimiento ===== */
   /* Palabras que entran (títulos) */
   .split .w{ display:inline-block; vertical-align:top; }
-  .split .w > span{ display:inline-block; will-change:transform; }
+  .split .w > span{ display:inline-block; }
   .js .split.mask .w{ overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; }
   .js .split.mask .w > span{ transform:translateY(105%); transition:transform 1s var(--ease); transition-delay:calc(var(--wi) * 55ms); }
   .js .split.mask.in .w > span{ transform:none; }
@@ -916,7 +921,7 @@
   .roll{ display:inline-flex; white-space:nowrap; font-variant-numeric:tabular-nums; vertical-align:top; }
   .roll .rc, .roll .rt{ display:inline-block; height:1.2em; line-height:1.2em; overflow:hidden; white-space:pre; }
   .roll .rc{ -webkit-mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(transparent, #000 14%, #000 86%, transparent); }
-  .roll .rs{ display:block; white-space:pre; text-align:center; will-change:transform; }
+  .roll .rs{ display:block; white-space:pre; text-align:center; }
   .roll span{ font-size:inherit !important; font-weight:inherit !important; color:inherit !important; letter-spacing:inherit !important; background:none !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; position:static !important; }
   .roll .rc{ margin:0 -.035em !important; } .roll .rt{ margin:0 -.01em !important; font-variant-numeric:normal; }
   /* texto que cambia: el anterior se va hacia arriba desenfocado y el nuevo entra desde abajo */
@@ -1010,6 +1015,11 @@
     nav .links{ clip-path:circle(22px at var(--mbx, calc(100% - 40px)) var(--mby, 36px)); transition:opacity .35s ease .1s, visibility 0s linear .6s, clip-path .55s cubic-bezier(.5,0,.75,0); }
     nav.open .links{ clip-path:circle(150% at var(--mbx, calc(100% - 40px)) var(--mby, 36px)); transition:opacity .2s ease, clip-path .8s var(--spring); }
   }
+  /* ===== Modo ligero (equipos lentos): mismo diseño, sin los efectos que más cuestan al GPU ===== */
+  .lite nav .wrap, .lite nav.scrolled .wrap, .lite nav.scrolled.lg-refract .wrap, .lite nav .links, .lite .lg-lens, .lite nav .ind{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  .lite nav.scrolled .wrap{ background:rgba(14,14,14,.95); }
+  @media (max-width:800px){ .lite nav .links{ background:#050505; } }
+  .lite .reveal, .lite .split .w > span, .lite nav .links a, .lite .swp span, .lite .roll .rs{ filter:none !important; }
   /* interruptores: la perilla se vuelve vidrio mientras cruza y se asienta blanca */
   .tg::after{ animation:tgOff .6s var(--ease); }
   .tg.on::after{ animation:tgOn .6s var(--ease); }
@@ -1466,7 +1476,7 @@
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, range=(v,a,b)=>clamp((v-a)/(b-a));
     const smooth=t=>t*t*(3-2*t), out=t=>1-(1-t)**3;
-    const fmt=(v,dec,pre)=>(pre||'')+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+    const fmt=(v,dec,pre)=>(pre||'')+window.Motion.num(v,dec);
     // Ventanas (progreso 0–1 de la sección):
     // 0.03–0.11 el texto de portada se va · 0.09–0.33 frase "todo por separado" (se queda quieta para leerla)
     // 0.32–0.38 aparece la laptop CERRADA · 0.38–0.56 la tapa se abre y la cámara baja hasta quedar de frente
@@ -1517,6 +1527,7 @@
       if(anchor){ const tot=stage.offsetHeight-innerHeight, top=tot*(F+(1-F)*0.66/SN); anchor.style.top=top+'px'; anchor.style.height=(stage.offsetHeight-top+innerHeight*0.4)+'px'; }
     }
     function measure(){
+      sizes();
       mobile=innerWidth<=760; CW=mobile?150:230; CH=mobile?84:118;
       layout();
       if(lap.classList.contains('no3d')) app.closest('.screen-el').style.setProperty('--k', Math.min(hero.clientWidth*(mobile?.92:.8), 900)/1228);
@@ -1527,10 +1538,15 @@
       else geo = window.Lap3D ? window.Lap3D.measureOpen(read) : read();
       app.style.transform=tf;
     }
-    function progress(){const r=stage.getBoundingClientRect();return {p:clamp(-r.top/Math.max(1,r.height-innerHeight)),r}}
+    // medidas guardadas (se renuevan al cambiar el tamaño): leerlas en cada cuadro obligaba a recalcular el diseño
+    let stTop=0, stH=1, heroW=1, heroH=1, lapW=1, lapH=1;
+    function sizes(){ const r=stage.getBoundingClientRect(); sy=scrollY; ih=innerHeight; stTop=r.top+sy; stH=r.height; heroW=hero.clientWidth; heroH=hero.clientHeight; lapW=lap.clientWidth; lapH=lap.clientHeight; }
+    // el scroll se lee en su evento (no dentro del cuadro, donde obligaría a recalcular el diseño)
+    let sy=scrollY, ih=innerHeight; addEventListener('scroll',()=>{sy=scrollY},{passive:true}); addEventListener('resize',()=>{ih=innerHeight});
+    function progress(){const top=stTop-sy, r={top,bottom:top+stH};return {p:clamp(-top/Math.max(1,stH-ih)),r}}
     function render(x,time){
       const p=clamp(x/F), s=clamp((x-F)/(1-F))*SN, sd=smooth(range(s,0,0.5));
-      const W=hero.clientWidth,H=hero.clientHeight;
+      const W=heroW,H=heroH;
       const cOut=range(p,0.03,0.11);
       copy.style.opacity=String(1-cOut); copy.style.transform=`translate3d(0,${-cOut*8}vh,0)`;
       copy.style.pointerEvents=cOut>0.6?'none':'';
@@ -1543,7 +1559,7 @@
       if(window.Lap3D) window.Lap3D.pose(lo,cam,zm,sd);
       else if(lap.classList.contains('no3d')){ // sin WebGL: la pantalla plana también se hace a un lado
         const k0=+(scr.style.getPropertyValue('--k')||.6), k1=L.w*0.93/1228;
-        scr.style.transform=`translate(${(L.cx-lap.clientWidth/2)*sd}px,${(L.cy-lap.clientHeight/2)*sd}px) scale(${lerp(k0,k1,sd)})`;
+        scr.style.transform=`translate(${(L.cx-lapW/2)*sd}px,${(L.cy-lapH/2)*sd}px) scale(${lerp(k0,k1,sd)})`;
       }
       app.style.opacity=String(range(p,0.46,0.54));
       { // el panel sale hacia la izquierda cuando entra el primer servicio
@@ -1553,7 +1569,7 @@
       }
       // Cifras, barras y anillo
       const g2=out(range(p,0.72,0.96));
-      kpis.forEach(k=>{ const to=+k.dataset.to, dec=+(k.dataset.dec||0); window.Motion.roll(k,fmt(0,dec,k.dataset.pre),fmt(to,dec,k.dataset.pre),g2); });
+      kpis.forEach(k=>{ if(!k.$f){ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.$f=[fmt(0,dec,k.dataset.pre),fmt(to,dec,k.dataset.pre)]; } window.Motion.roll(k,k.$f[0],k.$f[1],g2); });
       bars.forEach((el,i)=>{ el.style.transform=`scaleY(${out(range(g2,i*0.06,0.55+i*0.06)).toFixed(3)})`; });
       if(ring) ring.style.strokeDashoffset=String(194.8*(1-0.977*g2));
       B.style.opacity=String(out(range(p,0.56,0.61))*(1-range(p,0.63,0.67)));
@@ -1615,13 +1631,25 @@
     measure(); addEventListener('resize',()=>{measure();ps=-1});
     addEventListener('lap3d:ready',()=>{ lap.classList.add('ready'); measure(); ps=-1; });
     if(window.Lap3D) lap.classList.add('ready');
-    let ps=-1, sleeping=false;
+    let ps=-1, sleeping=false, lastT=0, lastR=-1e9;
+    // modo ligero automático: si mientras se hace scroll los cuadros tardan demasiado, se quitan los efectos más caros
+    const fr=[]; let checks=0;
+    function perf(dt,moving){
+      if(!moving||LITE()||checks>4||document.hidden) return;
+      if(dt<4) return; fr.push(dt); if(fr.length<90) return;
+      const v=fr.sort((a,b)=>a-b)[Math.floor(fr.length*0.75)]; fr.length=0; checks++;
+      if(v>24) goLite('fps');
+    }
     function loop(time){
       const {p,r}=progress();
-      if(r.bottom>-50 && r.top<innerHeight+50){
-        ps = ps<0 ? p : ps+(p-ps)*0.14;
+      if(r.bottom>-50 && r.top<ih+50){
+        // suavizado que no depende de los Hz de la pantalla (igual en 60 y 120 Hz)
+        const dt=Math.min(64,lastT?time-lastT:16.7); lastT=time;
+        const moving=ps<0||ps!==p;
+        ps = ps<0 ? p : ps+(p-ps)*(1-Math.pow(0.86,dt/16.7));
         if(Math.abs(p-ps)<0.0002) ps=p;
-        render(ps,time);
+        // quieta: solo flotan las tareas (unos px por segundo), así que basta con dibujar a ~30 cuadros (o ~20 en modo ligero)
+        if(moving || time-lastR>=(LITE()?48:31)){ lastR=time; render(ps,time); perf(dt,moving); }
       } else {
         // fuera de pantalla: la portada se duerme y despierta al volver a hacer scroll (ahorra batería)
         if(navCta && r.bottom<=0) navCta.classList.add('show');
@@ -1861,13 +1889,17 @@
     const U = k => gl.getUniformLocation(pr, k); const uR = U('R'), uT = U('T'), uC = U('C'), uM = U('M'), uMA = U('MA');
     const sec = document.getElementById('contacto');
     let dpr = 1, W = 0, H = 0, run = false, mx = -999, my = -999, ma = 0, mt = 0, t0 = performance.now();
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height); };
-    size(); addEventListener('resize', size);
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, LITE() ? 1 : 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height); };
+    size(); addEventListener('resize', size); addEventListener('perf:lite', size);
     sec.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) * dpr; my = (e.clientY - r.top) * dpr; mt = 1; });
     sec.addEventListener('pointerleave', () => { mt = 0; });
     const cellPx = () => (innerWidth < 760 ? 15 : 18) * dpr;
+    let lastF = 0;
     const frame = now => {
       if (!run) return;
+      // en modo ligero la lluvia se dibuja a ~30 cuadros: se mueve lento y no se nota
+      if (LITE() && now - lastF < 30) { requestAnimationFrame(frame); return; }
+      lastF = now;
       ma += (mt - ma) * .06;
       gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (now - t0) / 1000); gl.uniform1f(uC, cellPx());
       gl.uniform2f(uM, mx, my); gl.uniform1f(uMA, ma);

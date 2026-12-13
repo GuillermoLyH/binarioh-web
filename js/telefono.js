@@ -13,14 +13,24 @@
   const out = t => 1 - (1 - t) ** 3;
   const back = t => { const c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
   const lerp = (a, b, k) => a + (b - a) * k;
-  const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = v => '$' + Motion.num(v, 2);
   const memo = new WeakMap();
   function css(el, prop, v) { if (!el) return; let m = memo.get(el); if (!m) memo.set(el, m = {}); if (m[prop] !== v) { m[prop] = v; if (prop.startsWith('--')) el.style.setProperty(prop, v); else el.style[prop] = v; } }
   function txt(el, v) { if (!el) return; let m = memo.get(el); if (!m) memo.set(el, m = {}); if (m.$t !== v) { m.$t = v; el.textContent = v; } }
   function cls(el, c, on) { if (el && el.classList.contains(c) !== on) el.classList.toggle(c, on); }
   function appear(el, k, dy = 10) { css(el, 'opacity', k.toFixed(3)); css(el, 'transform', `translateY(${((1 - k) * dy).toFixed(1)}px)`); }
+  // medidas guardadas: leer offsetTop/offsetHeight en cada cuadro, después de escribir estilos, obliga al navegador
+  // a recalcular el diseño (lo más caro en un celular lento). Se miden una vez y se vuelven a medir solo cuando
+  // algo cambia de tamaño (ResizeObserver), al cambiar el tamaño de la ventana o al cargar las fuentes.
+  let GEN = 0; const GC = new WeakMap();
+  const geo = (el, k, f) => { let m = GC.get(el); if (!m || m.$g !== GEN) GC.set(el, m = { $g: GEN }); return k in m ? m[k] : (m[k] = f(el)); };
+  const oT = el => geo(el, 't', e => e.offsetTop), oH = el => geo(el, 'h', e => e.offsetHeight), oW = el => geo(el, 'w', e => e.offsetWidth);
+  const bump = () => { GEN++; };
+  addEventListener('resize', bump);
+  if (document.fonts) document.fonts.addEventListener('loadingdone', bump);
+  const RO = 'ResizeObserver' in window ? new ResizeObserver(bump) : null;
   // posición de un elemento dentro de otro (sin contar transformaciones)
-  const offIn = (el, root) => { let x = 0, y = 0; while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
+  const offIn = (el, root) => geo(el, 'in', () => { let x = 0, y = 0; while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; });
 
   const STATUS = `<div class="t-sb" aria-hidden="true"><b>10:30</b><span>
     <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
@@ -177,11 +187,11 @@
       cns.forEach((l, k) => css(l, 'transform', `scaleY(${range(q, Q[k] + 0.03, Q[k + 1] - 0.02).toFixed(3)})`));
       const g = out(range(q, 0.76, 0.88));
       Motion.roll(hrs, '0.0 h', '12.5 h', g); Motion.roll(tk, '0', '248', g);
-      const max = Math.max(0, c.offsetHeight - vis), flT = fl.offsetTop - 6;
-      const lastB = nds[5].offsetTop + fl.offsetTop + nds[5].offsetHeight + 14;
+      const max = Math.max(0, oH(c) - vis), flT = oT(fl) - 6;
+      const lastB = oT(nds[5]) + oT(fl) + oH(nds[5]) + 14;
       let y = lerp(0, flT, smooth(range(q, 0.29, 0.36)));
       y = lerp(y, Math.max(flT, lastB - vis), smooth(range(q, 0.45, 0.72)));
-      y = lerp(y, st.offsetTop + fl.offsetTop + st.offsetHeight + 16 - vis, smooth(range(q, 0.73, 0.79)));
+      y = lerp(y, oT(st) + oT(fl) + oH(st) + 16 - vis, smooth(range(q, 0.73, 0.79)));
       return clamp(y, 0, max);
     };
   }
@@ -213,8 +223,8 @@
       let si = 0; STEPS.forEach((s, j) => { if (q >= s[0]) si = j; });
       Motion.swap(state, STEPS[si][1]); cls(state, 'ok', q >= 0.76);
       css(pr, 'transform', `scaleX(${(0.08 + 0.92 * range(q, 0.02, 0.9)).toFixed(3)})`);
-      const max = Math.max(0, c.offsetHeight - vis);
-      let y = lerp(0, tot.offsetTop + tot.offsetHeight + 20 - vis, smooth(range(q, 0.3, 0.38)));
+      const max = Math.max(0, oH(c) - vis);
+      let y = lerp(0, oT(tot) + oH(tot) + 20 - vis, smooth(range(q, 0.3, 0.38)));
       y = lerp(y, max, smooth(range(q, 0.43, 0.5)));
       return clamp(y, 0, max);
     };
@@ -229,8 +239,8 @@
       // el botón "Pagar" queda pegado abajo, en lo que se alcanza a ver de la pantalla
       css(ck, 'top', (vb - 64).toFixed(1) + 'px');
       const [ax, ay] = offIn(add, A), [px, py] = offIn(pay, A);
-      const a = [ax + add.offsetWidth * 0.6, ay + add.offsetHeight * 0.55], p = [px + pay.offsetWidth * 0.5, py + pay.offsetHeight * 0.55];
-      const s0 = [A.offsetWidth * 0.72, ay + 120];
+      const a = [ax + oW(add) * 0.6, ay + oH(add) * 0.55], p = [px + oW(pay) * 0.5, py + oH(pay) * 0.55];
+      const s0 = [oW(A) * 0.72, ay + 120];
       const m1 = smooth(range(q, 0.04, 0.18)), m2 = smooth(range(q, 0.32, 0.42));
       const x = q < 0.28 ? lerp(s0[0], a[0], m1) : lerp(a[0], p[0], m2), y = q < 0.28 ? lerp(s0[1], a[1], m1) : lerp(a[1], p[1], m2);
       const press = (q > 0.2 && q < 0.24) || (q > 0.43 && q < 0.47);
@@ -251,8 +261,8 @@
       Motion.roll(sales, money(1248), money(1256.5), range(q, 0.62, 0.7)); Motion.roll(ords, '37', '38', range(q, 0.63, 0.67));
       const v = range(q, 0.72, 0.76); css(c1, '--w', (0.46 - 0.02 * v).toFixed(3)); Motion.roll(c1n, '23', '22', v);
       appear(rs, out(range(q, 0.8, 0.85)), 8);
-      const max = Math.max(0, cB.offsetHeight - vis);
-      return { b: clamp(lerp(0, ih.offsetTop - 8, smooth(range(q, 0.72, 0.79))), 0, max) };
+      const max = Math.max(0, oH(cB) - vis);
+      return { b: clamp(lerp(0, oT(ih) - 8, smooth(range(q, 0.72, 0.79))), 0, max) };
     };
   }
   function p4(pg) {
@@ -269,7 +279,7 @@
       words.forEach((w, i) => cls(w, 'v', i < n));
       appear(acts, out(range(q, 0.63, 0.67)), 6);
       const sv = out(range(q, 0.7, 0.74)); css(saved, 'opacity', sv.toFixed(3)); css(saved, 'transform', `scale(${(0.9 + 0.1 * sv).toFixed(3)})`);
-      const max = Math.max(0, c.offsetHeight - vis);
+      const max = Math.max(0, oH(c) - vis);
       return clamp(lerp(0, max, smooth(range(q, 0.36, 0.74))), 0, max);
     };
   }
@@ -302,9 +312,9 @@
       tgs.forEach((g, k) => cls(g, 'on', g.dataset.on === '1' && q >= 0.55 + k * 0.012));
       cks.forEach((el, k) => cls(el, 'on', q >= 0.74 + k * 0.035));
       appear(law, out(range(q, 0.88, 0.92)), 6);
-      const max = Math.max(0, c.offsetHeight - vis);
-      let y = lerp(0, rh.offsetTop - 8, smooth(range(q, 0.47, 0.53)));
-      y = lerp(y, Math.max(shh.offsetTop - 8, sv.offsetTop + sv.offsetHeight + 14 - vis), smooth(range(q, 0.68, 0.74)));
+      const max = Math.max(0, oH(c) - vis);
+      let y = lerp(0, oT(rh) - 8, smooth(range(q, 0.47, 0.53)));
+      y = lerp(y, Math.max(oT(shh) - 8, oT(sv) + oH(sv) + 14 - vis), smooth(range(q, 0.68, 0.74)));
       return clamp(y, 0, max);
     };
   }
@@ -321,6 +331,7 @@
     slots = [...host.querySelectorAll('.tslot')];
     home = { kpis: [...pages[0].querySelectorAll('[data-to]')], bars: [...pages[0].querySelectorAll('.t0-b s')] };
     R = [p1, p2, p3, p4, p5].map((f, i) => f(pages[i + 1]));
+    if (RO) host.querySelectorAll('.t-c, .t-pg').forEach(el => RO.observe(el));
     built = true;
   }
 
@@ -365,7 +376,7 @@
       const vb = fy - B - 26; // en px de la pantalla: hasta dónde se ve con claridad
       // 3) pantalla de inicio: cifras y barras
       const g2 = out(range(p, 0.72, 0.96));
-      home.kpis.forEach(el => { const to = +el.dataset.to, pre = el.dataset.pre || ''; Motion.roll(el, pre + '0', pre + to.toLocaleString('en-US'), g2); });
+      home.kpis.forEach(el => { const to = +el.dataset.to, pre = el.dataset.pre || ''; Motion.roll(el, pre + '0', pre + Motion.num(to), g2); });
       home.bars.forEach((el, i) => css(el, 'transform', `scaleY(${out(range(g2, i * 0.06, 0.55 + i * 0.06)).toFixed(3)})`));
       // 4) apps de servicios: cambian como cuando se pasa de una app a otra
       const GAP = (window.Svc && window.Svc.GAP) || 104, k0 = window.Svc ? window.Svc.slide(s) : smooth(range(s, 0.3, 0.56));
@@ -379,11 +390,11 @@
         if (!on) continue;
         css(pg, 'transform', `translate3d(${(((1 - kin) - kout) * GAP).toFixed(2)}%,0,0)`);
         const q = Math.min(1, (u - 0.34) / 0.54); // negativo mientras se lee el texto: las apps ya empiezan a moverse
-        const ct = pg.querySelector('.t-c').offsetTop; // dónde empieza el contenido (debajo de la barra de la app)
+        const tc = pg.$tc || (pg.$tc = pg.querySelector('.t-c')), ct = oT(tc); // dónde empieza el contenido (debajo de la barra de la app)
         const vis = Math.max(120, vb - ct);
         const y2 = R[i](q, t, vis, vb);
-        if (typeof y2 === 'number') css(pg.querySelector('.t-c'), 'transform', `translate3d(0,${(-y2).toFixed(1)}px,0)`);
-        else if (y2 && y2.b != null) css(pg.querySelector('.t3-b .t-c'), 'transform', `translate3d(0,${(-y2.b).toFixed(1)}px,0)`);
+        if (typeof y2 === 'number') css(tc, 'transform', `translate3d(0,${(-y2).toFixed(1)}px,0)`);
+        else if (y2 && y2.b != null) css(pg.$tb || (pg.$tb = pg.querySelector('.t3-b .t-c')), 'transform', `translate3d(0,${(-y2.b).toFixed(1)}px,0)`);
       }
     },
   };

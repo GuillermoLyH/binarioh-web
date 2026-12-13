@@ -128,8 +128,13 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .cta{text-align:center;padding-block:88px;display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid var(--line)}
 .cta h2{font-size:clamp(30px,4.4vw,52px);letter-spacing:-.035em;line-height:1.05;font-weight:700;max-width:18ch}
 .cta p{color:var(--muted);margin:0}
-.next{display:flex;justify-content:space-between;gap:16px;padding-block:24px 64px;border-top:1px solid var(--line);flex-wrap:wrap}
-.next a{color:var(--muted);font-size:14px}.next a b{display:block;color:var(--fg);font-size:17px;font-weight:600}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:24px 64px;border-top:1px solid var(--line)}
+.next a{display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px 18px;border:1px solid var(--line2);border-radius:14px;color:var(--muted);font-size:13px;transition:border-color .2s ease,background-color .2s ease,scale .45s var(--spring,ease)}
+.next a+a{align-items:flex-end;text-align:right}
+.next a b{color:var(--fg);font-size:16px;font-weight:600;line-height:1.25;text-wrap:balance}
+@media (hover:hover) and (pointer:fine){.next a:hover{border-color:#3a3a3a;background-color:rgba(255,255,255,.03)}}
+.next a:active{scale:.98}
+@media (max-width:360px){.next{grid-template-columns:1fr}.next a+a{align-items:flex-start;text-align:left}}
 
 /* chat */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
@@ -700,7 +705,7 @@ const names={atencion:'Atención por WhatsApp',facturacion:'Facturación electr�
 function route(){const h=location.hash.replace('#','');const on=order.includes(h);
  $('#lista').hidden=on;$$('.case').forEach(c=>c.classList.toggle('on',c.id==='c-'+h));$('#cta').hidden=!on;$('#next').hidden=!on;
  if(on){const i=order.indexOf(h),p=order[(i+4)%5],n=order[(i+1)%5];
-  $('#next').innerHTML=`<a href="#${p}">‹ Anterior<b>${names[p]}</b></a><a href="#${n}" style="text-align:right">Siguiente ›<b>${names[n]}</b></a>`;window.scrollTo(0,0)}}
+  $('#next').innerHTML=`<a href="#${p}">‹ Anterior<b>${names[p]}</b></a><a href="#${n}">Siguiente ›<b>${names[n]}</b></a>`;window.scrollTo(0,0)}}
 addEventListener('hashchange',route);route();
 const shelf=$('#shelf');const step=()=>Math.min(360,shelf.clientWidth*.8);
 $('#prev').addEventListener('click',()=>shelf.scrollBy({left:-step(),behavior:'smooth'}));

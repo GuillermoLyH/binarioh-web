@@ -16,7 +16,7 @@
   const smooth = t => t * t * (3 - 2 * t);
   const out = t => 1 - (1 - t) ** 3;
   const back = t => { const c = 1.7; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
-  const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = v => '$' + Motion.num(v, 2);
 
   // escribe en el DOM solo si el valor cambió
   const memo = new WeakMap();
