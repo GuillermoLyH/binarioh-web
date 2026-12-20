@@ -294,9 +294,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   @media (hover:hover){ .tile:hover{ border-color:#3a3a3a; } .tile:hover .go{ background:var(--green); } }
   .tile .txt{ padding:28px 28px 0; display:flex; flex-direction:column; gap:10px; }
   .tile h3{ font-size:26px; line-height:1.15; }
-  .tile-wide{ flex-basis:min(560px,86vw); }
-  .tile-wide h3{ font-size:34px; max-width:14ch; }
-  @media (min-width:761px){ .tile-wide{ flex-direction:row; } .tile-wide .txt{ flex:0 0 52%; padding-bottom:28px; justify-content:flex-end; } .tile-wide .vis{ justify-content:center; } }
   .tile p{ color:var(--gray); font-size:15px; line-height:1.45; }
   .tile .vis{ flex:1; position:relative; display:flex; align-items:flex-end; justify-content:center; }
   .tile .go{ position:absolute; right:20px; bottom:20px; width:36px; height:36px; border-radius:50%; background:var(--white); color:#000; display:grid; place-items:center; z-index:2; transition:background-color .2s ease; }
@@ -1343,7 +1340,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       <div class="arrows"><button class="arrow" id="shPrev" aria-label="Caso anterior"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="arrow" id="shNext" aria-label="Caso siguiente"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <div class="shelf" id="shelf">
-      <a class="tile tile-wide" href="casos.html#atencion">
+      <a class="tile" href="casos.html#atencion">
         <div class="txt"><h3>Atención por WhatsApp que nunca duerme</h3><p>Respuestas y citas automáticas para clínicas y consultorios.</p></div>
         <div class="vis"><div class="v-phone"><i></i><i class="o"></i><i></i><i class="o"></i><i></i></div></div>
       </a>
