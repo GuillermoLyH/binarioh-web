@@ -244,7 +244,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .sec-head p{ color:var(--gray); margin-top:20px; font-size:18px; line-height:1.6; max-width:560px; }
 
 
-  .svc-end{ background:var(--black); }
+  .svc-end{ background:var(--black); padding:calc(var(--lapOver,0px) + 130px) 0 10px; }
+  @media (max-width:760px){ .svc-end{ padding:90px 0 10px; } }
   .svc-end .svc-cta{ margin-top:0; }
   .f-link{
     margin-top:28px; display:inline-flex; align-items:center; gap:8px;
@@ -1531,6 +1532,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
         hero.style.setProperty('--colL',left+'px'); hero.style.setProperty('--colW',tw+'px');
         hero.style.setProperty('--capTop',cy+'px'); hero.style.setProperty('--capY','-50%');
       }
+      // cuánto sobresale la base de la laptop por debajo de la portada: la sección siguiente le deja ese espacio libre
+      document.documentElement.style.setProperty('--lapOver', (L.stack?0:Math.max(0,Math.round(L.cy+L.w*0.5-vh)))+'px');
       if(capsEl) capsEl.classList.toggle('is-stack',L.stack);
       if(window.Svc && window.Svc.layout) window.Svc.layout(!!tel);
       if(window.Lap3D && window.Lap3D.setSide) window.Lap3D.setSide({cx:L.cx, cy:L.cy, w:L.w, el:L.el, tf:L.tf, scr:L.scr});
