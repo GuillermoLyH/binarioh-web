@@ -53,7 +53,7 @@
     const answer = (document.querySelector('.sv4 .at') || {}).dataset ? document.querySelector('.sv4 .at').dataset.text : '';
     const sig = 'M6 44c14-22 24-34 30-30s-10 34-2 32 16-30 24-28-4 26 4 26 12-18 20-18 6 14 14 14 14-12 22-12 8 10 16 10 18-8 26-14 16-6 30-4';
     const bars = [.62, .78, .55, .88, 1, .72, .84], days = ['L', 'M', 'M', 'J', 'V', 'S', 'Hoy'];
-    const nodes = [['Mensaje recibido', 'WhatsApp'], ['Revisar agenda', 'Calendario del negocio'], ['Agendar cita', 'Mañana · 10:00'], ['Confirmar al cliente', 'Mensaje automático'], ['Recordatorio', '24 horas antes'], ['Actualizar reporte', 'Ventas y citas del día']];
+    const nodes = [['Mensaje recibido', 'WhatsApp'], ['Revisar agenda', 'Calendario del negocio'], ['Agendar cita', 'Mañana, 10:00'], ['Confirmar al cliente', 'Mensaje automático'], ['Recordatorio', '24 horas antes'], ['Actualizar reporte', 'Ventas y citas del día']];
     const rows = [['Ana Martínez', '7612-4821', '••••-4821', '04827391-3', '••••••••-3'], ['Luis Hernández', '7055-1937', '••••-1937', '05519204-7', '••••••••-7'], ['Carla Rivas', '7798-2210', '••••-2210', '03311876-0', '••••••••-0'], ['José Portillo', '6123-5506', '••••-5506', '06240518-2', '••••••••-2']];
     const tg = [[1, 1, 1], [1, 1, 0], [0, 1, 1]], roles = ['Administración', 'Ventas', 'Contabilidad'];
     return `<div class="t-dev"><span class="t-bt l1"></span><span class="t-bt l2"></span><span class="t-bt r1"></span>
@@ -126,10 +126,10 @@
           <div class="t3-k"><div><span>Ventas de hoy</span><b class="t3-sales">$1,248.00</b></div><div><span>Pedidos</span><b class="t3-ord">37</b></div><div><span>Stock bajo</span><b>1</b></div></div>
           <div class="t-sh"><b>Pedidos recientes</b></div>
           <div class="t-card t3-or"><div class="t3-ow">
-            <div class="or2 new"><div><b>Café molido 1 lb</b><small>#1044 · Web · ahora</small></div><div><b>$8.50</b><i>Pagado</i></div></div>
-            <div class="or2"><div><b>Kit de regalo</b><small>#1043 · WhatsApp</small></div><div><b>$24.00</b><i>Pagado</i></div></div>
-            <div class="or2"><div><b>Taza de cerámica</b><small>#1042 · Tienda</small></div><div><b>$6.50</b><i>Pagado</i></div></div>
-            <div class="or2"><div><b>Termo 500 ml</b><small>#1041 · Web</small></div><div><b>$14.00</b><i class="o">Enviado</i></div></div>
+            <div class="or2 new"><div><b>Café molido 1 lb</b><small>#1044, web, ahora</small></div><div><b>$8.50</b><i>Pagado</i></div></div>
+            <div class="or2"><div><b>Kit de regalo</b><small>#1043, WhatsApp</small></div><div><b>$24.00</b><i>Pagado</i></div></div>
+            <div class="or2"><div><b>Taza de cerámica</b><small>#1042, tienda</small></div><div><b>$6.50</b><i>Pagado</i></div></div>
+            <div class="or2"><div><b>Termo 500 ml</b><small>#1041, web</small></div><div><b>$14.00</b><i class="o">Enviado</i></div></div>
           </div></div>
           <div class="t-sh t3-ih"><b>Inventario</b></div>
           <div class="t-card t3-inv">
@@ -144,7 +144,7 @@
 
     <!-- 4 · IA para tu equipo -->
     <div class="t-pg t-p4">
-      <div class="t-ab"><span class="ic dk">${I.spark}</span><div><b>Asistente del equipo</b><small>Taller práctico · sesión 3 de 4</small></div></div>
+      <div class="t-ab"><span class="ic dk">${I.spark}</span><div><b>Asistente del equipo</b><small>Sesión 3 de 4</small></div></div>
       <div class="t-c">
         <div class="t4-u"><span class="ut"></span><i class="caret"></i></div>
         <div class="t4-a"><div class="aw"><b>${I.spark}</b>Asistente</div><div class="think"><i></i><i></i><i></i></div>
@@ -163,7 +163,7 @@
         <div class="t-card t5-g"><span></span><small>Clientes</small><small>Facturas</small><small>Reportes</small>
           ${roles.map((r, k) => `<span>${r}</span>${tg[k].map(v => `<i class="tg" data-on="${v}"></i>`).join('')}`).join('')}</div>
         <div class="t-sh t5-sh"><b>Servidor</b></div>
-        <div class="t-card t5-s"><div class="ck"><i></i>Cifrado en tránsito · TLS 1.3</div><div class="ck"><i></i>Cifrado en reposo · AES-256</div><div class="ck"><i></i>Firewall y accesos por IP</div><div class="ck"><i></i>Respaldo diario · 2:00 a. m.</div>
+        <div class="t-card t5-s"><div class="ck"><i></i>Cifrado en tránsito (TLS 1.3)</div><div class="ck"><i></i>Cifrado en reposo · AES-256</div><div class="ck"><i></i>Firewall y accesos por IP</div><div class="ck"><i></i>Respaldo diario · 2:00 a. m.</div>
           <div class="law">Listo para la Ley de Protección de Datos Personales</div></div>
       </div>
     </div>

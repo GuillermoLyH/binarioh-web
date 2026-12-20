@@ -12,13 +12,13 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/schibsted-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/schibsted-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Archivo Titulos';font-style:normal;font-weight:500 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/archivo-titulos.woff2) format('woff2')}
 /* Layout: listado tipo "vitrina" (fila de tarjetas grandes que se desliza) + página de cada caso con héroe centrado, demo en ventana y celdas con bordes de 1px */
 :root{
   --bg:#000; --s1:#0a0a0a; --s2:#111; --s3:#171717; --line:#1f1f1f; --line2:#2e2e2e;
-  --fg:#ededed; --muted:#a1a1a1; --dim:#8a8a8a; --green:#5EEB5B; --green-dim:rgba(94,235,91,.12);
+  --fg:#ededed; --muted:#b3b3b3; --dim:#999; --green:#5EEB5B; --green-dim:rgba(94,235,91,.12);
   --warn:#f5a524; --bad:#f2555a; --wa:#0b141a; --wa-in:#202c33; --wa-out:#005c4b;
-  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; --head:"Archivo Titulos","Schibsted Grotesk",sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -43,7 +43,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 /* ===== LISTADO (vitrina) ===== */
 #lista{padding-block:72px 96px}
 .store-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
-.store-head h2{font-size:clamp(36px,5.4vw,64px);line-height:1.05;letter-spacing:-.035em;font-weight:700;max-width:16ch}
+.store-head h2{font-family:var(--head);font-stretch:84%;font-size:clamp(38px,5.6vw,68px);line-height:1;letter-spacing:-.005em;font-weight:750;max-width:16ch}
 .store-head h2 span{color:var(--dim)}
 .arrows{display:flex;gap:10px}
 .arrow{width:40px;height:40px;border-radius:50%;border:0;background:var(--s3);color:var(--fg);font-size:20px;cursor:pointer;display:grid;place-items:center}
@@ -53,7 +53,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .tile{flex:0 0 min(340px,82vw);height:480px;scroll-snap-align:start;border-radius:28px;background:var(--s2);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .2s}
 @media (hover:hover) and (pointer:fine){.tile:hover{transform:scale(1.015);border-color:var(--line2)}}
 .tile .txt{padding:30px 28px 0;display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
-.tile h3{font-size:26px;line-height:1.15;letter-spacing:-.02em;font-weight:700}
+.tile h3{font-size:26px;line-height:1.15;letter-spacing:-.01em;font-weight:700}
 .tile p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
 .tile .vis{flex:1;position:relative;display:flex;align-items:flex-end;justify-content:center}
 .tile .go{position:absolute;right:20px;bottom:20px;width:36px;height:36px;border-radius:50%;background:var(--fg);color:#000;display:grid;place-items:center;font-size:18px;z-index:2}
@@ -87,12 +87,12 @@ h1,h2,h3{text-wrap:balance;margin:0}
 
 
 .hero>*{position:relative;z-index:1}
-.hero h1{font-size:clamp(40px,7vw,80px);line-height:1;letter-spacing:-.045em;font-weight:700;max-width:14ch;color:#fff}
+.hero h1{font-family:var(--head);font-stretch:82%;font-size:clamp(44px,7.6vw,88px);line-height:.96;letter-spacing:-.005em;font-weight:780;max-width:14ch;color:#fff}
 .hero p{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:52ch;margin:0}
 .hero .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .blk{padding-block:56px}
 .blk-head{display:flex;flex-direction:column;gap:10px;margin-bottom:28px;max-width:60ch}
-.blk-head h2{font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:700}
+.blk-head h2{font-family:var(--head);font-stretch:84%;font-size:clamp(30px,3.8vw,46px);line-height:1.04;letter-spacing:-.005em;font-weight:750}
 .blk-head p{color:var(--muted);margin:0}
 .cells{display:grid;border:1px solid var(--line);border-radius:16px;overflow:hidden;gap:1px;background:var(--line)}
 .cells.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -126,7 +126,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 @media (hover:hover) and (pointer:fine){.chip:hover{border-color:#555}}
 .chip.on{border-color:var(--green);color:var(--green);background:var(--green-dim)}
 .cta{text-align:center;padding-block:88px;display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid var(--line)}
-.cta h2{font-size:clamp(30px,4.4vw,52px);letter-spacing:-.035em;line-height:1.05;font-weight:700;max-width:18ch}
+.cta h2{font-family:var(--head);font-stretch:84%;font-size:clamp(32px,4.6vw,56px);letter-spacing:-.005em;line-height:1.02;font-weight:750;max-width:18ch}
 .cta p{color:var(--muted);margin:0}
 .next{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:24px 64px;border-top:1px solid var(--line)}
 .next a{display:flex;flex-direction:column;gap:6px;min-width:0;padding:16px 18px;border:1px solid var(--line2);border-radius:14px;color:var(--muted);font-size:13px;transition:border-color .2s ease,background-color .2s ease,scale .45s var(--spring,ease)}
@@ -141,7 +141,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .phone{background:var(--wa);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;height:420px;border:1px solid #1d2a31}
 .phone-top{background:#202c33;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:14px}
 .phone-top .av{width:30px;height:30px;border-radius:50%;background:#2b4a3a;display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--green)}
-.phone-top small{display:block;color:#8aa0a8;font-size:11px}
+.phone-top small{display:block;color:#8aa0a8;font-size:12px}
 .msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
 .m{max-width:84%;padding:7px 10px 6px;border-radius:9px;font-size:13.5px;line-height:1.4;background:var(--wa-in);align-self:flex-start;white-space:pre-line;animation:pop .25s ease}
 .m.out{background:var(--wa-out);align-self:flex-end}
@@ -362,24 +362,24 @@ a,button,[role="button"],label{touch-action:manipulation}
   </div>
   <div class="shelf" id="shelf">
     <a class="tile" href="#atencion">
-      <div class="txt"><span class="eyebrow g">Automatización</span><h3>Atención por WhatsApp que nunca duerme</h3><p>Respuestas y citas automáticas para clínicas y consultorios.</p></div>
-      <div class="vis"><div class="v-phone"><i></i><i class="o"></i><i></i><i class="o"></i><i></i></div></div><span class="go">›</span>
+      <div class="txt"><h3>Atención por WhatsApp que nunca duerme</h3><p>Respuestas y citas automáticas para clínicas y consultorios.</p></div>
+      <div class="vis"><div class="v-phone"><i></i><i class="o"></i><i></i><i class="o"></i><i></i></div></div>
     </a>
     <a class="tile" href="#facturacion">
-      <div class="txt"><span class="eyebrow g">Facturación electrónica</span><h3>Del talonario a la factura electrónica</h3><p>Facturar desde la caja, conectado al inventario.</p></div>
-      <div class="vis"><div class="v-doc"><i style="width:55%"></i><i></i><i style="width:80%"></i><i></i><i style="width:65%"></i><span class="stamp">Sellada por Hacienda</span></div></div><span class="go">›</span>
+      <div class="txt"><h3>Del talonario a la factura electrónica</h3><p>Facturar desde la caja, conectado al inventario.</p></div>
+      <div class="vis"><div class="v-doc"><i style="width:55%"></i><i></i><i style="width:80%"></i><i></i><i style="width:65%"></i><span class="stamp">Sellada por Hacienda</span></div></div>
     </a>
     <a class="tile" href="#tienda">
-      <div class="txt"><span class="eyebrow g">Sistemas</span><h3>Tienda en línea con ventas en tiempo real</h3><p>Vende las 24 horas y mira cada venta en un solo panel.</p></div>
-      <div class="vis"><div class="v-shop"><div class="s"><i></i><i></i></div><div class="s"><i></i><i></i></div><div class="k"><b style="height:35%"></b><b style="height:55%"></b><b style="height:45%"></b><b style="height:80%"></b><b class="g" style="height:100%"></b></div></div></div><span class="go">›</span>
+      <div class="txt"><h3>Tienda en línea con ventas en tiempo real</h3><p>Vende las 24 horas y mira cada venta en un solo panel.</p></div>
+      <div class="vis"><div class="v-shop"><div class="s"><i></i><i></i></div><div class="s"><i></i><i></i></div><div class="k"><b style="height:35%"></b><b style="height:55%"></b><b style="height:45%"></b><b style="height:80%"></b><b class="g" style="height:100%"></b></div></div></div>
     </a>
     <a class="tile" href="#ia">
-      <div class="txt"><span class="eyebrow g">IA para tu equipo</span><h3>Tu equipo trabajando con IA</h3><p>Instrucciones listas para las tareas que más se repiten.</p></div>
-      <div class="vis"><div class="v-chat"><div>Resume esta normativa en 5 puntos…</div><div class="ai">1. A quién afecta · 2. Desde cuándo · 3. …</div></div></div><span class="go">›</span>
+      <div class="txt"><h3>Tu equipo trabajando con IA</h3><p>Instrucciones listas para las tareas que más se repiten.</p></div>
+      <div class="vis"><div class="v-chat"><div>Resume esta normativa en 5 puntos…</div><div class="ai">1. A quién afecta<br>2. Desde cuándo<br>3. …</div></div></div>
     </a>
     <a class="tile" href="#datos">
-      <div class="txt"><span class="eyebrow g">Protección de datos</span><h3>La información de tu negocio, protegida</h3><p>Cifrado, servidores seguros y accesos por rol.</p></div>
-      <div class="vis"><div class="v-lock"><div>dui <b>q8Zr2+kP0aX…</b></div><div>tarjeta <b>Hn4/vT9eLw…</b></div><div>ventas → planilla <b style="color:var(--bad)">denegado</b></div></div></div><span class="go">›</span>
+      <div class="txt"><h3>La información de tu negocio, protegida</h3><p>Cifrado, servidores seguros y accesos por rol.</p></div>
+      <div class="vis"><div class="v-lock"><div>dui <b>q8Zr2+kP0aX…</b></div><div>tarjeta <b>Hn4/vT9eLw…</b></div><div>ventas → planilla <b style="color:var(--bad)">denegado</b></div></div></div>
     </a>
     <span class="shelf-end"></span>
   </div>
@@ -388,7 +388,7 @@ a,button,[role="button"],label{touch-action:manipulation}
 
 <!-- ================= CASO 1 ================= -->
 <article class="case" id="c-atencion"><div class="wrap">
-  <a class="back" href="#">‹ Todos los casos</a>
+  <a class="back" href="#lista">‹ Todos los casos</a>
   <header class="hero">
     <span class="eyebrow g">Automatización para tu negocio</span>
     <h1>Ningún cliente se queda sin respuesta</h1>
@@ -396,7 +396,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </header>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El problema</span><h2>Un WhatsApp que nunca para</h2><p>En una clínica o consultorio, los mensajes llegan todo el día y también de noche.</p></div>
+    <div class="blk-head"><h2>Un WhatsApp que nunca para</h2><p>En una clínica o consultorio, los mensajes llegan todo el día y también de noche.</p></div>
     <div class="cells c3">
       <div class="cell"><h3>Mensajes sin responder</h3><p>Quien escribe y no recibe respuesta, busca otra opción.</p></div>
       <div class="cell"><h3>Citas olvidadas</h3><p>Sin recordatorio, algunos pacientes simplemente no llegan.</p></div>
@@ -405,7 +405,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">La solución</span><h2>Un asistente que atiende y agenda</h2><p>Conoce los servicios y precios, ofrece solo horarios libres, aparta la cita y la recuerda un día antes. Si el tema es delicado, pasa la conversación a una persona.</p></div>
+    <div class="blk-head"><h2>Un asistente que atiende y agenda</h2><p>Conoce los servicios y precios, ofrece solo horarios libres, aparta la cita y la recuerda un día antes. Si el tema es delicado, pasa la conversación a una persona.</p></div>
     <div class="window">
       <div class="chrome"><i></i><i></i><i></i><span>asistente-whatsapp</span><em>Demo</em></div>
       <div class="inner">
@@ -425,7 +425,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>De la pregunta a la cita</h2></div>
+    <div class="blk-head"><h2>De la pregunta a la cita</h2></div>
     <div class="cells c4">
       <div class="cell"><span class="num">01</span><h3>El cliente escribe</h3><p>Al mismo número de WhatsApp de siempre.</p></div>
       <div class="cell"><span class="num">02</span><h3>El asistente responde</h3><p>Precios, horarios, ubicación y preguntas frecuentes.</p></div>
@@ -435,7 +435,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El resultado</span><h2>Más citas con el mismo equipo</h2></div>
+    <div class="blk-head"><h2>Más citas con el mismo equipo</h2></div>
     <div class="cells c2">
       <div class="cell before"><span class="eyebrow">Antes</span><ul><li>Respuestas tardías</li><li>Agenda en un cuaderno</li><li>Citas olvidadas</li></ul></div>
       <div class="cell after"><span class="eyebrow g">Después</span><ul><li>Respuesta inmediata, 24/7</li><li>Agenda digital compartida</li><li>Recordatorios automáticos</li></ul></div>
@@ -446,7 +446,7 @@ a,button,[role="button"],label{touch-action:manipulation}
 
 <!-- ================= CASO 2 ================= -->
 <article class="case" id="c-facturacion"><div class="wrap">
-  <a class="back" href="#">‹ Todos los casos</a>
+  <a class="back" href="#lista">‹ Todos los casos</a>
   <header class="hero">
     <span class="eyebrow g">Facturación electrónica sin complicaciones</span>
     <h1>Del talonario a la factura electrónica</h1>
@@ -454,7 +454,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </header>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El problema</span><h2>Llega la notificación de Hacienda</h2><p>Un comercio que factura con talonario debe pasar a documentos tributarios electrónicos (DTE).</p></div>
+    <div class="blk-head"><h2>Llega la notificación de Hacienda</h2><p>Un comercio que factura con talonario debe pasar a documentos tributarios electrónicos (DTE).</p></div>
     <div class="cells c3">
       <div class="cell"><h3>No saber por dónde empezar</h3><p>Credenciales, firma electrónica, pruebas y el sistema correcto.</p></div>
       <div class="cell"><h3>Doble registro</h3><p>Cada venta se anota en la factura y otra vez en el inventario.</p></div>
@@ -463,7 +463,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">La solución</span><h2>Facturar desde la caja, con todo conectado</h2><p>Al vender, sale la factura, Hacienda la sella, el cliente la recibe y el inventario se actualiza.</p></div>
+    <div class="blk-head"><h2>Facturar desde la caja, con todo conectado</h2><p>Al vender, sale la factura, Hacienda la sella, el cliente la recibe y el inventario se actualiza.</p></div>
     <div class="window">
       <div class="chrome"><i></i><i></i><i></i><span>punto-de-venta</span><em>Demo</em></div>
       <div class="inner">
@@ -483,7 +483,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>Nosotros hacemos el trámite</h2></div>
+    <div class="blk-head"><h2>Nosotros hacemos el trámite</h2></div>
     <div class="cells c4">
       <div class="cell"><span class="num">01</span><h3>Diagnóstico</h3><p>Volumen de facturas y sistema ideal.</p></div>
       <div class="cell"><span class="num">02</span><h3>Trámites y firma</h3><p>Credenciales, firma electrónica y pruebas.</p></div>
@@ -493,7 +493,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El resultado</span><h2>Cumples con Hacienda y ordenas el negocio</h2></div>
+    <div class="blk-head"><h2>Cumples con Hacienda y ordenas el negocio</h2></div>
     <div class="cells c2">
       <div class="cell before"><span class="eyebrow">Antes</span><ul><li>Talonario y Excel por separado</li><li>Facturas físicas en cajas</li><li>Incertidumbre con Hacienda</li></ul></div>
       <div class="cell after"><span class="eyebrow g">Después</span><ul><li>Factura electrónica desde la caja</li><li>Inventario que se actualiza solo</li><li>Respaldo automático en la nube</li></ul></div>
@@ -504,7 +504,7 @@ a,button,[role="button"],label{touch-action:manipulation}
 
 <!-- ================= CASO 3 ================= -->
 <article class="case" id="c-tienda"><div class="wrap">
-  <a class="back" href="#">‹ Todos los casos</a>
+  <a class="back" href="#lista">‹ Todos los casos</a>
   <header class="hero">
     <span class="eyebrow g">Sistemas para tu negocio</span>
     <h1>Vende en línea y mira cada venta al instante</h1>
@@ -512,7 +512,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </header>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El problema</span><h2>Vendes por todos lados, pero no sabes cuánto</h2><p>Las ventas llegan por redes, WhatsApp y el local, y cada canal se anota en un lugar distinto.</p></div>
+    <div class="blk-head"><h2>Vendes por todos lados, pero no sabes cuánto</h2><p>Las ventas llegan por redes, WhatsApp y el local, y cada canal se anota en un lugar distinto.</p></div>
     <div class="cells c3">
       <div class="cell"><h3>Ventas solo en horario</h3><p>Si no hay alguien contestando, el cliente no puede comprar.</p></div>
       <div class="cell"><h3>Números al final del mes</h3><p>Saber cuánto se vendió toma horas de juntar cuadernos y chats.</p></div>
@@ -521,7 +521,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">La solución</span><h2>Tu tienda y tu panel, conectados</h2><p>El cliente compra y paga en línea. Al mismo tiempo, tu panel registra la venta, descuenta la existencia y te avisa qué reabastecer.</p></div>
+    <div class="blk-head"><h2>Tu tienda y tu panel, conectados</h2><p>El cliente compra y paga en línea. Al mismo tiempo, tu panel registra la venta, descuenta la existencia y te avisa qué reabastecer.</p></div>
     <div class="window">
       <div class="chrome"><i></i><i></i><i></i><span>tienda + panel-de-ventas</span><em>Demo</em></div>
       <div class="inner">
@@ -548,7 +548,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>De la vitrina al reporte</h2></div>
+    <div class="blk-head"><h2>De la vitrina al reporte</h2></div>
     <div class="cells c4">
       <div class="cell"><span class="num">01</span><h3>Tienda en línea</h3><p>Catálogo, carrito y pagos con tarjeta o transferencia.</p></div>
       <div class="cell"><span class="num">02</span><h3>Todos los canales</h3><p>Web, WhatsApp y local registran en el mismo sistema.</p></div>
@@ -558,7 +558,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El resultado</span><h2>Un negocio que vende las 24 horas y se mide solo</h2></div>
+    <div class="blk-head"><h2>Un negocio que vende las 24 horas y se mide solo</h2></div>
     <div class="cells c2">
       <div class="cell before"><span class="eyebrow">Antes</span><ul><li>Ventas solo en horario de atención</li><li>Cada canal anotado por separado</li><li>Reportes a mano al final del mes</li></ul></div>
       <div class="cell after"><span class="eyebrow g">Después</span><ul><li>Tienda abierta todo el día</li><li>Todas las ventas en un solo panel</li><li>Números del día en tiempo real</li></ul></div>
@@ -569,7 +569,7 @@ a,button,[role="button"],label{touch-action:manipulation}
 
 <!-- ================= CASO 4 ================= -->
 <article class="case" id="c-ia"><div class="wrap">
-  <a class="back" href="#">‹ Todos los casos</a>
+  <a class="back" href="#lista">‹ Todos los casos</a>
   <header class="hero">
     <span class="eyebrow g">IA para tu equipo</span>
     <h1>Tu equipo trabajando con IA, todos los días</h1>
@@ -577,7 +577,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </header>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El problema</span><h2>Mucho texto, poco tiempo</h2><p>En una oficina, buena parte del día se va en redactar, resumir y revisar documentos.</p></div>
+    <div class="blk-head"><h2>Mucho texto, poco tiempo</h2><p>En una oficina, buena parte del día se va en redactar, resumir y revisar documentos.</p></div>
     <div class="cells c3">
       <div class="cell"><h3>Tareas lentas</h3><p>Correos, resúmenes y propuestas hechos desde cero.</p></div>
       <div class="cell"><h3>Uso sin reglas</h3><p>Información sensible pegada en herramientas de IA.</p></div>
@@ -586,7 +586,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">La solución</span><h2>Instrucciones listas para cada tarea</h2><p>Cada equipo recibe sus propias instrucciones (prompts) y una política clara de uso seguro.</p></div>
+    <div class="blk-head"><h2>Instrucciones listas para cada tarea</h2><p>Cada equipo recibe sus propias instrucciones (prompts) y una política clara de uso seguro.</p></div>
     <div class="window">
       <div class="chrome"><i></i><i></i><i></i><span>biblioteca-de-prompts</span><em>Demo</em></div>
       <div class="inner"><span class="hint">Elige una tarea:</span><div class="ia"><div class="tasks" id="ia-tasks"></div><div class="ia-out" id="ia-out"></div></div></div>
@@ -594,7 +594,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>De la curiosidad al hábito</h2></div>
+    <div class="blk-head"><h2>De la curiosidad al hábito</h2></div>
     <div class="cells c4">
       <div class="cell"><span class="num">01</span><h3>Diagnóstico</h3><p>Qué tareas consumen más tiempo.</p></div>
       <div class="cell"><span class="num">02</span><h3>Taller práctico</h3><p>Cada persona resuelve tareas reales.</p></div>
@@ -604,7 +604,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El resultado</span><h2>La IA como herramienta de todos</h2></div>
+    <div class="blk-head"><h2>La IA como herramienta de todos</h2></div>
     <div class="cells c2">
       <div class="cell before"><span class="eyebrow">Antes</span><ul><li>Todo se redacta a mano</li><li>Uso de IA aislado</li><li>Datos expuestos</li></ul></div>
       <div class="cell after"><span class="eyebrow g">Después</span><ul><li>Borradores en minutos, revisados por una persona</li><li>Biblioteca compartida</li><li>Política de uso seguro</li></ul></div>
@@ -615,7 +615,7 @@ a,button,[role="button"],label{touch-action:manipulation}
 
 <!-- ================= CASO 5 ================= -->
 <article class="case" id="c-datos"><div class="wrap">
-  <a class="back" href="#">‹ Todos los casos</a>
+  <a class="back" href="#lista">‹ Todos los casos</a>
   <header class="hero">
     <span class="eyebrow g">Protección de datos</span>
     <h1>La información de tu negocio, protegida de punta a punta</h1>
@@ -623,7 +623,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </header>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El problema</span><h2>Una sola falla expone todo</h2><p>Muchos sistemas guardan datos de clientes, facturas y planillas sin las protecciones básicas.</p></div>
+    <div class="blk-head"><h2>Una sola falla expone todo</h2><p>Muchos sistemas guardan datos de clientes, facturas y planillas sin las protecciones básicas.</p></div>
     <div class="cells c3">
       <div class="cell"><h3>Todos ven todo</h3><p>Un mismo usuario de base de datos para todo el sistema y todo el personal.</p></div>
       <div class="cell"><h3>Datos en texto plano</h3><p>Si alguien copia la base de datos o un respaldo, puede leerlo todo.</p></div>
@@ -632,7 +632,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">La solución</span><h2>Protección por capas</h2><p>Accesos por rol, cifrado de la información y un servidor endurecido y vigilado. Si una capa falla, las otras siguen protegiendo.</p></div>
+    <div class="blk-head"><h2>Protección por capas</h2><p>Accesos por rol, cifrado de la información y un servidor endurecido y vigilado. Si una capa falla, las otras siguen protegiendo.</p></div>
     <div class="window">
       <div class="chrome"><i></i><i></i><i></i><span>seguridad</span><em>Demo</em></div>
       <div class="inner">
@@ -670,7 +670,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">Cómo funciona</span><h2>Seguridad sin frenar la operación</h2></div>
+    <div class="blk-head"><h2>Seguridad sin frenar la operación</h2></div>
     <div class="cells c4">
       <div class="cell"><span class="num">01</span><h3>Auditoría</h3><p>Revisamos servidores, bases de datos, accesos y dónde viven los datos.</p></div>
       <div class="cell"><span class="num">02</span><h3>Roles y accesos</h3><p>Usuarios por persona, mínimo privilegio y verificación en dos pasos.</p></div>
@@ -680,7 +680,7 @@ a,button,[role="button"],label{touch-action:manipulation}
   </section>
 
   <section class="blk">
-    <div class="blk-head"><span class="eyebrow">El resultado</span><h2>Confianza para tus clientes y tranquilidad para ti</h2></div>
+    <div class="blk-head"><h2>Confianza para tus clientes y tranquilidad para ti</h2></div>
     <div class="cells c2">
       <div class="cell before"><span class="eyebrow">Antes</span><ul><li>Un usuario con acceso a todo</li><li>Datos legibles si se filtran</li><li>Servidor sin vigilancia ni respaldos</li></ul></div>
       <div class="cell after"><span class="eyebrow g">Después</span><ul><li>Cada rol ve solo lo que necesita</li><li>Información cifrada en tránsito y en reposo</li><li>Servidor endurecido, monitoreado y respaldado</li></ul></div>
