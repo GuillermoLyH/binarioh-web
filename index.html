@@ -146,7 +146,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     margin-top: 28px; font-size: 20px; color: var(--off); max-width: 600px; line-height:1.55;
     position:relative; font-weight:400;
   }
-  .hero-ctas{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px; margin-top:40px; position:relative; }
+  .hero-ctas{ display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:12px; margin-top:40px; position:relative; }
   /* Botones: neutros y compactos, como en Linear o Vercel. El verde queda para los acentos */
   .btn-primary, .btn-outline, .contact-form button[type="submit"]{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -347,7 +347,9 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   @media (max-width:760px){ .hero-stage{ --hold:75; --intro:400; --svc:600; } } /* en celular el recorrido es más corto */
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; overflow:visible; }
   .hero .cards{ overflow:hidden; }
-  .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; will-change:opacity,transform; }
+  .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:flex-start; text-align:left; width:100%; max-width:1152px; padding:0 8px; will-change:opacity,transform; } /* al borde del logo */
+  .hero-copy h1{ font-size:clamp(52px, 7.2vw, 112px); max-width:11.5ch; }
+  .hero-copy > p{ max-width:min(560px, 50vw); }
   .cards{ position:absolute; inset:0; z-index:1; pointer-events:none; }
   .card{ position:absolute; left:0; top:0; border-radius:14px; will-change:transform; }
   .face{ position:absolute; inset:0; border-radius:inherit; overflow:hidden; }
@@ -445,6 +447,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   @media (min-width:1000px){ #labelB{ width:min(1100px,92vw); font-size:clamp(26px,2.2vw,34px); } }
   @media (max-width:760px){
     .hero{ padding:84px 20px 30px !important; }
+    .hero-copy{ padding:0 2px; } .hero-copy > p{ max-width:none; }
     .face.chaos{ font-size:10.5px; } .face.chaos > div{ padding:8px 10px; }
     #labelB{ top:9svh; }
   }
@@ -829,22 +832,9 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     .js .hero.is-tel .svc-caps.is-stack .cap.clp .f-link{ pointer-events:none; visibility:hidden; }
   }
   /* ===== Movimiento ===== */
-  /* Palabras que entran (títulos) */
-  .split .w{ display:inline-block; vertical-align:top; }
-  .split .w > span{ display:inline-block; }
-  .js .split.mask .w{ overflow:hidden; padding-bottom:.12em; margin-bottom:-.12em; }
-  .js .split.mask .w > span{ transform:translateY(105%); transition:transform 1s var(--ease); transition-delay:calc(var(--wi) * 55ms); }
-  .js .split.mask.in .w > span{ transform:none; }
-  .js .split.blur .w > span{ opacity:0; filter:blur(12px); transform:translateY(.35em); transition:opacity .9s var(--ease), filter .9s var(--ease), transform 1.1s var(--ease); transition-delay:calc(var(--wi) * 70ms + 120ms); }
-  .js .split.blur.in .w > span{ opacity:1; filter:none; transform:none; }
-  /* primer cuadro ya con el diseño final: el título y las tarjetas esperan a que la portada esté lista (sin parpadeo) */
-  .js .hero h1:not(.split){ opacity:0; animation:safeIn .5s ease 2.5s forwards; }
+  /* primer cuadro ya con el diseño final: las tarjetas esperan a que la portada esté lista (sin parpadeo) */
   .js .hero:not(.hready) .cards{ opacity:0; }
   .js .hero .cards{ transition:opacity .5s ease; }
-  @keyframes safeIn{ to{ opacity:1; } }
-  .js .hero-copy > p, .js .hero-ctas{ opacity:0; transform:translateY(14px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
-  .js .hero-copy > p{ transition-delay:.55s; } .js .hero-ctas{ transition-delay:.7s; }
-  .js .hero-copy.in > p, .js .hero-copy.in .hero-ctas{ opacity:1; transform:none; }
 
 
   /* Vitrina de casos: se arrastra con el mouse y tiene un brillo que sigue al cursor */
@@ -873,7 +863,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   @keyframes spin{ to{ transform:rotate(360deg); } }
 
   @media (prefers-reduced-motion: reduce){
-    .js .split .w > span, .js .hero-copy > p, .js .hero-ctas, .js .shelf .tile{ opacity:1 !important; transform:none !important; filter:none !important; transition:none !important; }
+    .js .shelf .tile{ opacity:1 !important; transform:none !important; filter:none !important; transition:none !important; }
     nav .wrap, nav .links a{ transition:none !important; }
   }
 
@@ -965,7 +955,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   }
   /* ===== Modo ligero (equipos lentos): mismo diseño, sin los efectos que más cuestan al GPU ===== */
   .lite .lg-lens{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-  .lite .reveal, .lite .split .w > span, .lite nav .links a, .lite .swp span, .lite .roll .rs{ filter:none !important; }
+  .lite .reveal, .lite nav .links a, .lite .swp span, .lite .roll .rs{ filter:none !important; }
   /* interruptores: la perilla se vuelve vidrio mientras cruza y se asienta blanca */
   .tg::after{ animation:tgOff .6s var(--ease); }
   .tg.on::after{ animation:tgOn .6s var(--ease); }
@@ -1408,6 +1398,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     let F=480/1188; const SN=5.9; // parte del recorrido para la portada (se lee del CSS) · largo de los servicios
     const D=[[11,32,-8],[88,30,7],[10,70,5],[89,66,-10],[22,90,4],[79,90,-5],[30,30,12],[70,28,-6]];
     const M=[[14,16,-8],[88,18,9],[6,92,6],[93,84,-10],[-2,64,4],[60,95,-5],[-4,40,12],[104,46,-7]];
+    const R=[[69,25,-7],[90,45,6],[67,60,5],[87,67,-9],[73,82,4],[91,88,-5],[87,22,9],[77,41,-4]]; // computadora, al inicio: a la derecha del texto
     let geo=[], mobile=false, CW=230, CH=118, L={cx:0,cy:0,w:600,stack:false};
     // dónde va la laptop y el texto de servicios: al lado en pantallas anchas, uno debajo del otro en angostas
     function layout(){
@@ -1498,10 +1489,11 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       B.style.transform=`translate(-50%,${(1-range(p,0.56,0.62))*14 - range(p,0.63,0.67)*24}px)`;
       const tel=hero.classList.contains('is-tel'), telSlots=tel?window.Tel.slots():null;
       const pos=mobile?M:D, dim=lerp(mobile?0:0.45,1,range(p,mobile?0.05:0.04,0.16))*(1-0.7*Math.max(+A.style.opacity||0,+B.style.opacity||0));
+      const sp=smooth(range(p,0.06,0.18)); // al irse el texto de portada, el desorden se reparte por toda la pantalla
       cards.forEach((c,i)=>{
         const g=geo[i]; if(!g) return;
         const t=smooth(range(p,0.70+i*0.016,0.86+i*0.016));
-        const [px,py,rot]=pos[i]; const s0=mobile?0.82:1;
+        const P=pos[i], Q=mobile?P:R[i], px=lerp(Q[0],P[0],sp), py=lerp(Q[1],P[1],sp), rot=lerp(Q[2],P[2],sp); const s0=mobile?0.82:1;
         const drift=(1-t)*(reduced?0:1);
         const dx=Math.sin(time/1400+i*1.7)*6*drift, dy=Math.cos(time/1700+i*2.3)*6*drift;
         const w=lerp(CW,g.w,t), h=lerp(CH,g.h,t);
@@ -1639,30 +1631,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-    // 1) Partir títulos en palabras
-    function split(el, mode){
-      let i = 0;
-      const walk = node => {
-        [...node.childNodes].forEach(n => {
-          if (n.nodeType === 3){
-            const frag = document.createDocumentFragment();
-            n.textContent.split(/(\s+)/).forEach(part => {
-              if (!part) return;
-              if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
-              const w = document.createElement('span'); w.className = 'w';
-              const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--wi', i++);
-              w.appendChild(inner); frag.appendChild(w);
-            });
-            n.replaceWith(frag);
-          } else if (n.nodeType === 1){ walk(n); }
-        });
-      };
-      walk(el); el.classList.add('split', mode);
-      el.setAttribute('aria-label', el.textContent.replace(/\s+/g,' ').trim());
-    }
-    const heroCopy = document.querySelector('.hero-copy');
-    const h1 = heroCopy && heroCopy.querySelector('h1');
-    if (h1){ split(h1, 'blur'); requestAnimationFrame(() => requestAnimationFrame(() => { h1.classList.add('in'); heroCopy.classList.add('in'); })); }
 
 
     // 3) Vitrina: brillo y arrastre (se mueve solo cuando la persona la mueve)
