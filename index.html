@@ -10,7 +10,7 @@ window.goLite=function(why){if(d.classList.contains('lite'))return;d.classList.a
 if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceMemory<=2)||(c&&c.saveData)||(ss&&ss.getItem('lite')==='1'))d.classList.add('lite')})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Binarioh</title>
-<meta name="description" content="Automatización, facturación electrónica, sistemas a la medida, IA para tu equipo y protección de datos para negocios en El Salvador. Cotización sin costo.">
+<meta name="description" content="Automatizamos tu negocio con IA y software: facturación electrónica, inventario, reportes, atención a clientes, IA para tu equipo y protección de datos. El Salvador. Cotización sin costo.">
 <link rel="canonical" href="https://binarioh.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://binarioh.com/">
@@ -76,19 +76,15 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
 
 
-  /* ===== Navegación: barra que se vuelve cápsula flotante al bajar ===== */
-  nav{ position:fixed; top:0; left:0; right:0; z-index:100; pointer-events:none; }
+  /* ===== Navegación: barra fija de ancho completo; al bajar se vuelve negra sólida con una línea abajo ===== */
+  nav{ position:fixed; top:0; left:0; right:0; z-index:100; pointer-events:none; border-bottom:1px solid transparent; transition:background-color .3s ease, border-color .3s ease; }
+  nav.scrolled{ background:#050505; border-bottom-color:#1c1c1c; pointer-events:auto; }
   nav .wrap{
     pointer-events:auto; display:flex; align-items:center; justify-content:space-between;
-    max-width:1200px; padding:20px 32px; margin:0 auto; border:1px solid transparent; border-radius:0;
-    transition: max-width .6s var(--ease), padding .6s var(--ease), margin .6s var(--ease), background-color .4s ease, border-color .4s ease, border-radius .6s var(--ease), box-shadow .4s ease;
+    max-width:1200px; padding:20px 32px; margin:0 auto;
+    transition: padding .4s var(--ease);
   }
-  nav.scrolled .wrap{
-    max-width:940px; margin-top:12px; padding:7px 7px 7px 20px; border-radius:14px;
-    background:rgba(14,14,14,.72); border-color:#262626;
-    -webkit-backdrop-filter:blur(14px) saturate(140%); backdrop-filter:blur(14px) saturate(140%);
-    box-shadow:0 12px 40px -16px rgba(0,0,0,.8);
-  }
+  nav.scrolled .wrap{ padding:12px 32px; }
   nav img{ height:24px; display:block; transition:height .5s var(--ease); }
   nav.scrolled img{ height:20px; }
   nav .links{ display:flex; align-items:center; gap:6px; font-size:14px; font-weight:500; color:var(--off); position:relative; }
@@ -114,12 +110,12 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .nav-right{ display:flex; align-items:center; gap:10px; position:relative; z-index:2; }
   @media (max-width:800px){
     nav .wrap{ padding:16px 22px; }
-    nav.scrolled .wrap{ margin:10px 12px 0; padding:8px 8px 8px 18px; }
+    nav.scrolled .wrap{ padding:10px 22px; }
     nav .ind{ display:none; }
     .menu-btn{ display:inline-flex; }
     nav .links{
       position:fixed; inset:0; z-index:1; flex-direction:column; align-items:flex-start; justify-content:center; gap:4px;
-      padding:90px 28px 40px; background:rgba(0,0,0,.96); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+      padding:90px 28px 40px; background:#050505;
       font-size:clamp(34px,10vw,46px); font-weight:700; letter-spacing:-.01em; color:var(--white);
       opacity:0; visibility:hidden; pointer-events:none; transition:opacity .4s ease, visibility 0s linear .4s;
     }
@@ -127,7 +123,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       transition:opacity .5s var(--ease), transform .6s var(--ease), filter .5s ease; transition-delay:calc(var(--i,0) * 60ms + 80ms); }
     nav.open .links{ opacity:1; visibility:visible; pointer-events:auto; transition:opacity .4s ease; }
     nav.open .links a{ opacity:1; transform:none; filter:none; }
-    nav.open .wrap{ background:transparent; border-color:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+    nav.open{ border-bottom-color:transparent; }
     nav.open .cta{ opacity:0 !important; pointer-events:none !important; }
     nav .cta{ font-size:13px; }
     nav > .wrap > a:first-child{ position:relative; z-index:2; }
@@ -142,8 +138,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     overflow:hidden;
   }
   .hero h1{
-    font-size: clamp(52px, 8.4vw, 124px); line-height: 0.93; letter-spacing:-0.01em; font-weight:800; font-stretch:80%; text-wrap:wrap;
-    max-width: 1000px; position:relative;
+    font-size: clamp(52px, 8.4vw, 124px); line-height: 0.93; letter-spacing:-0.01em; font-weight:800; font-stretch:80%; text-wrap:balance;
+    max-width: 1100px; position:relative;
   }
   .hero h1 .g{ color: var(--green); }
   .hero p{
@@ -200,7 +196,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     text-align:center; color:var(--gray); font-size:16px; font-weight:400;
     margin: 30px 0 16px;
   }
-  .divider-text .accent{ color: var(--white); font-weight:500; }
   .contact-form label{ font-size:13px; font-weight:500; color:#b4b4b4; display:flex; flex-direction:column; gap:8px; }
   .contact-form input, .contact-form textarea{
     width:100%; background:#161616; border:1px solid #2f2f2f;
@@ -224,12 +219,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .form-fallback{ text-align:center; font-size:12.5px; color:var(--gray); margin-top:18px; }
   .form-fallback a{ color:var(--green); text-decoration:underline; }
 
-  .scroll-cue{
-    position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
-    font-size:13px; color:var(--gray);
-    display:flex; flex-direction:column; align-items:center; gap:8px;
-  }
-  .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--gray), transparent); }
 
   @media (max-width:760px){
     .hero{ padding-top:120px; }
@@ -268,11 +257,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
 
 
-  .f-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; max-width:480px; }
-  .f-tags span{ font-size:13px; color:var(--off); border:1px solid var(--card-border); background:var(--card); border-radius:30px; padding:6px 12px; }
   .svc-cta{ margin-top:72px; display:grid; grid-template-columns:1fr auto; align-items:end; gap:32px 48px; }
   .svc-cta h3{ font-size:clamp(30px,3.3vw,44px); line-height:1.04; letter-spacing:-.005em; font-weight:700; }
-  .svc-cta h3 em{ font-style:normal; color:var(--muted); }
   .svc-cta p{ color:var(--gray); margin-top:14px; font-size:16.5px; line-height:1.6; max-width:52ch; }
   .svc-cta .acts{ display:flex; gap:10px; flex-wrap:wrap; }
   @media (max-width:760px){ .svc-cta{ grid-template-columns:1fr; } .svc-cta .acts a{ flex:1 1 auto; } }
@@ -281,7 +267,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   #casos{ background:var(--black); }
   .store-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:40px; }
   .store-head h2{ font-size:clamp(32px,4.6vw,60px); line-height:1.02; max-width:21ch; }
-  .store-head h2 .sub{ color:#8c8c8c; }
+  .store-head .sub{ color:var(--gray); font-size:17px; line-height:1.55; margin-top:12px; max-width:46ch; }
   .arrows{ display:flex; gap:10px; }
   .arrow{ width:44px; height:44px; border-radius:50%; border:0; background:#1a1a1a; color:var(--white); cursor:pointer; display:grid; place-items:center; transition:background-color .2s ease, transform .15s var(--ease); }
   .arrow .ico{ width:18px; height:18px; }
@@ -362,7 +348,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; overflow:visible; }
   .hero .cards{ overflow:hidden; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; will-change:opacity,transform; }
-  .hero .scroll-cue{ z-index:3; }
   .cards{ position:absolute; inset:0; z-index:1; pointer-events:none; }
   .card{ position:absolute; left:0; top:0; border-radius:14px; will-change:transform; }
   .face{ position:absolute; inset:0; border-radius:inherit; overflow:hidden; }
@@ -455,7 +440,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .slot .meta{ display:flex; align-items:center; gap:6px; font-size:11.5px; color:#8f8f89; white-space:nowrap; overflow:hidden; }
   .slot .meta i{ width:6px; height:6px; border-radius:50%; background:#3cc84a; flex:none; }
   .hero .stage-label{ position:absolute; z-index:2; left:50%; transform:translateX(-50%); width:min(760px,90vw); text-align:center; font-size:clamp(24px,3vw,36px); font-weight:700; letter-spacing:-.025em; line-height:1.2; opacity:0; margin:0; text-wrap:balance; }
-  .hero .stage-label span{ color:var(--gray); }
   .hero .stage-label{ max-width:none; color:var(--white); font-family:var(--font); z-index:4; text-shadow:0 2px 14px rgba(0,0,0,.95), 0 0 34px rgba(0,0,0,.9), 0 0 70px rgba(0,0,0,.8); }
   #labelA{ top:50%; margin:0; } #labelB{ top:max(86px, 10svh); }
   @media (min-width:1000px){ #labelB{ width:min(1100px,92vw); font-size:clamp(26px,2.2vw,34px); } }
@@ -468,7 +452,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     .hero-stage{ height:auto; } .hero{ position:relative; height:auto; min-height:100svh !important; }
     .js .reveal{ opacity:1; transform:none; transition:none; }
     html{ scroll-behavior:auto; }
-    .cards,.laptop,.stage-label,.scroll-cue{ display:none; }
+    .cards,.laptop,.stage-label{ display:none; }
     .hero{ padding-bottom:120px !important; }
   }
   /* ===== Pantallas de servicios dentro de la laptop (1200×750) ===== */
@@ -686,7 +670,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .t0-h small{ display:block; font-size:11.5px; color:#8a8a84; } .t0-h b{ display:block; font-size:21px; font-weight:650; letter-spacing:-.025em; line-height:1.15; margin-top:3px; } .t0-h span{ display:block; font-size:13px; color:#6d6d68; }
   .t0-h i{ font-style:normal; width:34px; height:34px; border-radius:50%; background:#161616; color:#fff; font-size:11.5px; font-weight:600; display:grid; place-items:center; flex:none; }
   .t0-k{ padding:14px 14px 10px; display:flex; justify-content:space-between; align-items:flex-end; gap:8px; }
-  .t0-k span{ font-size:11.5px; color:#8a8a84; } .t0-k b{ display:block; font-size:26px; font-weight:650; letter-spacing:-.035em; margin:3px 0 2px; font-variant-numeric:tabular-nums; } .t0-k em{ font-style:normal; font-size:11px; color:#1f9a47; }
+  .t0-k span{ font-size:11.5px; color:#8a8a84; } .t0-k b{ display:block; font-size:26px; font-weight:650; letter-spacing:-.035em; margin:3px 0 2px; } .t0-k em{ font-style:normal; font-size:11px; color:#1f9a47; }
   .t0-b{ display:flex; gap:5px; align-items:flex-end; height:66px; flex:none; }
   .t0-b i{ display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; height:100%; width:12px; }
   .t0-b s{ display:block; width:100%; height:calc(var(--h) * 48px); border-radius:4px; background:#e6e6e0; transform-origin:50% 100%; transform:scaleY(0); }
@@ -717,7 +701,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .t1-nd.act{ box-shadow:0 0 0 2px #161616; } .t1-nd.done .ni{ background:#161616; color:#fff; }
   .t1-nd.done em{ background:#3cc84a; box-shadow:none; } .t1-nd.done em::after{ content:''; position:absolute; left:6px; top:6px; width:8px; height:4.5px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg); }
   .t1-cn{ display:block; height:14px; margin-left:27px; width:2px; background:#dddcd5; position:relative; } .t1-cn i{ position:absolute; inset:0; background:#161616; transform-origin:50% 0; transform:scaleY(0); }
-  .t1-st{ margin-top:14px; padding:14px; } .t1-st span{ font-size:11.5px; color:#8a8a84; } .t1-st b{ display:block; font-size:28px; font-weight:650; letter-spacing:-.035em; margin:2px 0; font-variant-numeric:tabular-nums; }
+  .t1-st{ margin-top:14px; padding:14px; } .t1-st span{ font-size:11.5px; color:#8a8a84; } .t1-st b{ display:block; font-size:28px; font-weight:650; letter-spacing:-.035em; margin:2px 0; }
   .t1-st small{ font-size:11.5px; color:#8f8f89; display:flex; align-items:center; gap:6px; } .t1-st small i{ width:6px; height:6px; border-radius:50%; background:#3cc84a; }
   /* 2 · facturación */
   .t2-pr{ position:absolute; left:0; right:0; bottom:-1px; height:2px; } .t2-pr i{ display:block; height:100%; background:#161616; transform-origin:0 50%; transform:scaleX(.08); }
@@ -790,15 +774,14 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .svc-head h2{ font-size:clamp(34px,3.5vw,54px); line-height:1; }
   .hero .svc-head p{ color:var(--gray); margin-top:16px; font-size:17px; line-height:1.6; max-width:46ch; }
   .caps{ display:grid; gap:56px; margin-top:52px; }
-  .cap .num{ display:block; font-size:13px; font-weight:500; color:var(--muted); font-variant-numeric:tabular-nums; margin-bottom:12px; }
   .cap h3{ font-size:clamp(24px,2.1vw,32px); line-height:1.08; letter-spacing:-.01em; }
   .hero .cap p.desc{ color:var(--gray); font-size:16px; margin-top:14px; line-height:1.6; max-width:46ch; }
-  .cap .f-tags{ margin-top:18px; }
+  .hero .cap .f-tags{ margin-top:16px; font-size:14px; line-height:1.55; color:var(--muted); max-width:46ch; }
   .cap .f-link{ margin-top:22px; }
   .svc-prog{ display:none; }
   .svc-anchor{ height:0; }
   .no-js .hero-stage{ height:auto; } .no-js .hero{ position:relative; height:auto; min-height:100svh !important; padding-bottom:120px !important; }
-  .no-js .laptop, .no-js .cards, .no-js .stage-label, .no-js .scroll-cue{ display:none; }
+  .no-js .laptop, .no-js .cards, .no-js .stage-label{ display:none; }
   /* Con animación: el texto va al lado de la laptop (o debajo en pantallas angostas) y cambia con el scroll */
   @media (prefers-reduced-motion: no-preference){
     .js .svc-caps{ position:absolute; left:var(--colL,24px); top:var(--capTop,50%); width:var(--colW,400px); margin:0; transform:translateY(var(--capY,-50%)); opacity:0; pointer-events:none; }
@@ -809,13 +792,12 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     .js .svc-prog{ display:flex; gap:6px; margin-top:30px; max-width:360px; }
     .svc-prog i{ flex:1; height:2px; border-radius:2px; background:#2a2a2a; overflow:hidden; }
     .svc-prog b{ display:block; height:100%; background:var(--white); transform:scaleX(0); transform-origin:left; }
-    .js .svc-caps:not(.is-stack) .cap .f-tags{ gap:6px; } .js .svc-caps:not(.is-stack) .cap .f-tags span{ font-size:12.5px; padding:5px 10px; }
     .js .svc-caps.is-stack .svc-head h2{ font-size:26px; }
     .js .svc-caps.is-stack .svc-head p{ display:none; }
     .js .svc-caps.is-stack .caps{ margin-top:18px; }
     .js .svc-caps.is-stack .cap h3{ font-size:22px; }
     .js .svc-caps.is-stack .cap p.desc{ font-size:15px; margin-top:10px; line-height:1.55; }
-    .js .svc-caps.is-stack .cap .f-tags{ margin-top:14px; } .js .svc-caps.is-stack .cap .f-link{ margin-top:14px; }
+    .js .hero .svc-caps.is-stack .cap .f-tags{ margin-top:12px; } .js .svc-caps.is-stack .cap .f-link{ margin-top:14px; }
     .js .svc-caps.is-stack .svc-prog{ margin-top:20px; }
     @media (max-height:860px){ .js .svc-caps:not(.is-stack) .svc-head p{ display:none; } .js .svc-caps:not(.is-stack) .caps{ margin-top:24px; } }
     @media (max-height:720px){ .js .svc-caps .cap .f-tags{ display:none; } .js .hero .cap p.desc{ font-size:15px; } }
@@ -825,7 +807,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       .js .svc-caps.is-stack .svc-prog{ order:-1; margin:0 0 18px; max-width:none; }
       .js .svc-caps.is-stack .svc-head h2{ font-size:22px; letter-spacing:-.02em; color:var(--gray); }
       .js .svc-caps.is-stack .caps{ margin-top:10px; }
-      .js .svc-caps.is-stack .cap .num{ margin-bottom:8px; }
       .js .svc-caps.is-stack .cap h3{ font-size:23px; }
       .js .hero .svc-caps.is-stack .cap p.desc{ font-size:14.5px; line-height:1.5; }
       .js .svc-caps.is-stack .cap .f-tags{ display:none; }
@@ -841,8 +822,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     .js .hero.is-tel .svc-caps.is-stack .svc-prog{ order:-1; margin:0 0 14px; max-width:none; }
     .js .hero.is-tel .svc-caps.is-stack .caps{ position:relative; display:block; margin-top:0; }
     .js .hero.is-tel .svc-caps.is-stack .cap{ position:absolute; left:0; right:0; bottom:0; overflow:hidden; }
-    .js .hero.is-tel .svc-caps.is-stack .cap .num{ display:block; margin-bottom:6px; }
-    .js .hero.is-tel .svc-caps.is-stack .cap .num::before{ content:'Cómo podemos ayudarte · '; }
     .js .hero.is-tel .svc-caps.is-stack .cap h3{ font-size:22px; }
     .js .hero.is-tel .svc-caps.is-stack .cap p.desc{ font-size:14px; line-height:1.5; margin-top:8px; }
     .js .hero.is-tel .svc-caps.is-stack .cap p.desc, .js .hero.is-tel .svc-caps.is-stack .cap .f-link{ opacity:calc(1 - var(--cf, 0) * 1.7); }
@@ -870,8 +849,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
   /* Vitrina de casos: se arrastra con el mouse y tiene un brillo que sigue al cursor */
   .shelf.drag{ cursor:grabbing; scroll-snap-type:none; user-select:none; }
-  .shelf.auto{ scroll-snap-type:none; /* carrusel lento: se mueve suave, sin imanes, con bordes que se desvanecen */
-    -webkit-mask-image:linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image:linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
   .shelf.drag .tile{ pointer-events:none; }
   @media (hover:hover) and (pointer:fine){ .shelf{ cursor:grab; } }
   .tile::before{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit; opacity:0; transition:opacity .3s ease;
@@ -882,18 +859,11 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     .arrows{ display:none; }
     .shelf{ flex-direction:column; gap:14px; overflow:visible; scroll-snap-type:none; margin-right:0; padding-bottom:0; -webkit-mask-image:none; mask-image:none; }
     .tile{ flex:none; width:100%; height:400px; }
-    .shelf .clone, .shelf-end{ display:none; }
+    .shelf-end{ display:none; }
   }
 
 
-  /* Contacto: lluvia binaria en vivo (WebGL) */
-  #contacto{ position:relative; overflow:hidden; isolation:isolate; }
-  #binario{ position:absolute; inset:0; width:100%; height:100%; z-index:-1; display:block; opacity:0; transition:opacity 1.6s ease;
-    -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 45%, transparent 0 34%, #000 78%); mask-image:radial-gradient(ellipse 75% 70% at 50% 45%, transparent 0 34%, #000 78%); }
-  #binario.on{ opacity:1; }
-  @media (max-width:760px){ #binario{ -webkit-mask-image:linear-gradient(#000, transparent 72px, transparent calc(100% - 110px), #000); mask-image:linear-gradient(#000, transparent 72px, transparent calc(100% - 110px), #000); } } /* en celular la lluvia queda en los bordes, lejos del texto */
-  /* la lluvia binaria se aparta del formulario para que se lea limpio */
-  @media (min-width:761px){ #binario{ -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 400px),transparent calc(50% - 300px),transparent calc(50% + 300px),#000 calc(50% + 400px)); mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 400px),transparent calc(50% - 300px),transparent calc(50% + 300px),#000 calc(50% + 400px)); } }
+  #contacto{ position:relative; }
 
   /* Botón de enviar con estados */
   .contact-form button[type="submit"]{ display:inline-flex; align-items:center; justify-content:center; gap:10px; }
@@ -904,7 +874,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
   @media (prefers-reduced-motion: reduce){
     .js .split .w > span, .js .hero-copy > p, .js .hero-ctas, .js .shelf .tile{ opacity:1 !important; transform:none !important; filter:none !important; transition:none !important; }
-    #binario{ display:none; }
     nav .wrap, nav .links a{ transition:none !important; }
   }
 
@@ -957,23 +926,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     .js .reveal{ filter:none; } .sw-in, .sw-out, .form-msg{ animation:none; }
   }
 
-  /* ===== Vidrio líquido: menú, botones que se inflan bajo el cursor e interruptores ===== */
-  nav.scrolled .wrap{
-    background:rgba(16,16,16,.68); border-color:rgba(255,255,255,.09); border-radius:18px;
-    -webkit-backdrop-filter:blur(18px) saturate(180%) brightness(1.08); backdrop-filter:blur(18px) saturate(180%) brightness(1.08);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.04), inset 1px 0 0 rgba(255,255,255,.05), inset -1px 0 0 rgba(255,255,255,.05), 0 14px 40px -16px rgba(0,0,0,.85);
-  }
-  /* en Chrome el vidrio además dobla lo que pasa por detrás, en el borde, como un lente */
-  nav.scrolled.lg-refract .wrap{ -webkit-backdrop-filter:url(#lgRefract) blur(16px) saturate(180%) brightness(1.08); backdrop-filter:url(#lgRefract) blur(16px) saturate(180%) brightness(1.08); }
-  nav .ind{ background:rgba(255,255,255,.07); border-radius:10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.06);
-    transition: transform .6s var(--spring), width .6s var(--spring), opacity .25s ease; }
-  /* la cápsula funciona como lupa: el texto que queda bajo ella se agranda un poco */
-  nav .links a{ transition:color .25s ease, scale .5s var(--spring); }
-  @media (hover:hover) and (pointer:fine){ nav .links a:hover{ scale:1.06; } }
-  @media (max-width:800px){
-    nav .links{ background:rgba(6,6,6,.88); -webkit-backdrop-filter:blur(28px) saturate(170%); backdrop-filter:blur(28px) saturate(170%); }
-    nav.open .wrap{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-  }
+  /* ===== Botones que se inflan bajo el cursor e interruptores ===== */
   /* botones que se inflan bajo el cursor, con un brillo que lo sigue */
   .btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"]{
     --mx:50%; --my:50%; --hl:0;
@@ -1011,9 +964,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     nav.open .links{ clip-path:circle(150% at var(--mbx, calc(100% - 40px)) var(--mby, 36px)); transition:opacity .2s ease, clip-path .8s var(--spring); }
   }
   /* ===== Modo ligero (equipos lentos): mismo diseño, sin los efectos que más cuestan al GPU ===== */
-  .lite nav .wrap, .lite nav.scrolled .wrap, .lite nav.scrolled.lg-refract .wrap, .lite nav .links, .lite .lg-lens, .lite nav .ind{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-  .lite nav.scrolled .wrap{ background:rgba(14,14,14,.95); }
-  @media (max-width:800px){ .lite nav .links{ background:#050505; } }
+  .lite .lg-lens{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
   .lite .reveal, .lite .split .w > span, .lite nav .links a, .lite .swp span, .lite .roll .rs{ filter:none !important; }
   /* interruptores: la perilla se vuelve vidrio mientras cruza y se asienta blanca */
   .tg::after{ animation:tgOff .6s var(--ease); }
@@ -1059,12 +1010,12 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
           <div class="ttl"><div><small>Lunes, 7 de diciembre</small><h4>Buenos días. Hoy vas por buen camino.</h4></div><div class="tools"><div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg>Buscar</div><span class="ava">TN</span></div></div>
           <div class="row">
             <div class="pane"><h5>Ventas de la semana<span>todos los canales</span></h5>
-              <div class="big"><b data-to="14820" data-pre="$">$0</b><em>12% más que la semana pasada</em></div>
+              <div class="big"><b>$14,820</b><em>12% más que la semana pasada</em></div>
               <div class="bars"><div class="goal" style="bottom:calc(22px + 178px*.8)"><span>Meta diaria $2,500</span></div><div class="b"><i style="height:62%"></i><small>Lun</small></div><div class="b"><i style="height:78%"></i><small>Mar</small></div><div class="b"><i style="height:55%"></i><small>Mié</small></div><div class="b"><i style="height:88%"></i><small>Jue</small></div><div class="b"><i style="height:100%"></i><small>Vie</small></div><div class="b"><i style="height:72%"></i><small>Sáb</small></div><div class="b t"><i style="height:84%"></i><small>Hoy</small></div></div>
             </div>
             <div class="stack">
               <div class="pane"><h5>Mensajes respondidos solos</h5>
-                <div class="ringp"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="#ecece7" stroke-width="8"/><circle id="ring" cx="37" cy="37" r="31" fill="none" stroke="#5EEB5B" stroke-width="8" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><div><b data-to="126">0</b><p>de 129 mensajes de hoy, sin que nadie del equipo tuviera que escribir.</p></div></div>
+                <div class="ringp"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="#ecece7" stroke-width="8"/><circle id="ring" cx="37" cy="37" r="31" fill="none" stroke="#5EEB5B" stroke-width="8" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><div><b>126</b><p>de 129 mensajes de hoy, sin que nadie del equipo tuviera que escribir.</p></div></div>
               </div>
               <div class="pane"><h5>Agenda de hoy<span>6 citas</span></h5>
                 <ul class="agenda"><li class="g"><time>9:00</time><span>Consulta agendada por WhatsApp</span></li><li><time>10:30</time><span>Entrega del pedido #1043</span></li><li class="g"><time>2:00</time><span>Reunión con proveedor, ya recordada</span></li></ul>
@@ -1101,7 +1052,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
               <div class="nd" style="left:50px;top:344px"><span class="ni"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg></span><div><b>Recordatorio</b><small>24 horas antes</small></div><em></em></div>
               <div class="nd" style="left:430px;top:344px"><span class="ni"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg></span><div><b>Actualizar reporte</b><small>Ventas y citas del día</small></div><em></em></div>
               <div class="s1-stat">
-                <div><span>Horas ahorradas esta semana</span><b class="s1-h">0.0 h</b><small><i></i><span class="s1-t">0</span> tareas hechas solas</small></div>
+                <div><span>Horas ahorradas esta semana</span><b class="s1-h">12.5 h</b><small><i></i><span class="s1-t">248</span> tareas hechas solas</small></div>
                 <div class="s1-bars"><i style="--h:.42"></i><i style="--h:.58"></i><i style="--h:.5"></i><i style="--h:.74"></i><i style="--h:.66"></i><i style="--h:.88"></i><i style="--h:1"></i></div>
               </div>
             </div>
@@ -1124,12 +1075,12 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
                   <div class="it" data-at=".32"><span>Envío a domicilio</span><span>1</span><span>$3.00</span></div>
                 </div>
                 <div class="doc-tot">
-                  <div><span>Subtotal</span><b class="tv" data-to="26.5"></b></div>
-                  <div><span>IVA 13%</span><b class="tv" data-to="3.45"></b></div>
-                  <div class="g"><span>Total</span><b class="tv" data-to="29.95"></b></div>
+                  <div><span>Subtotal</span><b class="tv">$26.50</b></div>
+                  <div><span>IVA 13%</span><b class="tv">$3.45</b></div>
+                  <div class="g"><span>Total</span><b class="tv">$29.95</b></div>
                 </div>
                 <div class="doc-sig"><svg viewBox="0 0 220 60"><path class="sig" d="M6 44c14-22 24-34 30-30s-10 34-2 32 16-30 24-28-4 26 4 26 12-18 20-18 6 14 14 14 14-12 22-12 8 10 16 10 18-8 26-14 16-6 30-4"/></svg><small>Firma electrónica</small></div>
-                <div class="stamp"><b>Recibido</b><span>Ministerio de Hacienda</span><code>Sello 2026·A1F3·9C0D·77E2</code></div>
+                <div class="stamp"><b>Recibido</b><span>Ministerio de Hacienda</span><code>Sello 2026-A1F3-9C0D-77E2</code></div>
               </div>
             </div>
             <div class="s2-right">
@@ -1164,7 +1115,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
                 <div class="pd"><div class="pimg p4"><i></i></div><b>Kit de regalo</b><span>$24.00</span><button>Agregar</button></div>
               </div>
               <div class="checkout"><span>1 producto: <b>$8.50</b></span><button class="pay">Pagar</button></div>
-              <div class="toast">Pago recibido · pedido #1044</div>
+              <div class="toast">Pago recibido, pedido #1044</div>
               <svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.6L8.6 20z"/></svg>
             </div>
             <div class="panel">
@@ -1232,10 +1183,10 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
               </div>
               <div class="srv">
                 <h6>Servidor</h6>
-                <div class="ck"><i></i>Cifrado en tránsito · TLS 1.3</div>
-                <div class="ck"><i></i>Cifrado en reposo · AES-256</div>
+                <div class="ck"><i></i>Cifrado en tránsito (TLS 1.3)</div>
+                <div class="ck"><i></i>Cifrado en reposo (AES-256)</div>
                 <div class="ck"><i></i>Firewall y accesos por IP</div>
-                <div class="ck"><i></i>Respaldo diario · 2:00 a. m.</div>
+                <div class="ck"><i></i>Respaldo diario a las 2:00 a. m.</div>
                 <div class="law">Listo para la Ley de Protección de Datos Personales</div>
               </div>
             </div>
@@ -1256,13 +1207,13 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       <div class="card" data-k="pass"><div class="face chaos"><div class="c-note c-pass">clave: 123456<span>(la de todos)</span></div></div></div>
       <div class="card" data-k="file"><div class="face chaos"><div class="c-file"><span class="ic"></span>reporte_FINAL_v3_ahorasi.xlsx</div></div></div>
   </div>
-  <p class="stage-label" id="labelA" aria-hidden="true">Así trabaja hoy la mayoría de negocios: <span>todo por separado.</span></p>
-  <p class="stage-label" id="labelB" aria-hidden="true">Con Binarioh, todo conectado <span>y trabajando solo.</span></p>
+  <p class="stage-label" id="labelA" aria-hidden="true">Así trabaja hoy la mayoría de negocios: todo por separado.</p>
+  <p class="stage-label" id="labelB" aria-hidden="true">Con Binarioh, todo conectado y trabajando solo.</p>
   <div class="hero-copy">
     <!-- TEXTO: titulo principal del sitio -->
-    <h1>Tecnología que trabaja por tu negocio</h1>
+    <h1>Automatizamos tu negocio con IA y software</h1>
     <!-- TEXTO: parrafo debajo del titulo principal -->
-    <p>Automatizamos procesos, construimos sistemas a la medida, llevamos la IA a tu equipo y protegemos tu información. Sin complicaciones técnicas y con metas realistas.</p>
+    <p>Facturación electrónica, inventario, reportes, atención a clientes y talleres de IA para tu equipo. Lo construimos en El Salvador y lo dejamos funcionando en tu negocio.</p>
     <div class="hero-ctas">
     <!-- TEXTO: botones del hero -->
     <a class="btn-primary btn-lg" href="https://wa.me/50376975621?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20sin%20costo%20para%20mi%20negocio." target="_blank" rel="noopener">Pide tu cotización sin costo</a>
@@ -1277,44 +1228,38 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     </div>
     <div class="caps">
       <article class="cap">
-        <span class="num">01 / 05</span>
         <h3>Automatización para tu negocio</h3>
         <p class="desc">Convertimos las tareas que tu equipo repite todos los días en procesos que corren solos: contestar clientes, recordar citas y pagos, pasar datos de un sistema a otro y armar reportes. Menos errores, respuestas más rápidas y horas libres cada semana.</p>
-        <div class="f-tags"><span>Asistentes de WhatsApp</span><span>Recordatorios automáticos</span><span>Reportes que llegan solos</span><span>Conexión entre sistemas</span></div>
+        <p class="f-tags">Incluye asistentes de WhatsApp, recordatorios automáticos, reportes que llegan solos y conexión entre sistemas.</p>
         <a class="f-link" href="casos.html#atencion">Ver caso de ejemplo</a>
       </article>
       <article class="cap">
-        <span class="num">02 / 05</span>
-        <h3>Facturación electrónica sin complicaciones</h3>
+        <h3>Facturación electrónica</h3>
         <p class="desc">Te dejamos emitiendo facturas electrónicas (DTE) como lo pide Hacienda: trámites, firma electrónica, pruebas y capacitación a quien factura. Si ya tienes inventario o punto de venta, lo conectamos, y tus facturas quedan respaldadas automáticamente.</p>
-        <div class="f-tags"><span>Trámites con Hacienda</span><span>Firma electrónica</span><span>Conexión con inventario</span><span>Respaldo automático</span></div>
+        <p class="f-tags">Incluye trámites con Hacienda, firma electrónica, conexión con tu inventario y respaldo automático.</p>
         <a class="f-link" href="casos.html#facturacion">Ver caso de ejemplo</a>
       </article>
       <article class="cap">
-        <span class="num">03 / 05</span>
         <h3>Sistemas para tu negocio</h3>
-        <p class="desc">Herramientas hechas a la medida de cómo trabajas: tiendas en línea, paneles de ventas, control de inventario, cotizaciones y registro de clientes. Partimos de soluciones probadas para que estén listas en semanas, no en meses.</p>
-        <div class="f-tags"><span>Tiendas en línea</span><span>Paneles de ventas</span><span>Inventario</span><span>Cotizadores</span></div>
+        <p class="desc">Herramientas que se ajustan a cómo ya trabaja tu equipo, para vender, cobrar, llevar a tus clientes y saber qué tienes en bodega. Partimos de soluciones probadas, así que la mayoría queda lista en pocas semanas.</p>
+        <p class="f-tags">Incluye tiendas en línea, paneles de ventas, control de inventario y cotizadores.</p>
         <a class="f-link" href="casos.html#tienda">Ver caso de ejemplo</a>
       </article>
       <article class="cap">
-        <span class="num">04 / 05</span>
         <h3>IA para tu equipo</h3>
         <p class="desc">Talleres prácticos para que tu equipo use herramientas como ChatGPT, Claude o Copilot en su trabajo real: redactar, responder clientes, analizar datos y preparar propuestas. Con ejemplos de tu propio negocio y sin necesidad de saber de tecnología.</p>
-        <div class="f-tags"><span>Talleres prácticos</span><span>Biblioteca de prompts</span><span>Política de uso seguro</span><span>Acompañamiento</span></div>
+        <p class="f-tags">Incluye talleres prácticos, una biblioteca de prompts, una política de uso seguro y acompañamiento.</p>
         <a class="f-link" href="casos.html#ia">Ver caso de ejemplo</a>
       </article>
       <article class="cap">
-        <span class="num">05 / 05</span>
         <h3>Protección de datos</h3>
         <p class="desc">Ciframos la información, aseguramos tus servidores y bases de datos, y definimos quién puede acceder a cada cosa. Además, dejamos tu negocio preparado para la Ley de Protección de Datos Personales. Tus clientes confían más cuando saben que sus datos están cuidados.</p>
-        <div class="f-tags"><span>Cifrado de información</span><span>Roles y accesos</span><span>Servidores seguros</span><span>Respaldos y cumplimiento</span></div>
+        <p class="f-tags">Incluye cifrado de información, roles y accesos, servidores seguros y respaldos.</p>
         <a class="f-link" href="casos.html#datos">Ver caso de ejemplo</a>
       </article>
     </div>
     <div class="svc-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   </section>
-  <div class="scroll-cue" aria-hidden="true"><div class="line"></div>Desliza</div>
 </header>
 </div>
 
@@ -1322,8 +1267,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   <div class="wrap">
     <div class="svc-cta reveal">
       <div>
-        <h3>¿No sabes cuál necesitas? <em>Empecemos por tu negocio.</em></h3>
-        <p>Te damos una cotización sin costo y una reunión para evaluar la mejor solución.</p>
+        <h3>¿No sabes cuál necesitas?</h3>
+        <p>Cuéntanos cómo trabaja tu negocio y te decimos por dónde empezar. La cotización no tiene costo.</p>
       </div>
       <div class="acts">
         <a class="btn-primary" href="#contacto">Pide tu cotización</a>
@@ -1336,7 +1281,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 <section id="casos">
   <div class="wrap">
     <div class="store-head reveal">
-      <h2>Casos. <span class="sub">Así resolvemos los problemas más comunes de un negocio.</span></h2>
+      <div><h2>Casos</h2><p class="sub">Cinco problemas que casi todo negocio tiene, y cómo los resolvemos.</p></div>
       <div class="arrows"><button class="arrow" id="shPrev" aria-label="Caso anterior"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="arrow" id="shNext" aria-label="Caso siguiente"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <div class="shelf" id="shelf">
@@ -1379,16 +1324,15 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 </section>
 
 <section id="contacto">
-  <canvas id="binario" aria-hidden="true"></canvas>
   <div class="wrap contact-box">
     <!-- TEXTO: encabezado de la seccion Contacto -->
     <h2 class="reveal">Hablemos de tu negocio</h2>
-    <p class="reveal">Cuéntanos qué necesitas: te damos una cotización sin costo y agendamos una reunión para evaluar la mejor solución para tu negocio.</p>
+    <p class="reveal">Cuéntanos qué te quita tiempo hoy. Te respondemos con una cotización sin costo y, si quieres, agendamos una llamada para verlo juntos.</p>
     <div class="contact-actions reveal">
       <a class="btn-primary btn-lg btn-wa" href="https://wa.me/50376975621?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20sin%20costo%20para%20mi%20negocio." target="_blank" rel="noopener"><svg class="ico wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Escríbenos por WhatsApp</a>
     </div>
 
-    <div class="divider-text reveal">o escríbenos por <span class="accent">correo</span></div>
+    <div class="divider-text reveal">o escríbenos por correo</div>
     <form class="contact-form reveal" id="contactForm" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contacto" />
       <p style="display:none;"><label>No llenar: <input name="bot-field" /></label></p>
@@ -1413,12 +1357,11 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       <a href="https://www.facebook.com/profile.php?id=61593992263399" target="_blank" rel="noopener">Facebook</a>
     </div>
     <!-- TEXTO: linea de copyright -->
-    <div class="copy">© 2026 Binarioh — Tecnología que trabaja por tu negocio.</div>
+    <div class="copy">© 2026 Binarioh. Tecnología que trabaja por tu negocio.</div>
   </div>
 </footer>
 
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lgRefract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="lgMap" result="map" preserveAspectRatio="none" x="0" y="0" width="100%" height="100%"/><feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <script src="js/motion.js"></script>
 <script src="js/servicios.js"></script>
 <script src="js/telefono.js"></script>
@@ -1441,19 +1384,17 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   /* Portada "De caos a orden": el scroll abre la laptop y las tareas sueltas vuelan a su panel */
   (function(){
     const stage=document.getElementById('heroStage'); if(!stage) return;
-    const hero=stage.querySelector('.hero'), copy=stage.querySelector('.hero-copy'), cue=stage.querySelector('.scroll-cue');
+    const hero=stage.querySelector('.hero'), copy=stage.querySelector('.hero-copy');
     const lap=stage.querySelector('.laptop'), scr=lap.querySelector('.screen-el'), app=lap.querySelector('.app');
     const slots=[...stage.querySelectorAll('.slot')], cards=[...stage.querySelectorAll('.card')];
     const A=document.getElementById('labelA'), B=document.getElementById('labelB');
     const capsEl=document.getElementById('svcCaps'), anchor=document.getElementById('servicios');
     const capList=capsEl?[...capsEl.querySelectorAll('.cap')]:[];
     const navCta=document.getElementById('navCta');
-    const kpis=[...app.querySelectorAll('[data-to]')];
     const bars=[...app.querySelectorAll('.bars .b i')], ring=document.getElementById('ring');
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t, range=(v,a,b)=>clamp((v-a)/(b-a));
     const smooth=t=>t*t*(3-2*t), out=t=>1-(1-t)**3;
-    const fmt=(v,dec,pre)=>(pre||'')+window.Motion.num(v,dec);
     // Ventanas (progreso 0–1 de la sección):
     // 0.03–0.11 el texto de portada se va · 0.09–0.33 frase "todo por separado" (se queda quieta para leerla)
     // 0.32–0.38 aparece la laptop CERRADA · 0.38–0.56 la tapa se abre y la cámara baja hasta quedar de frente
@@ -1533,7 +1474,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       const cOut=range(p,0.03,0.11);
       copy.style.opacity=String(1-cOut); copy.style.transform=`translate3d(0,${-cOut*8}vh,0)`;
       copy.style.pointerEvents=cOut>0.6?'none':'';
-      cue.style.opacity=String(1-range(p,0,0.05));
       A.style.opacity=String(out(range(p,0.09,0.14))*(1-range(p,0.28,0.33)));
       A.style.transform=`translate(-50%,calc(-50% + ${((1-range(p,0.09,0.16))*14 - range(p,0.28,0.33)*18)}px))`;
       // Laptop: aparece cerrada, la tapa se levanta y la cámara baja hasta quedar de frente
@@ -1550,9 +1490,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
         app.style.transform=k>0?`translateX(${(-k*(window.Svc?window.Svc.GAP:104)).toFixed(2)}%)`:'';
         app.style.visibility=k>=0.999?'hidden':'';
       }
-      // Cifras, barras y anillo
+      // Barras y anillo
       const g2=out(range(p,0.72,0.96));
-      kpis.forEach(k=>{ if(!k.$f){ const to=+k.dataset.to, dec=+(k.dataset.dec||0); k.$f=[fmt(0,dec,k.dataset.pre),fmt(to,dec,k.dataset.pre)]; } window.Motion.roll(k,k.$f[0],k.$f[1],g2); });
       bars.forEach((el,i)=>{ el.style.transform=`scaleY(${out(range(g2,i*0.06,0.55+i*0.06)).toFixed(3)})`; });
       if(ring) ring.style.strokeDashoffset=String(194.8*(1-0.977*g2));
       B.style.opacity=String(out(range(p,0.56,0.61))*(1-range(p,0.63,0.67)));
@@ -1726,15 +1665,9 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     if (h1){ split(h1, 'blur'); requestAnimationFrame(() => requestAnimationFrame(() => { h1.classList.add('in'); heroCopy.classList.add('in'); })); }
 
 
-    // 3) Vitrina: entrada escalonada, brillo, arrastre y carrusel lento
+    // 3) Vitrina: brillo y arrastre (se mueve solo cuando la persona la mueve)
     const shelfEl = document.getElementById('shelf');
     if (shelfEl){
-      // copia de las tarjetas al final para que el carrusel dé la vuelta sin saltos (oculta para lectores de pantalla)
-      const auto = !reduced;
-      if (auto){
-        const end = shelfEl.querySelector('.shelf-end');
-        [...shelfEl.querySelectorAll('.tile')].forEach(t => { const c = t.cloneNode(true); c.classList.add('clone'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; shelfEl.insertBefore(c, end); });
-      }
       [...shelfEl.querySelectorAll('.tile')].forEach((t, i) => {
         t.style.setProperty('--ti', i);
         t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
@@ -1742,7 +1675,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ shelfEl.classList.add('in'); o.disconnect(); } }), { threshold: .25 }).observe(shelfEl);
       // en celular (lista vertical) cada tarjeta aparece cuando llega a la pantalla
       const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('tin'); tio.unobserve(e.target); } }), { threshold: .2 });
-      shelfEl.querySelectorAll('.tile:not(.clone)').forEach(t => tio.observe(t));
+      shelfEl.querySelectorAll('.tile').forEach(t => tio.observe(t));
       if (fine){
         let down = false, moved = 0, sx = 0, sl = 0, lastX = 0, v = 0, raf = 0;
         shelfEl.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = 0; sx = lastX = e.clientX; sl = shelfEl.scrollLeft; v = 0; cancelAnimationFrame(raf); });
@@ -1758,49 +1691,9 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
         });
         shelfEl.addEventListener('click', e => { if (moved > 5){ e.preventDefault(); e.stopPropagation(); } }, true);
       }
-      // Carrusel lento: avanza solo y en bucle; se detiene con el mouse encima, al tocar, al arrastrar o al usar las flechas
-      if (auto){
-        // Solo en computadora: en celular los casos van en lista vertical
-        const stepMQ = matchMedia('(max-width:760px)');
-        const setMode = () => shelfEl.classList.toggle('auto', !stepMQ.matches);
-        setMode(); stepMQ.addEventListener ? stepMQ.addEventListener('change', () => { setMode(); run(); }) : stepMQ.addListener(setMode);
-        const first = shelfEl.querySelector('.tile'), firstClone = shelfEl.querySelector('.tile.clone');
-        const SPEED = 26; // px por segundo
-        let loopW = 0, pos = 0, last = 0, hold = 0, hover = false, focus = false, seen = false, started = false, raf2 = 0;
-        const measureLoop = () => { loopW = firstClone.offsetLeft - first.offsetLeft; };
-        measureLoop(); addEventListener('resize', measureLoop);
-        const pause = (ms = 3000) => { hold = Math.max(hold, performance.now() + ms); };
-        shelfEl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
-        shelfEl.addEventListener('pointerleave', () => { if (hover){ hover = false; pause(500); } });
-        ['pointerdown', 'wheel', 'touchstart'].forEach(ev => shelfEl.addEventListener(ev, () => pause(), { passive: true }));
-        shelfEl.addEventListener('focusin', () => { focus = true; });
-        shelfEl.addEventListener('focusout', () => { focus = false; pause(); });
-        ['shPrev', 'shNext'].forEach(id => { const b = document.getElementById(id); b && b.addEventListener('click', () => pause(2500)); });
-        const tick = now => {
-          raf2 = 0;
-          if (!seen || document.hidden){ last = 0; return; }
-          const dt = last ? Math.min(64, now - last) : 0; last = now;
-          const idle = !hover && !focus && now > hold && !shelfEl.classList.contains('drag');
-          if (stepMQ.matches){ raf2 = 0; return; } // celular: lista vertical, no hay carrusel
-          if (idle){
-            if (Math.abs(shelfEl.scrollLeft - pos) > 2) pos = shelfEl.scrollLeft; // la movió la persona: sigue desde ahí
-            pos += SPEED * dt / 1000;
-            if (loopW > 0 && pos >= loopW) pos -= loopW; // vuelta completa: las copias son idénticas, no se nota
-            shelfEl.scrollLeft = pos;
-          } else pos = shelfEl.scrollLeft;
-          raf2 = requestAnimationFrame(tick);
-        };
-        const run = () => { if (seen && !document.hidden && !raf2 && !stepMQ.matches) raf2 = requestAnimationFrame(tick); };
-        new IntersectionObserver(es => es.forEach(e => {
-          seen = e.isIntersecting;
-          if (seen && !started){ started = true; pause(1400); } // deja terminar la entrada de las tarjetas
-          run();
-        }), { threshold: .1 }).observe(shelfEl);
-        document.addEventListener('visibilitychange', run);
-      }
     }
 
-    // 4) Menú: cápsula que sigue al cursor y marca la sección activa
+    // 4) Menú: fondo que sigue al cursor y marca la sección activa
     const links = document.getElementById('navLinks'), ind = links && links.querySelector('.ind');
     const navAs = links ? [...links.querySelectorAll('a')] : [];
     let active = null;
@@ -1822,72 +1715,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     }), { rootMargin: '-45% 0px -50% 0px' });
     secs.forEach(s => spy.observe(s));
 
-    if (reduced) return;
-
-    // 7) Contacto: lluvia binaria en WebGL (0 y 1 que fluyen y reaccionan al cursor)
-    const cv = document.getElementById('binario');
-    const gl = cv && (cv.getContext('webgl', { antialias: false, premultipliedAlpha: false, alpha: true }));
-    if (!gl) return;
-    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    const fs = `precision mediump float;
-      uniform vec2 R; uniform float T, C; uniform vec2 M; uniform float MA;
-      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
-        return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
-      void main(){
-        vec2 px = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y);
-        vec2 cell = floor(px / C); vec2 uv = fract(px / C);
-        float sp = .6 + h(vec2(cell.x, 7.)) * 1.4;
-        float fall = n(vec2(cell.x * .9, cell.y * .16 - T * sp * .9));
-        float field = n(cell * .07 + vec2(T * .05, -T * .09));
-        float b = smoothstep(.55, 1., fall) * .9 + smoothstep(.62, .95, field) * .35;
-        float d = length((cell + .5) * C - M) / C;
-        b += MA * exp(-d * d / 26.) * .9;
-        float pick = step(.5, h(cell + floor(T * (.15 + h(cell) * .5) + h(cell.yx) * 9.)));
-        float aa = 1.6 / C;
-        vec2 q = uv - .5;
-        float one = (1. - smoothstep(.07, .07 + aa, abs(q.x + .02))) * (1. - smoothstep(.27, .27 + aa, abs(q.y)));
-        float flag = (1. - smoothstep(.05, .05 + aa, abs(q.y + .2 - (q.x + .02) * .9))) * step(-.17, q.x) * step(q.x, -.02);
-        float ring = length(q / vec2(.21, .29));
-        float zero = 1. - smoothstep(.18, .18 + aa * 4., abs(ring - .8));
-        float g = mix(zero, max(one, flag), pick);
-        vec3 col = mix(vec3(.18, .22, .19), vec3(.37, .92, .36), clamp(b * 1.2, 0., 1.));
-        float a = g * clamp(.07 + b, 0., 1.);
-        gl_FragColor = vec4(col * a, a);
-      }`;
-    const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
-    const v1 = sh(gl.VERTEX_SHADER, vs), f1 = sh(gl.FRAGMENT_SHADER, fs); if (!v1 || !f1) return;
-    const pr = gl.createProgram(); gl.attachShader(pr, v1); gl.attachShader(pr, f1); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-    gl.useProgram(pr);
-    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const U = k => gl.getUniformLocation(pr, k); const uR = U('R'), uT = U('T'), uC = U('C'), uM = U('M'), uMA = U('MA');
-    const sec = document.getElementById('contacto');
-    let dpr = 1, W = 0, H = 0, run = false, mx = -999, my = -999, ma = 0, mt = 0, t0 = performance.now();
-    const size = () => { dpr = Math.min(devicePixelRatio || 1, LITE() ? 1 : 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; gl.viewport(0, 0, cv.width, cv.height); };
-    size(); addEventListener('resize', size); addEventListener('perf:lite', size);
-    sec.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = (e.clientX - r.left) * dpr; my = (e.clientY - r.top) * dpr; mt = 1; });
-    sec.addEventListener('pointerleave', () => { mt = 0; });
-    const cellPx = () => (innerWidth < 760 ? 15 : 18) * dpr;
-    let lastF = 0;
-    const frame = now => {
-      if (!run) return;
-      // en modo ligero la lluvia se dibuja a ~30 cuadros: se mueve lento y no se nota
-      if (LITE() && now - lastF < 30) { requestAnimationFrame(frame); return; }
-      lastF = now;
-      ma += (mt - ma) * .06;
-      gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (now - t0) / 1000); gl.uniform1f(uC, cellPx());
-      gl.uniform2f(uM, mx, my); gl.uniform1f(uMA, ma);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      requestAnimationFrame(frame);
-    };
-    new IntersectionObserver(es => es.forEach(e => {
-      const was = run; run = e.isIntersecting && !document.hidden;
-      if (run){ cv.classList.add('on'); if (!was) requestAnimationFrame(frame); }
-    }), { rootMargin: '100px' }).observe(sec);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) run = false; else { const r = sec.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0 && !run){ run = true; requestAnimationFrame(frame); } } });
   })();
 </script>
 

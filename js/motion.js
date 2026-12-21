@@ -103,36 +103,6 @@
       b.addEventListener('pointerleave', () => { b.classList.remove('swell'); b.style.translate = ''; });
     });
   }
-  // menú de vidrio que dobla lo de atrás (solo navegadores basados en Chrome lo dibujan)
-  const nav = document.querySelector('nav'), wrap = nav && nav.querySelector('.wrap'), map = document.getElementById('lgMap');
-  if (!nav || !wrap || !map || !/Chrome\//.test(navigator.userAgent) || reduced) return;
-  let lastW = 0, lastH = 0;
-  // mapa de desplazamiento: neutro (gris) en el centro y empuja hacia dentro cerca del borde, como un vidrio grueso
-  const build = () => {
-    const w = Math.round(wrap.offsetWidth), h = Math.round(wrap.offsetHeight);
-    if (!w || !h || (w === lastW && h === lastH)) return;
-    lastW = w; lastH = h;
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const g = c.getContext('2d'), img = g.createImageData(w, h), R = Math.min(18, h / 2), edge = Math.min(14, h / 2.2);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      // distancia al borde de la cápsula redondeada
-      const cx = Math.min(Math.max(x, R), w - R), cy = Math.min(Math.max(y, R), h - R);
-      const dx = x - cx, dy = y - cy, dc = Math.hypot(dx, dy);
-      let d, nx = 0, ny = 0;
-      if (dc > 0) { d = R - dc; nx = dx / dc; ny = dy / dc; }
-      else { const l = x, r = w - x, t = y, b = h - y; d = Math.min(l, r, t, b) + R - R; if (d === l) nx = -1; else if (d === r) nx = 1; else if (d === t) ny = -1; else ny = 1; d = Math.min(l, r, t, b); }
-      const k = d < edge ? Math.pow(1 - Math.max(0, d) / edge, 2) : 0;
-      const i = (y * w + x) * 4;
-      img.data[i] = 128 - nx * k * 127; img.data[i + 1] = 128 - ny * k * 127; img.data[i + 2] = 128; img.data[i + 3] = 255;
-    }
-    g.putImageData(img, 0, 0);
-    map.setAttribute('href', c.toDataURL());
-  };
-  const update = () => { const on = nav.classList.contains('scrolled') && innerWidth > 800 && !(window.LITE && window.LITE()); if (on) build(); if (nav.classList.contains('lg-refract') !== on) nav.classList.toggle('lg-refract', on); };
-  new MutationObserver(() => setTimeout(update, 650)).observe(nav, { attributes: true, attributeFilter: ['class'] });
-  addEventListener('resize', () => { lastW = 0; setTimeout(update, 200); });
-  addEventListener('perf:lite', update);
-  update();
 })();
 
 // Vidrio con el dedo (solo pantallas táctiles): al tocar, el botón o la tarjeta se infla

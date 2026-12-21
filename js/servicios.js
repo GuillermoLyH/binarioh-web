@@ -51,7 +51,6 @@
         if (isOut) cls(m, 'typing', q < at);
       });
       const g = out(range(q, 0.1, 0.95));
-      Motion.roll(hrs, '0.0 h', '12.5 h', g); Motion.roll(tk, '0', '248', g);
       bars.forEach((b, j) => css(b, '--g', out(range(q, 0.18 + j * 0.06, 0.42 + j * 0.06)).toFixed(3)));
     };
   }
@@ -75,7 +74,7 @@
       });
       items.forEach(it => { const k = out(range(q, +it.dataset.at, +it.dataset.at + 0.04)); css(it, 'opacity', k.toFixed(3)); css(it, 'transform', `translateX(${((1 - k) * -10).toFixed(1)}px)`); });
       const g = out(range(q, 0.34, 0.44));
-      tv.forEach(b => Motion.roll(b, money(0), money(+b.dataset.to), g));
+      tv.forEach(b => css(b, 'opacity', g.toFixed(3))); // el total aparece cuando la factura ya tiene sus productos
       css(sig, 'strokeDashoffset', (L * (1 - range(q, 0.44, 0.58))).toFixed(1));
       const k = range(q, 0.76, 0.81);
       css(stamp, 'opacity', k > 0 ? '1' : '0');

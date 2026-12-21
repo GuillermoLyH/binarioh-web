@@ -417,8 +417,8 @@ a,button,[role="button"],label{touch-action:manipulation}
           <button class="chip" data-k="humano">Tengo mucho dolor</button>
         </div>
         <div class="split">
-          <div class="phone"><div class="phone-top"><span class="av">TC</span><div>Tu clínica<small>Asistente virtual · en línea</small></div></div><div class="msgs" id="clin-msgs"><div class="m sys">Hoy</div></div></div>
-          <div class="agenda" id="clin-agenda"><div class="h5"><span>Agenda · jueves</span><span>Consultorio 1</span></div></div>
+          <div class="phone"><div class="phone-top"><span class="av">TC</span><div>Tu clínica<small>Asistente virtual, en línea</small></div></div><div class="msgs" id="clin-msgs"><div class="m sys">Hoy</div></div></div>
+          <div class="agenda" id="clin-agenda"><div class="h5"><span>Agenda del jueves</span><span>Consultorio 1</span></div></div>
         </div>
       </div>
     </div>
@@ -528,13 +528,13 @@ a,button,[role="button"],label{touch-action:manipulation}
         <span class="hint">Compra en la tienda como si fueras cliente, o registra ventas de otros canales:</span>
         <div class="shop">
           <div class="store">
-            <div class="store-bar"><span>Tu tienda</span><span class="cartbtn" id="st-cartn">Carrito · 0</span></div>
+            <div class="store-bar"><span>Tu tienda</span><span class="cartbtn" id="st-cartn">Carrito (0)</span></div>
             <div class="sgrid" id="st-grid"></div>
             <div class="checkout"><div class="line"><span id="st-sum">Agrega un producto</span><b id="st-tot">$0.00</b></div><button class="paybtn" id="st-pay" disabled>Pagar con tarjeta</button></div>
           </div>
           <div class="dash">
             <div class="inv-top" id="st-kpis"></div>
-            <div class="panel"><div class="h5"><span>Ventas por hora · hoy</span></div><div class="hours" id="st-hours"></div></div>
+            <div class="panel"><div class="h5"><span>Ventas por hora, hoy</span></div><div class="hours" id="st-hours"></div></div>
             <div class="dash2">
               <div class="panel"><div class="h5">Por canal</div><div class="chans" id="st-chans"></div></div>
               <div class="panel"><div class="h5">Últimos pedidos</div><div class="feed" id="st-feed"></div></div>
@@ -725,7 +725,7 @@ async function run(steps){if(busy)return;busy=true;for(const s of steps){if(s.fn
 const flows={
  precio:[{who:'p',t:'Hola, ¿cuánto cuesta una limpieza?'},{who:'b',t:'¡Hola! La limpieza dental cuesta $35 e incluye revisión general.\nAtendemos de lunes a viernes de 8:00 a 17:00.\n¿Quieres que te aparte una cita?'}],
  cita:[{who:'p',t:'Quiero una cita para limpieza'},{who:'b',t:'Con gusto. Este jueves tengo libre:\n• 10:00 a. m.\n• 2:00 p. m.\n• 4:00 p. m.\n¿Cuál te queda mejor?'},{who:'p',t:'A las 2 por favor'},{fn:()=>{slots[4]=['14:00','Limpieza · nueva',1,'new','Por WhatsApp'];drawAg()}},{who:'b',t:'¡Listo! ✅ Tu cita quedó agendada:\nJueves 2:00 p. m. · Limpieza\nTe enviaré un recordatorio un día antes.'}],
- recordatorio:[{fn:()=>add('Miércoles · recordatorio automático','sys')},{who:'b',t:'Hola 👋 Te recordamos tu cita de mañana jueves a las 2:00 p. m.\nResponde 1 para confirmar o 2 para reprogramar.'},{who:'p',t:'1'},{fn:()=>{slots[4]=['14:00','Limpieza',1,'conf','Confirmada ✓'];drawAg()}},{who:'b',t:'¡Gracias! Tu cita está confirmada.'}],
+ recordatorio:[{fn:()=>add('Miércoles: recordatorio automático','sys')},{who:'b',t:'Hola 👋 Te recordamos tu cita de mañana jueves a las 2:00 p. m.\nResponde 1 para confirmar o 2 para reprogramar.'},{who:'p',t:'1'},{fn:()=>{slots[4]=['14:00','Limpieza',1,'conf','Confirmada ✓'];drawAg()}},{who:'b',t:'¡Gracias! Tu cita está confirmada.'}],
  humano:[{who:'p',t:'Tengo mucho dolor de muela'},{who:'b',t:'Lamento lo que sientes. Esto puede ser una urgencia: te comunico ahora mismo con una persona del equipo.'},{fn:()=>add('Conversación transferida a recepción','sys')}]
 };
 $$('#clin-chips .chip').forEach(b=>b.addEventListener('click',()=>{run(flows[b.dataset.k]);$$('#clin-chips .chip').forEach(x=>x.classList.toggle('on',x===b))}));
@@ -770,7 +770,7 @@ const chans={'Tienda en línea':340,'WhatsApp':232,'Local':170};
 const feed=[];
 function drawStore(){$('#st-grid').innerHTML=sp.map((p,i)=>`<div class="sp"><div class="img" style="background:${p[2]}">${svg(p[3])}</div><div class="b">${p[0]}<span>$${p[1].toFixed(2)}</span><button data-i="${i}" ${p[4]<=0?'disabled':''}>${p[4]<=0?'Agotado':'Agregar'}</button><span class="stk">${p[4]} disponibles</span></div></div>`).join('');
  $$('#st-grid button').forEach(b=>b.addEventListener('click',()=>{scart.push(+b.dataset.i);const c=$('#st-cartn');c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),200);drawCartS()}))}
-function drawCartS(){const t=scart.reduce((a,i)=>a+sp[i][1],0);$('#st-cartn').textContent='Carrito · '+scart.length;
+function drawCartS(){const t=scart.reduce((a,i)=>a+sp[i][1],0);$('#st-cartn').textContent='Carrito ('+scart.length+')';
  $('#st-sum').textContent=scart.length?scart.length+(scart.length>1?' productos':' producto'):'Agrega un producto';$('#st-tot').textContent=money(t);$('#st-pay').disabled=!scart.length}
 function drawDash(nw){const avg=ventas/nped;
  $('#st-kpis').innerHTML=`<div class="mini"><div class="n">$${Math.round(ventas).toLocaleString('en-US')}</div><div class="l">Ventas hoy</div></div><div class="mini"><div class="n">${nped}</div><div class="l">Pedidos</div></div><div class="mini"><div class="n">$${avg.toFixed(2)}</div><div class="l">Ticket promedio</div></div>`;
