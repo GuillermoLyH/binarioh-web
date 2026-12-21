@@ -358,11 +358,11 @@ table.perm td:not(:first-child),table.perm th:not(:first-child){font-size:12.5px
 .topnav .nr{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
 .topnav .btn{height:34px;padding:0 14px;font-size:13.5px;background:#ededed;color:#0a0a0a;font-weight:500;border-radius:8px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.4)}
 @media (hover:hover) and (pointer:fine){.topnav .btn:hover{background:#fff}}
-.topnav .menu-btn{display:none;background:transparent;border:1px solid rgba(255,255,255,.14);color:#fff;font:500 14px inherit;font-family:inherit;border-radius:8px;height:34px;padding:0 14px 0 16px;cursor:pointer;align-items:center;gap:10px}
-.menu-btn .bars{width:14px;height:10px;position:relative}
-.menu-btn .bars::before,.menu-btn .bars::after{content:'';position:absolute;left:0;right:0;height:1.5px;background:currentColor;border-radius:2px;transition:transform .3s ease,top .3s ease}
-.menu-btn .bars::before{top:1px}.menu-btn .bars::after{top:7.5px}
-.topnav.open .menu-btn .bars::before{top:4.25px;transform:rotate(45deg)}.topnav.open .menu-btn .bars::after{top:4.25px;transform:rotate(-45deg)}
+.topnav .menu-btn{display:none;background:#161616;border:0;color:#fff;font:500 14px inherit;font-family:inherit;border-radius:12px;height:40px;padding:0 14px 0 16px;cursor:pointer;align-items:center;gap:10px}
+.menu-btn .bars{display:block;width:18px;height:8px;position:relative}
+.menu-btn .bars::before,.menu-btn .bars::after{content:'';position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:2px;transition:transform .3s ease,top .3s ease}
+.menu-btn .bars::before{top:0}.menu-btn .bars::after{top:6px}
+.topnav.open .menu-btn .bars::before{top:3px;transform:rotate(45deg)}.topnav.open .menu-btn .bars::after{top:3px;transform:rotate(-45deg)}.topnav.open .menu-btn{background:transparent}
 @media (max-width:800px){
   .topnav .bar{padding:10px 22px}
   .topnav .menu-btn{display:inline-flex}
@@ -373,7 +373,7 @@ table.perm td:not(:first-child),table.perm th:not(:first-child){font-size:12.5px
   .topnav .btn{font-size:13px}
   .topnav .bar>a:first-child{position:relative;z-index:2}
 }
-@media (max-width:480px){.topnav .menu-btn{width:34px;padding:0;justify-content:center}.topnav .menu-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.topnav .btn{padding:0 12px}}
+@media (max-width:480px){.topnav .menu-btn{width:44px;height:44px;padding:0;justify-content:center}.topnav .menu-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.topnav .btn{padding:0 12px}}
 @media (max-width:360px){.topnav .btn{display:none}}
 /* Táctil: toque inmediato, respuesta al presionar y áreas de toque cómodas */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -385,7 +385,7 @@ a,button,[role="button"],label{touch-action:manipulation}
 .sim button:active{border-color:#666}
 @media (max-width:620px){table.cmp{font-size:14.5px}.probs li,.prose p{font-size:16px}}
 @media (pointer:coarse){
-  .topnav .btn,.topnav .menu-btn{height:40px}
+  .topnav .btn{height:40px}
   .topnav .bar>a:first-child,.back{position:relative}
   .topnav .bar>a:first-child::after,.back::after{content:'';position:absolute;inset:-12px -10px}
 }
