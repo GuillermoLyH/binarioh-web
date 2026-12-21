@@ -349,7 +349,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
   .hero-stage{ position:relative; z-index:2; --hold:85; --intro:480; --svc:708; height:calc((var(--intro) + var(--hold) + var(--svc) + 100) * 1svh); } /* portada + servicios (en svh) */
-  @media (max-width:760px){ .hero-stage{ --hold:75; --intro:400; --svc:600; } } /* en celular el recorrido es más corto */
+  @media (max-width:760px){ .hero-stage{ --hold:45; --intro:290; --svc:800; } } /* en celular el recorrido es más corto */
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; overflow:visible; }
   .hero .cards{ overflow:hidden; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:flex-start; text-align:left; width:100%; max-width:1152px; padding:0 8px; will-change:opacity,transform; } /* al borde del logo */
