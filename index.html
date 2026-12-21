@@ -420,7 +420,9 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .big em{ font-style:normal; font-size:13px; color:var(--mut); }
   .bars{ position:relative; height:200px; display:grid; grid-template-columns:repeat(7,1fr); gap:16px; align-items:end; padding-bottom:22px; }
   .bars .goal{ position:absolute; left:0; right:0; border-top:1.5px dashed #cfcfc8; }
-  .bars .goal span{ position:absolute; right:0; top:-21px; font-size:11.5px; color:#8f8f89; background:#fff; padding:0 0 0 6px; }
+  .bars{ margin-top:34px; }
+  .bars .goal span{ position:absolute; right:0; top:-60px; display:flex; align-items:center; gap:7px; font-size:11.5px; color:#8f8f89; white-space:nowrap; }
+  .bars .goal span::before{ content:''; width:16px; border-top:1.5px dashed #cfcfc8; }
   .bars .b{ position:relative; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
   .bars .b i{ display:block; width:100%; border-radius:10px; background:#ecece7; transform-origin:50% 100%; transform:scaleY(0); }
   .bars .b.t i{ background:#161616; }
@@ -832,6 +834,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
   /* Vitrina de casos: se arrastra con el mouse y tiene un brillo que sigue al cursor */
   .shelf.drag{ cursor:grabbing; scroll-snap-type:none; user-select:none; }
+  .shelf.auto{ scroll-snap-type:none; } /* carrusel lento: se mueve suave, sin imanes */
   .shelf.drag .tile{ pointer-events:none; }
   @media (hover:hover) and (pointer:fine){ .shelf{ cursor:grab; } }
   .tile::before{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit; opacity:0; transition:opacity .3s ease;
@@ -842,7 +845,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     .arrows{ display:none; }
     .shelf{ flex-direction:column; gap:14px; overflow:visible; scroll-snap-type:none; margin-right:0; padding-bottom:0; -webkit-mask-image:none; mask-image:none; }
     .tile{ flex:none; width:100%; height:400px; }
-    .shelf-end{ display:none; }
+    .shelf .clone, .shelf-end{ display:none; }
   }
 
 
@@ -1626,9 +1629,15 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
 
 
-    // 3) Vitrina: brillo y arrastre (se mueve solo cuando la persona la mueve)
+    // 3) Vitrina: brillo, arrastre y carrusel lento
     const shelfEl = document.getElementById('shelf');
     if (shelfEl){
+      // copia de las tarjetas al final para que el carrusel dé la vuelta sin saltos (oculta para lectores de pantalla)
+      const auto = !reduced;
+      if (auto){
+        const end = shelfEl.querySelector('.shelf-end');
+        [...shelfEl.querySelectorAll('.tile')].forEach(t => { const c = t.cloneNode(true); c.classList.add('clone'); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; shelfEl.insertBefore(c, end); });
+      }
       [...shelfEl.querySelectorAll('.tile')].forEach((t, i) => {
         t.style.setProperty('--ti', i);
         t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
@@ -1636,7 +1645,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ shelfEl.classList.add('in'); o.disconnect(); } }), { threshold: .25 }).observe(shelfEl);
       // en celular (lista vertical) cada tarjeta aparece cuando llega a la pantalla
       const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('tin'); tio.unobserve(e.target); } }), { threshold: .2 });
-      shelfEl.querySelectorAll('.tile').forEach(t => tio.observe(t));
+      shelfEl.querySelectorAll('.tile:not(.clone)').forEach(t => tio.observe(t));
       if (fine){
         let down = false, moved = 0, sx = 0, sl = 0, lastX = 0, v = 0, raf = 0;
         shelfEl.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = 0; sx = lastX = e.clientX; sl = shelfEl.scrollLeft; v = 0; cancelAnimationFrame(raf); });
@@ -1651,6 +1660,46 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
           raf = requestAnimationFrame(glide);
         });
         shelfEl.addEventListener('click', e => { if (moved > 5){ e.preventDefault(); e.stopPropagation(); } }, true);
+      }
+      // Carrusel lento: avanza solo y en bucle; se detiene con el mouse encima, al tocar, al arrastrar o al usar las flechas
+      if (auto){
+        // Solo en computadora: en celular los casos van en lista vertical
+        const stepMQ = matchMedia('(max-width:760px)');
+        const setMode = () => shelfEl.classList.toggle('auto', !stepMQ.matches);
+        setMode(); stepMQ.addEventListener ? stepMQ.addEventListener('change', () => { setMode(); run(); }) : stepMQ.addListener(setMode);
+        const first = shelfEl.querySelector('.tile'), firstClone = shelfEl.querySelector('.tile.clone');
+        const SPEED = 26; // px por segundo
+        let loopW = 0, pos = 0, last = 0, hold = 0, hover = false, focus = false, seen = false, started = false, raf2 = 0;
+        const measureLoop = () => { loopW = firstClone.offsetLeft - first.offsetLeft; };
+        measureLoop(); addEventListener('resize', measureLoop);
+        const pause = (ms = 3000) => { hold = Math.max(hold, performance.now() + ms); };
+        shelfEl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+        shelfEl.addEventListener('pointerleave', () => { if (hover){ hover = false; pause(500); } });
+        ['pointerdown', 'wheel', 'touchstart'].forEach(ev => shelfEl.addEventListener(ev, () => pause(), { passive: true }));
+        shelfEl.addEventListener('focusin', () => { focus = true; });
+        shelfEl.addEventListener('focusout', () => { focus = false; pause(); });
+        ['shPrev', 'shNext'].forEach(id => { const b = document.getElementById(id); b && b.addEventListener('click', () => pause(2500)); });
+        const tick = now => {
+          raf2 = 0;
+          if (!seen || document.hidden){ last = 0; return; }
+          const dt = last ? Math.min(64, now - last) : 0; last = now;
+          const idle = !hover && !focus && now > hold && !shelfEl.classList.contains('drag');
+          if (stepMQ.matches){ raf2 = 0; return; } // celular: lista vertical, no hay carrusel
+          if (idle){
+            if (Math.abs(shelfEl.scrollLeft - pos) > 2) pos = shelfEl.scrollLeft; // la movió la persona: sigue desde ahí
+            pos += SPEED * dt / 1000;
+            if (loopW > 0 && pos >= loopW) pos -= loopW; // vuelta completa: las copias son idénticas, no se nota
+            shelfEl.scrollLeft = pos;
+          } else pos = shelfEl.scrollLeft;
+          raf2 = requestAnimationFrame(tick);
+        };
+        const run = () => { if (seen && !document.hidden && !raf2 && !stepMQ.matches) raf2 = requestAnimationFrame(tick); };
+        new IntersectionObserver(es => es.forEach(e => {
+          seen = e.isIntersecting;
+          if (seen && !started){ started = true; pause(1400); } // deja terminar la entrada de las tarjetas
+          run();
+        }), { threshold: .1 }).observe(shelfEl);
+        document.addEventListener('visibilitychange', run);
       }
     }
 
