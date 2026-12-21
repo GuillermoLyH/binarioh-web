@@ -101,12 +101,14 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     transition: opacity .3s ease, transform .3s var(--ease), translate .5s var(--ease), background-color .2s ease;
   }
   nav .cta.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
-  .menu-btn{ display:none; position:relative; background:transparent; border:1px solid rgba(255,255,255,.14); color:var(--white); font:500 14px var(--font); border-radius:8px; height:34px; padding:0 14px 0 16px; cursor:pointer; align-items:center; gap:10px; }
-  .menu-btn .bars{ width:14px; height:10px; position:relative; }
-  .menu-btn .bars::before, .menu-btn .bars::after{ content:''; position:absolute; left:0; right:0; height:1.5px; background:currentColor; border-radius:2px; transition:transform .45s var(--ease), top .45s var(--ease); }
-  .menu-btn .bars::before{ top:1px; } .menu-btn .bars::after{ top:7.5px; }
-  nav.open .menu-btn .bars::before{ top:4.25px; transform:rotate(45deg); }
-  nav.open .menu-btn .bars::after{ top:4.25px; transform:rotate(-45deg); }
+  /* botón del menú (celular): ícono limpio de dos líneas sobre un fondo apenas visible, área de toque de 44px */
+  .menu-btn{ display:none; position:relative; background:#161616; border:0; color:var(--white); font:500 14px var(--font); border-radius:12px; height:40px; padding:0 14px 0 16px; cursor:pointer; align-items:center; gap:10px; }
+  .menu-btn .bars{ display:block; width:18px; height:8px; position:relative; margin:0; padding:0; }
+  .menu-btn .bars::before, .menu-btn .bars::after{ content:''; position:absolute; left:0; right:0; height:2px; background:currentColor; border-radius:2px; transition:transform .45s var(--ease), top .45s var(--ease); }
+  .menu-btn .bars::before{ top:0; } .menu-btn .bars::after{ top:6px; }
+  nav.open .menu-btn .bars::before{ top:3px; transform:rotate(45deg); }
+  nav.open .menu-btn .bars::after{ top:3px; transform:rotate(-45deg); }
+  nav.open .menu-btn{ background:transparent; }
   .nav-right{ display:flex; align-items:center; gap:10px; position:relative; z-index:2; }
   @media (max-width:800px){
     nav .wrap{ padding:16px 22px; }
@@ -128,7 +130,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     nav .cta{ font-size:13px; }
     nav > .wrap > a:first-child{ position:relative; z-index:2; }
   }
-  @media (max-width:480px){ .menu-btn{ width:34px; padding:0; justify-content:center; } .menu-btn .lbl{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); } nav .cta{ padding:0 12px; } }
+  @media (max-width:480px){ .menu-btn{ width:44px; height:44px; padding:0; justify-content:center; } .menu-btn .lbl{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); } nav .cta{ padding:0 12px; } }
   @media (max-width:360px){ nav .cta{ display:none; } }
 
 
@@ -341,13 +343,13 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     .f-link, footer .social a, .form-fallback a, nav > .wrap > a:first-child{ position:relative; }
     .f-link::after, footer .social a::after, .form-fallback a::after, nav > .wrap > a:first-child::after{ content:''; position:absolute; inset:-12px -10px; }
   }
-  @media (pointer:coarse) and (max-width:480px){ .menu-btn{ width:40px; } }
+  @media (pointer:coarse) and (max-width:480px){ .menu-btn{ width:44px; height:44px; } }
 
 
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
   .hero-stage{ position:relative; z-index:2; --hold:85; --intro:480; --svc:708; height:calc((var(--intro) + var(--hold) + var(--svc) + 100) * 1svh); } /* portada + servicios (en svh) */
-  @media (max-width:760px){ .hero-stage{ --hold:75; --intro:400; --svc:600; } } /* en celular el recorrido es más corto */
+  @media (max-width:760px){ .hero-stage{ --hold:45; --intro:290; --svc:800; } } /* en celular el recorrido es más corto */
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; overflow:visible; }
   .hero .cards{ overflow:hidden; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:flex-start; text-align:left; width:100%; max-width:1152px; padding:0 8px; will-change:opacity,transform; } /* al borde del logo */
@@ -420,7 +422,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .big em{ font-style:normal; font-size:13px; color:var(--mut); }
   .bars{ position:relative; height:200px; display:grid; grid-template-columns:repeat(7,1fr); gap:16px; align-items:end; padding-bottom:22px; }
   .bars .goal{ position:absolute; left:0; right:0; border-top:1.5px dashed #cfcfc8; }
-  .bars{ margin-top:34px; }
+  .pane .bars{ margin-top:34px; }
   .bars .goal span{ position:absolute; right:0; top:-60px; display:flex; align-items:center; gap:7px; font-size:11.5px; color:#8f8f89; white-space:nowrap; }
   .bars .goal span::before{ content:''; width:16px; border-top:1.5px dashed #cfcfc8; }
   .bars .b{ position:relative; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
@@ -1387,7 +1389,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     // 0.46–0.54 se enciende la pantalla · 0.56–0.67 frase "todo conectado" · 0.66–0.80 la cámara se acerca a la pantalla
     // 0.70–0.97 cada tarea vuela a su lugar en el panel, ya de cerca
     // Después (s de 0 a 5.9): la laptop se va a un lado, el panel cambia a cada servicio (s = 0.5 + i) y su texto aparece al lado
-    let lensSync=null, HOLD=0;
+    let lensSync=null, HOLD=0, TELS=false; const TS=0.28, sInv=v=>(TELS&&v<1)?(v-TS)/(1-TS):v; // celular: sin tramo muerto al entrar a servicios (el teléfono no se mueve de lugar)
     const LW=1.04, LH=0.62; // ancho ocupado por la laptop y alto de la pantalla, en fracción del ancho del cuerpo
     // pausa en la frase "todo conectado": el recorrido de la portada se alarga y esa frase se queda quieta un tramo para leerla
     const HQ=0.62, hold=p=>{ if(!HOLD) return p; const a=HQ*(1-HOLD); return p<a ? p/(1-HOLD) : p<a+HOLD ? HQ : (p-HOLD)/(1-HOLD); };
@@ -1403,7 +1405,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       F=iv/(iv+sv); HOLD=hd/iv;
       const stack=!(vw>=900 && vw/vh>=1.15);
       const tel=vw<=760 && window.Tel && window.Tel.ensure();
-      hero.classList.toggle('is-tel',!!tel);
+      hero.classList.toggle('is-tel',!!tel); TELS=!!tel;
       if(tel){
         // celular: en lugar de la laptop va un teléfono con pantallas hechas para su tamaño (js/telefono.js); el texto queda abajo
         hero.style.setProperty('--navH',navH+'px');
@@ -1435,7 +1437,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       if(window.Svc && window.Svc.layout) window.Svc.layout(!!tel);
       if(window.Lap3D && window.Lap3D.setSide) window.Lap3D.setSide({cx:L.cx, cy:L.cy, w:L.w, el:L.el, tf:L.tf, scr:L.scr});
       // ancla del menú "Servicios": cae justo cuando se ve el primer servicio
-      if(anchor){ const tot=stage.offsetHeight-innerHeight, top=tot*(F+(1-F)*0.66/SN); anchor.style.top=top+'px'; anchor.style.height=(stage.offsetHeight-top+innerHeight*0.4)+'px'; }
+      if(anchor){ const tot=stage.offsetHeight-innerHeight, top=tot*(F+(1-F)*sInv(0.66)/SN); anchor.style.top=top+'px'; anchor.style.height=(stage.offsetHeight-top+innerHeight*0.4)+'px'; }
     }
     function measure(){
       sizes();
@@ -1456,7 +1458,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     let sy=scrollY, ih=innerHeight; addEventListener('scroll',()=>{sy=scrollY},{passive:true}); addEventListener('resize',()=>{ih=innerHeight});
     function progress(){const top=stTop-sy, r={top,bottom:top+stH};return {p:clamp(-top/Math.max(1,stH-ih)),r}}
     function render(x,time){
-      const p=hold(clamp(x/F)), s=clamp((x-F)/(1-F))*SN, sd=smooth(range(s,0,0.5));
+      const p=hold(clamp(x/F)), s0=clamp((x-F)/(1-F))*SN, s=(TELS&&s0<1)?TS+(1-TS)*s0:s0, sd=smooth(range(s,0,0.5));
       const W=heroW,H=heroH;
       const cOut=range(p,0.03,0.11);
       copy.style.opacity=String(1-cOut); copy.style.transform=`translate3d(0,${-cOut*8}vh,0)`;
@@ -1511,7 +1513,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     // con teclado: al enfocar el enlace de un servicio, el scroll va hasta ese servicio
     if(capsEl) capsEl.addEventListener('focusin',e=>{
       const i=capList.indexOf(e.target.closest('.cap')); if(i<0) return;
-      const tot=stage.offsetHeight-innerHeight, y=stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*(0.95+i)/SN);
+      const tot=stage.offsetHeight-innerHeight, y=stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*sInv(0.95+i)/SN);
       if(Math.abs(scrollY-y)>innerHeight*0.3) scrollTo({top:y,behavior:'auto'});
     });
     // en pantallas táctiles la barra de servicios es un control de vidrio: tocar o deslizar el dedo
@@ -1522,7 +1524,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       const lens=document.createElement('span'); lens.className='lg-lens'; prog.appendChild(lens);
       const segs=[...prog.querySelectorAll('i')];
       let drag=false, last=-1, idx=-1;
-      const yFor=v=>{const tot=stage.offsetHeight-innerHeight; return stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*v/SN);};
+      const yFor=v=>{const tot=stage.offsetHeight-innerHeight; return stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*sInv(v)/SN);};
       const place=(x,live)=>{ // x en px dentro de la barra
         const w=prog.clientWidth, sw=w/5, lx=Math.max(0,Math.min(w-sw,x-sw/2));
         lens.style.setProperty('--lx',lx.toFixed(1)+'px'); lens.style.setProperty('--lw',sw.toFixed(1)+'px');
