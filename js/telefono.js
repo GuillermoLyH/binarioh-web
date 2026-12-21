@@ -38,11 +38,7 @@
     <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".38"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><path d="M25 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8z" opacity=".45"/></svg></span></div>`;
   const I = {
     back: '<svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    doc: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>',
     bag: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h9l-.8 8h-7.4z"/><path d="M6 5.5V4.5a2 2 0 0 1 4 0v1"/></svg>',
-    chart: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>',
-    spark: '<svg viewBox="0 0 16 16"><path d="M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5l-1.6-4.9L1.5 8l4.9-1.6z" fill="currentColor"/></svg>',
-    shield: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"/></svg>',
     lock: '<svg class="lk" viewBox="0 0 24 24"><path class="sh" d="M8 11V8a4 4 0 018 0v3"/><rect x="5" y="11" width="14" height="10" rx="2.5"/></svg>',
   };
 
@@ -61,8 +57,8 @@
     ${STATUS}<span class="t-isl"></span>
     <!-- 0 · Inicio -->
     <div class="t-pg t-p0"><div class="t-c">
-      <div class="t0-h"><div><small>Lunes, 7 de diciembre</small><b>Buenos días.</b><span>Hoy vas por buen camino.</span></div><i>TN</i></div>
-      <div class="t-card t0-k"><div><span>Ventas de la semana</span><b data-to="14820" data-pre="$">$0</b><em>12% más que la semana pasada</em></div>
+      <div class="t0-h"><div><small>Lunes, 7 de diciembre</small><b>Resumen de hoy</b></div><i>TN</i></div>
+      <div class="t-card t0-k"><div><span>Ventas de la semana</span><b>$14,820</b><em>12% más que la semana pasada</em></div>
         <div class="t0-b">${bars.map((h, i) => `<i style="--h:${h}"${i === 6 ? ' class="t"' : ''}><s></s><small>${days[i]}</small></i>`).join('')}</div></div>
       <div class="t0-s"><b>Lo que se hizo solo hoy</b><span>8 automatizaciones</span></div>
       <div class="t0-g">${slotIns.map(h => `<div class="tslot"><div class="in">${h}</div></div>`).join('')}</div>
@@ -70,7 +66,7 @@
 
     <!-- 1 · Automatización: chat de WhatsApp que dispara un flujo -->
     <div class="t-pg t-p1">
-      <div class="t-ab wa"><span class="bk">${I.back}</span><b class="av">CN</b><div><b>Cliente nuevo</b><small>WhatsApp · en línea</small></div></div>
+      <div class="t-ab wa"><span class="bk">${I.back}</span><b class="av">CN</b><div><b>Cliente nuevo</b><small>en línea</small></div></div>
       <div class="t-c">
         <div class="t1-chat">
           <p class="m in" data-at="-.36">Hola, ¿tienen espacio mañana a las 10?</p>
@@ -78,16 +74,16 @@
           <p class="m in" data-at=".08">Sí, por favor.</p>
           <p class="m out" data-at=".22"><span class="dots"><i></i><i></i><i></i></span><span class="tx">Listo, quedó agendada. Te recordamos un día antes.</span></p>
         </div>
-        <div class="t1-fl"><div class="t-sh"><b>Flujo automático</b><span class="t-pill"><i></i>Activo</span></div>
+        <div class="t1-fl"><div class="t-sh"><b>Flujo automático</b><span class="t-pill">Activo desde marzo</span></div>
           ${nodes.map((n, k) => `${k ? '<span class="t1-cn"><i></i></span>' : ''}<div class="t1-nd"><span class="ni">${ni[k] || ''}</span><div><b>${n[0]}</b><small>${n[1]}</small></div><em></em></div>`).join('')}
-          <div class="t-card t1-st"><span>Horas ahorradas esta semana</span><b class="t1-h">0.0 h</b><small><i></i><span class="t1-t">0</span> tareas hechas solas</small></div>
+          <div class="t-card t1-st"><span>Horas ahorradas esta semana</span><b class="t1-h">12.5 h</b><small><span class="t1-t">248</span> tareas hechas solas</small></div>
         </div>
       </div>
     </div>
 
     <!-- 2 · Facturación electrónica -->
     <div class="t-pg t-p2">
-      <div class="t-ab"><span class="ic">${I.doc}</span><div><b>Facturación electrónica</b><small class="t2-state">Generando DTE…</small></div><span class="t2-pr"><i></i></span></div>
+      <div class="t-ab"><span class="bk">${I.back}</span><div><b>Facturación electrónica</b><small class="t2-state">Generando DTE…</small></div><span class="t2-pr"><i></i></span></div>
       <div class="t-c">
         <div class="t-card t2-doc">
           <div class="t2-h"><div><small>Documento tributario electrónico</small><b>Factura</b></div><span>DTE-01</span></div>
@@ -99,9 +95,9 @@
             <div class="it" data-at=".25"><span>Taza de cerámica</span><span>×1</span><b>$6.50</b></div>
             <div class="it" data-at=".3"><span>Envío a domicilio</span><span>×1</span><b>$3.00</b></div>
           </div>
-          <div class="t2-tot"><div><span>Subtotal</span><b class="tv" data-to="26.5"></b></div><div><span>IVA 13%</span><b class="tv" data-to="3.45"></b></div><div class="g"><span>Total</span><b class="tv" data-to="29.95"></b></div></div>
+          <div class="t2-tot"><div><span>Subtotal</span><b class="tv">$26.50</b></div><div><span>IVA 13%</span><b class="tv">$3.45</b></div><div class="g"><span>Total</span><b class="tv">$29.95</b></div></div>
           <div class="t2-sig"><svg viewBox="0 0 220 60"><path class="sig" d="${sig}"/></svg><small>Firma electrónica</small></div>
-          <div class="t2-stamp"><b>Recibido</b><span>Ministerio de Hacienda</span><code>Sello 2026·A1F3·9C0D</code></div>
+          <div class="t2-stamp"><b>Recibido</b><span>Ministerio de Hacienda</span><code>Sello 2026-A1F3-9C0D</code></div>
         </div>
       </div>
     </div>
@@ -116,12 +112,12 @@
           <div class="t3-pd"><div class="pimg p3"><i></i></div><b>Termo 500 ml</b><span>$14.00</span><button tabindex="-1">Agregar</button></div>
           <div class="t3-pd"><div class="pimg p4"><i></i></div><b>Kit de regalo</b><span>$24.00</span><button tabindex="-1">Agregar</button></div>
         </div></div>
-        <div class="t3-ck"><span>1 producto · <b>$8.50</b></span><button class="t3-pay" tabindex="-1">Pagar</button></div>
-        <div class="t3-toast">Pago recibido · pedido #1044</div>
+        <div class="t3-ck"><span>1 producto: <b>$8.50</b></span><button class="t3-pay" tabindex="-1">Pagar</button></div>
+        <div class="t3-toast">Pago recibido, pedido #1044</div>
         <span class="t3-tap"></span>
       </div>
       <div class="t3-b">
-        <div class="t-ab"><span class="ic">${I.chart}</span><div><b>Panel de ventas</b><small>Todo en un solo sistema</small></div></div>
+        <div class="t-ab"><span class="bk">${I.back}</span><div><b>Panel de ventas</b><small>Pedidos, ventas e inventario</small></div></div>
         <div class="t-c">
           <div class="t3-k"><div><span>Ventas de hoy</span><b class="t3-sales">$1,248.00</b></div><div><span>Pedidos</span><b class="t3-ord">37</b></div><div><span>Stock bajo</span><b>1</b></div></div>
           <div class="t-sh"><b>Pedidos recientes</b></div>
@@ -129,7 +125,7 @@
             <div class="or2 new"><div><b>Café molido 1 lb</b><small>#1044, web, ahora</small></div><div><b>$8.50</b><i>Pagado</i></div></div>
             <div class="or2"><div><b>Kit de regalo</b><small>#1043, WhatsApp</small></div><div><b>$24.00</b><i>Pagado</i></div></div>
             <div class="or2"><div><b>Taza de cerámica</b><small>#1042, tienda</small></div><div><b>$6.50</b><i>Pagado</i></div></div>
-            <div class="or2"><div><b>Termo 500 ml</b><small>#1041, web</small></div><div><b>$14.00</b><i class="o">Enviado</i></div></div>
+            <div class="or2"><div><b>Termo 500 ml</b><small>#1041, web</small></div><div><b>$14.00</b><i>Enviado</i></div></div>
           </div></div>
           <div class="t-sh t3-ih"><b>Inventario</b></div>
           <div class="t-card t3-inv">
@@ -144,10 +140,10 @@
 
     <!-- 4 · IA para tu equipo -->
     <div class="t-pg t-p4">
-      <div class="t-ab"><span class="ic dk">${I.spark}</span><div><b>Asistente del equipo</b><small>Sesión 3 de 4</small></div></div>
+      <div class="t-ab"><span class="bk">${I.back}</span><div><b>Asistente del equipo</b><small>Sesión 3 de 4</small></div></div>
       <div class="t-c">
         <div class="t4-u"><span class="ut"></span><i class="caret"></i></div>
-        <div class="t4-a"><div class="aw"><b>${I.spark}</b>Asistente</div><div class="think"><i></i><i></i><i></i></div>
+        <div class="t4-a"><div class="aw">Asistente</div><div class="think"><i></i><i></i><i></i></div>
           <p class="at">${answer.split(' ').map(w => `<span class="w">${w}</span>`).join(' ')}</p>
           <div class="acts"><span>Copiar</span><span>Ajustar el tono</span><span>Enviar por WhatsApp</span></div>
           <div class="saved">Tiempo ahorrado: <b>15 min</b></div></div>
@@ -156,14 +152,14 @@
 
     <!-- 5 · Protección de datos -->
     <div class="t-pg t-p5">
-      <div class="t-ab"><span class="ic">${I.shield}</span><div><b>Seguridad</b><small>Base de clientes</small></div><span class="t-pill t5-lp">${I.lock}<span class="t5-lk">Sin cifrar</span></span></div>
+      <div class="t-ab"><span class="bk">${I.back}</span><div><b>Seguridad</b><small>Base de clientes</small></div><span class="t-pill t5-lp">${I.lock}<span class="t5-lk">Sin cifrar</span></span></div>
       <div class="t-c">
         <div class="t-card t5-l">${rows.map(r => `<div class="t5-r"><div><b>${r[0]}</b><em class="pz">Protegido</em></div><div><span>Tel.</span><code class="enc" data-raw="${r[1]}" data-mask="${r[2]}">${r[1]}</code><span>DUI</span><code class="enc" data-raw="${r[3]}" data-mask="${r[4]}">${r[3]}</code></div></div>`).join('')}</div>
         <div class="t-sh t5-rh"><b>Roles y accesos</b></div>
         <div class="t-card t5-g"><span></span><small>Clientes</small><small>Facturas</small><small>Reportes</small>
           ${roles.map((r, k) => `<span>${r}</span>${tg[k].map(v => `<i class="tg" data-on="${v}"></i>`).join('')}`).join('')}</div>
         <div class="t-sh t5-sh"><b>Servidor</b></div>
-        <div class="t-card t5-s"><div class="ck"><i></i>Cifrado en tránsito (TLS 1.3)</div><div class="ck"><i></i>Cifrado en reposo · AES-256</div><div class="ck"><i></i>Firewall y accesos por IP</div><div class="ck"><i></i>Respaldo diario · 2:00 a. m.</div>
+        <div class="t-card t5-s"><div class="ck"><i></i>Cifrado en tránsito (TLS 1.3)</div><div class="ck"><i></i>Cifrado en reposo (AES-256)</div><div class="ck"><i></i>Firewall y accesos por IP</div><div class="ck"><i></i>Respaldo diario a las 2:00 a. m.</div>
           <div class="law">Listo para la Ley de Protección de Datos Personales</div></div>
       </div>
     </div>
@@ -186,7 +182,6 @@
       nds.forEach((n, k) => { cls(n, 'done', q >= Q[k] + 0.035); cls(n, 'act', q >= Q[k] - 0.025 && q < Q[k] + 0.035); });
       cns.forEach((l, k) => css(l, 'transform', `scaleY(${range(q, Q[k] + 0.03, Q[k + 1] - 0.02).toFixed(3)})`));
       const g = out(range(q, 0.76, 0.88));
-      Motion.roll(hrs, '0.0 h', '12.5 h', g); Motion.roll(tk, '0', '248', g);
       const max = Math.max(0, oH(c) - vis), flT = oT(fl) - 6;
       const lastB = oT(nds[5]) + oT(fl) + oH(nds[5]) + 14;
       let y = lerp(0, flT, smooth(range(q, 0.29, 0.36)));
@@ -202,7 +197,7 @@
     let L = 400; try { L = sig.getTotalLength() || 400; } catch (e) {}
     sig.style.strokeDasharray = L; sig.style.strokeDashoffset = L;
     const HEX = '0123456789ABCDEF';
-    const STEPS = [[0, 'Generando DTE…'], [0.42, 'Firmando electrónicamente…'], [0.6, 'Enviando a Hacienda…'], [0.76, 'Recibido y sellado'], [0.86, 'Enviado al cliente · PDF y JSON']];
+    const STEPS = [[0, 'Generando DTE…'], [0.42, 'Firmando electrónicamente…'], [0.6, 'Enviando a Hacienda…'], [0.76, 'Recibido y sellado'], [0.86, 'Enviado al cliente en PDF y JSON']];
     return (q, t, vis) => {
       scr.forEach(el => {
         const fin = el.dataset.final, r = range(q, +el.dataset.a, +el.dataset.b);
@@ -215,7 +210,7 @@
       });
       items.forEach(it => { const k = out(range(q, +it.dataset.at, +it.dataset.at + 0.04)); css(it, 'opacity', k.toFixed(3)); css(it, 'transform', `translateX(${((1 - k) * -10).toFixed(1)}px)`); });
       const g = out(range(q, 0.32, 0.42));
-      tv.forEach(b => Motion.roll(b, money(0), money(+b.dataset.to), g));
+      tv.forEach(b => css(b, 'opacity', g.toFixed(3))); // el total aparece cuando la factura ya tiene sus productos
       css(sig, 'strokeDashoffset', (L * (1 - range(q, 0.44, 0.58))).toFixed(1));
       const k = range(q, 0.76, 0.81);
       css(stamp, 'opacity', k > 0 ? '1' : '0');
@@ -329,7 +324,7 @@
     dev = host.querySelector('.t-dev'); scr = host.querySelector('.t-scr'); off = host.querySelector('.t-off');
     pages = [...host.querySelectorAll('.t-pg')];
     slots = [...host.querySelectorAll('.tslot')];
-    home = { kpis: [...pages[0].querySelectorAll('[data-to]')], bars: [...pages[0].querySelectorAll('.t0-b s')] };
+    home = { bars: [...pages[0].querySelectorAll('.t0-b s')] };
     R = [p1, p2, p3, p4, p5].map((f, i) => f(pages[i + 1]));
     if (RO) host.querySelectorAll('.t-c, .t-pg').forEach(el => RO.observe(el));
     built = true;
@@ -376,7 +371,6 @@
       const vb = fy - B - 26; // en px de la pantalla: hasta dónde se ve con claridad
       // 3) pantalla de inicio: cifras y barras
       const g2 = out(range(p, 0.72, 0.96));
-      home.kpis.forEach(el => { const to = +el.dataset.to, pre = el.dataset.pre || ''; Motion.roll(el, pre + '0', pre + Motion.num(to), g2); });
       home.bars.forEach((el, i) => css(el, 'transform', `scaleY(${out(range(g2, i * 0.06, 0.55 + i * 0.06)).toFixed(3)})`));
       // 4) apps de servicios: cambian como cuando se pasa de una app a otra
       const GAP = (window.Svc && window.Svc.GAP) || 104, k0 = window.Svc ? window.Svc.slide(s) : smooth(range(s, 0.3, 0.56));
