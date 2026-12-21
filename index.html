@@ -286,23 +286,26 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .shelf-end{ flex:0 0 1px; }
   @media (max-width:620px){ .tile{ height:440px; } }
   @media (max-width:760px){ .shelf{ margin-right:-32px; } } @media (max-width:700px){ .shelf{ margin-right:-22px; } } /* en celular la siguiente tarjeta asoma hasta el borde */
-  .v-phone{ width:62%; height:78%; background:#0b141a; border:8px solid #222; border-bottom:0; border-radius:30px 30px 0 0; padding:34px 10px 0; display:flex; flex-direction:column; gap:8px; }
-  .v-phone i{ height:22px; border-radius:9px; background:#202c33; width:72%; }
-  .v-phone i.o{ background:#005c4b; align-self:flex-end; width:60%; }
-  .v-doc{ width:58%; height:82%; background:#f4f4f1; border-radius:14px 14px 0 0; padding:20px 18px; display:flex; flex-direction:column; gap:8px; }
-  .v-doc i{ height:7px; border-radius:4px; background:#d5d5d0; }
-  .v-doc .stamp{ margin-top:auto; margin-bottom:20px; align-self:flex-start; font-size:11px; font-weight:600; color:#146614; background:#e1f5e1; border-radius:6px; padding:5px 8px; display:inline-flex; align-items:center; gap:4px; }
-  .v-shop{ width:84%; margin-bottom:68px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .v-shop .s{ background:#f4f4f1; border-radius:14px; height:120px; display:flex; flex-direction:column; justify-content:flex-end; padding:10px; gap:5px; }
-  .v-shop .s i{ height:6px; border-radius:3px; background:#d0d0cb; width:70%; } .v-shop .s i+i{ width:40%; background:#111; }
-  .v-shop .k{ grid-column:1/3; background:#0a0a0a; border:1px solid #2e2e2e; border-radius:14px; height:86px; display:flex; align-items:flex-end; gap:6px; padding:12px; }
-  .v-shop .k b{ flex:1; background:#2a2a2a; border-radius:3px 3px 0 0; } .v-shop .k b.g{ background:var(--green); }
-  .v-chat{ width:80%; display:flex; flex-direction:column; gap:12px; padding-bottom:72px; }
-  .v-chat div{ background:#171717; border:1px solid #2e2e2e; border-radius:14px; padding:12px 14px; font-size:12.5px; line-height:1.45; color:var(--gray); }
+  .v-phone{ width:68%; height:78%; background:#0b141a; border:8px solid #222; border-bottom:0; border-radius:30px 30px 0 0; padding:24px 10px 0; display:flex; flex-direction:column; gap:7px; }
+  .v-phone p{ margin:0; max-width:86%; padding:6px 9px; border-radius:9px; background:#202c33; color:#e9edef; font-size:12px; line-height:1.35; align-self:flex-start; }
+  .v-phone p.o{ background:#005c4b; align-self:flex-end; }
+  .v-doc{ width:62%; height:82%; background:#f4f4f1; color:#111; border-radius:14px 14px 0 0; padding:18px 16px; display:flex; flex-direction:column; font-size:12px; line-height:1.3; }
+  .v-doc b{ font-size:16px; letter-spacing:-.01em; }
+  .v-doc small{ font-family:ui-monospace,Menlo,monospace; font-size:11px; color:#62625b; margin:3px 0 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .v-doc .ln{ display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid #e2e2dc; }
+  .v-doc .ln.t{ font-weight:600; }
+  .v-doc .stamp{ margin-top:14px; align-self:flex-start; font-size:11px; font-weight:600; color:#1f7a3a; border:1.5px solid #1f7a3a; border-radius:6px; padding:4px 8px; transform:rotate(-4deg); }
+  .v-shop, .v-chat, .v-lock{ width:84%; margin-bottom:28px; }
+  .v-shop{ background:#0a0a0a; border:1px solid #2e2e2e; border-radius:14px; padding:14px 16px 6px; display:flex; flex-direction:column; }
+  .v-shop .k span{ font-size:12px; color:var(--gray); } .v-shop .k b{ display:block; font-size:30px; font-weight:700; letter-spacing:-.02em; margin:2px 0 10px; }
+  .v-shop .o{ display:flex; justify-content:space-between; gap:8px; padding:9px 0; border-top:1px solid #222; font-size:12.5px; color:var(--gray); } .v-shop .o b{ color:var(--white); font-weight:500; }
+  .v-chat{ display:flex; flex-direction:column; gap:10px; }
+  .v-chat div{ background:#171717; border:1px solid #2e2e2e; border-radius:14px; padding:11px 13px; font-size:12.5px; line-height:1.45; color:var(--gray); }
+  .v-chat div.u{ align-self:flex-end; max-width:88%; }
   .v-chat div.ai{ border-color:rgba(94,235,91,.4); color:var(--white); }
-  .v-lock{ width:80%; display:flex; flex-direction:column; gap:8px; padding-bottom:68px; font-family:ui-monospace,Menlo,monospace; font-size:11.5px; }
-  .v-lock div{ background:#0a0a0a; border:1px solid #2e2e2e; border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; gap:8px; color:var(--gray); white-space:nowrap; overflow:hidden; }
-  .v-lock b{ font-weight:400; color:var(--green); overflow:hidden; text-overflow:ellipsis; } .v-lock b.bad{ color:#f2555a; }
+  .v-lock{ display:flex; flex-direction:column; gap:8px; font-size:12px; }
+  .v-lock div{ background:#0a0a0a; border:1px solid #2e2e2e; border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; align-items:baseline; gap:10px; color:var(--gray); white-space:nowrap; overflow:hidden; }
+  .v-lock b{ font-weight:400; font-family:ui-monospace,Menlo,monospace; font-size:11.5px; color:var(--green); overflow:hidden; text-overflow:ellipsis; } .v-lock b.bad{ font-family:inherit; font-size:12px; color:#f2555a; }
 
   .pf-note{ margin-top: 40px; font-size:14px; color:var(--gray); text-align:center; max-width:620px; margin-left:auto; margin-right:auto; }
 
@@ -414,7 +417,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .pane h5 span{ font-size:12px; color:#a3a39d; font-weight:400; }
   .big{ display:flex; align-items:baseline; gap:12px; margin-bottom:14px; }
   .big b{ font-size:38px; font-weight:600; letter-spacing:-.035em; }
-  .big em{ font-style:normal; font-size:13px; color:var(--ok); }
+  .big em{ font-style:normal; font-size:13px; color:var(--mut); }
   .bars{ position:relative; height:200px; display:grid; grid-template-columns:repeat(7,1fr); gap:16px; align-items:end; padding-bottom:22px; }
   .bars .goal{ position:absolute; left:0; right:0; border-top:1.5px dashed #cfcfc8; }
   .bars .goal span{ position:absolute; right:0; top:-21px; font-size:11.5px; color:#8f8f89; background:#fff; padding:0 0 0 6px; }
@@ -428,11 +431,10 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .ringp svg{ width:74px; height:74px; transform:rotate(-90deg); }
   .ringp b{ display:block; font-size:26px; font-weight:600; letter-spacing:-.03em; }
   .ringp p{ color:var(--mut); font-size:12.5px; max-width:none; margin:2px 0 0; }
-  .agenda{ list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:4px; }
-  .agenda li{ display:grid; grid-template-columns:52px 1fr; align-items:center; gap:10px; font-size:12.5px; color:#2b2b28; }
+  .agenda{ list-style:none; display:flex; flex-direction:column; margin-top:4px; }
+  .agenda li{ display:grid; grid-template-columns:52px 1fr; align-items:center; gap:10px; font-size:12.5px; color:#2b2b28; padding:8px 0; border-top:1px solid var(--line); }
+  .agenda li:first-child{ border-top:0; }
   .agenda time{ font-size:12px; color:#9a9a94; }
-  .agenda li span{ padding:7px 10px; border-radius:9px; background:#f3f3ef; }
-  .agenda li.g span{ background:#ecf8ee; border-left-color:#5EEB5B; }
   .autos h5{ margin-bottom:12px; }
   .autos .grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
   .slot{ position:relative; height:78px; border-radius:12px; border:1.5px dashed #e1e1db; }
@@ -440,7 +442,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .slot .lb{ display:flex; align-items:center; gap:7px; font-size:12px; color:#7b7b76; } .slot .lb svg{ width:14px; height:14px; }
   .slot .val{ font-size:14px; font-weight:600; letter-spacing:-.01em; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .slot .meta{ display:flex; align-items:center; gap:6px; font-size:11.5px; color:#8f8f89; white-space:nowrap; overflow:hidden; }
-  .slot .meta i{ width:6px; height:6px; border-radius:50%; background:#3cc84a; flex:none; }
   .hero .stage-label{ position:absolute; z-index:2; left:50%; transform:translateX(-50%); width:min(760px,90vw); text-align:center; font-size:clamp(24px,3vw,36px); font-weight:700; letter-spacing:-.025em; line-height:1.2; opacity:0; margin:0; text-wrap:balance; }
   .hero .stage-label{ max-width:none; color:var(--white); font-family:var(--font); z-index:4; text-shadow:0 2px 14px rgba(0,0,0,.95), 0 0 34px rgba(0,0,0,.9), 0 0 70px rgba(0,0,0,.8); }
   #labelA{ top:50%; margin:0; } #labelB{ top:max(86px, 10svh); }
@@ -463,12 +464,10 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .sv{ position:absolute; inset:0; transform-origin:0 0; background:#f6f6f3; color:#161616; font-family:var(--font); font-size:13px; line-height:1.35; text-align:left; opacity:0; visibility:hidden; overflow:hidden; --ok:#1f9a47; --mut:#7b7b76; --line:#e7e6e1; }
   .sv h6{ font-size:12.5px; font-weight:500; color:var(--mut); margin:0 0 10px; }
   .sv code{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-  .sv-top{ height:56px; display:flex; align-items:center; justify-content:space-between; padding:0 26px; border-bottom:1px solid var(--line); background:#fbfbf9; }
+  .sv-top{ height:56px; display:flex; align-items:center; justify-content:space-between; padding:12px 26px; border-bottom:1px solid var(--line); background:#fbfbf9; }
   .sv-ttl{ display:flex; align-items:center; gap:10px; font-size:15px; font-weight:600; letter-spacing:-.01em; }
   .sv-ttl em{ font-style:normal; font-weight:400; color:#9a9a94; font-size:13px; margin-left:6px; }
-  .sv-ic{ width:28px; height:28px; border-radius:8px; background:#161616; color:#fff; display:grid; place-items:center; font-size:14px; }
-  .sv-pill{ display:flex; align-items:center; gap:7px; font-size:12.5px; color:#3a3a37; background:#fff; border-radius:20px; padding:6px 12px; box-shadow:0 0 0 1px var(--line); }
-  .sv-pill > i{ width:7px; height:7px; border-radius:50%; background:#3cc84a; box-shadow:0 0 0 3px rgba(60,200,74,.18); }
+  .sv-pill{ display:flex; align-items:center; gap:7px; font-size:12.5px; color:#8f8f89; }
 
   /* 1 · Automatización */
   .s1-body{ display:grid; grid-template-columns:380px 1fr; height:694px; }
@@ -485,23 +484,23 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .s1-msgs .m .dots i:nth-child(2){ animation-delay:.15s } .s1-msgs .m .dots i:nth-child(3){ animation-delay:.3s }
   .s1-msgs .m.typing .dots{ display:inline-flex; } .s1-msgs .m.typing .tx{ display:none; }
   @keyframes svDot{ 0%,80%,100%{ transform:translateY(0); opacity:.5 } 40%{ transform:translateY(-4px); opacity:1 } }
-  .s1-flow{ position:relative; background:#f6f6f3; background-image:radial-gradient(#dcdbd5 1px, transparent 1px); background-size:22px 22px; }
+  .s1-flow{ position:relative; background:#f6f6f3; }
   .s1-lines{ position:absolute; inset:0; width:100%; height:100%; }
   .s1-lines path{ fill:none; stroke-width:2.5; stroke-linecap:round; }
   .s1-lines .bg path{ stroke:#dddcd5; stroke-dasharray:4 6; }
   .s1-lines .fg path{ stroke:#161616; }
   .s1-lines .pulse{ fill:#5EEB5B; stroke:#fff; stroke-width:3; }
   .nd{ position:absolute; width:250px; height:62px; border-radius:14px; background:#fff; display:flex; align-items:center; gap:12px; padding:0 14px; box-shadow:0 0 0 1px var(--line), 0 6px 18px -10px rgba(0,0,0,.15); transition:box-shadow .3s; }
-  .nd .ni{ width:34px; height:34px; border-radius:10px; background:#f1f1ed; display:grid; place-items:center; font-size:15px; color:#555; flex:none; }
+  .nd .ni{ width:20px; height:20px; display:grid; place-items:center; color:#8f8f89; flex:none; transition:color .3s ease; }
   .nd b{ display:block; font-size:14px; font-weight:600; } .nd small{ color:#8f8f89; font-size:12px; }
   .nd em{ margin-left:auto; width:22px; height:22px; border-radius:50%; box-shadow:inset 0 0 0 1.5px #dcdcd5; flex:none; }
   .nd.act{ box-shadow:0 0 0 2px #161616, 0 10px 24px -10px rgba(0,0,0,.25); }
-  .nd.done em{ background:#3cc84a; box-shadow:none; }
+  .nd.done em{ background:#161616; box-shadow:none; }
   .nd.done em::after{ content:''; display:block; width:9px; height:5px; border:solid #fff; border-width:0 0 2px 2px; transform:translate(6px,7px) rotate(-45deg); }
-  .nd.done .ni{ background:#161616; color:#fff; }
+  .nd.done .ni{ color:#161616; }
   .s1-stat{ position:absolute; left:50px; right:50px; top:500px; height:150px; background:#fff; border-radius:16px; box-shadow:0 0 0 1px var(--line); display:flex; align-items:center; justify-content:space-between; padding:0 28px; }
   .s1-stat span{ color:var(--mut); font-size:13px; } .s1-stat b{ display:block; font-size:40px; font-weight:600; letter-spacing:-.035em; margin:2px 0; }
-  .s1-stat small{ color:#8f8f89; font-size:12.5px; display:flex; align-items:center; gap:6px; } .s1-stat small i{ width:7px; height:7px; border-radius:50%; background:#3cc84a; }
+  .s1-stat small{ color:#8f8f89; font-size:12.5px; display:flex; align-items:center; gap:6px; }
   .s1-bars{ display:flex; align-items:flex-end; gap:10px; height:96px; }
   .s1-bars i{ width:26px; height:calc(var(--h) * 96px); border-radius:7px; background:#ecece7; transform-origin:50% 100%; transform:scaleY(var(--g,0)); }
   .s1-bars i:last-child{ background:#161616; }
@@ -527,19 +526,19 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .sv2 .stamp{ position:absolute; right:18px; bottom:12px; border:2.5px solid #1f9a47; color:#1f9a47; border-radius:12px; padding:6px 12px; text-align:center; transform:rotate(-9deg) scale(1.6); opacity:0; background:rgba(255,255,255,.85); }
   .sv2 .stamp b{ display:block; font-size:16px; letter-spacing:.08em; text-transform:uppercase; } .sv2 .stamp span{ font-size:11px; display:block; } .sv2 .stamp code{ font-size:10px; }
   .s2-right{ padding:26px 28px; }
-  .pipe{ display:flex; flex-direction:column; gap:6px; margin-bottom:26px; }
-  .st{ display:flex; align-items:center; gap:14px; padding:11px 14px; border-radius:12px; background:#fff; box-shadow:0 0 0 1px var(--line); opacity:.55; }
+  .pipe{ display:flex; flex-direction:column; margin-bottom:26px; }
+  .st{ display:flex; align-items:center; gap:14px; padding:12px 2px; border-top:1px solid var(--line); opacity:.55; } .st:first-child{ border-top:0; }
   .st b{ display:block; font-size:14px; font-weight:600; } .st small{ color:#8f8f89; font-size:12px; }
   .st .si{ width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 2px #dcdcd5; flex:none; position:relative; }
   .st.act{ opacity:1; } .st.act .si{ box-shadow:inset 0 0 0 2px #e6e6e0; }
   .st.act .si::before{ content:''; position:absolute; inset:0; border-radius:50%; border:2px solid transparent; border-top-color:#161616; animation:svSpin .8s linear infinite; }
-  .st.done{ opacity:1; } .st.done .si{ background:#3cc84a; box-shadow:none; }
+  .st.done{ opacity:1; } .st.done .si{ background:#161616; box-shadow:none; }
   .st.done .si::after{ content:''; position:absolute; left:8px; top:8px; width:10px; height:6px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg); }
   @keyframes svSpin{ to{ transform:rotate(360deg) } }
   .dtes div{ display:grid; grid-template-columns:1fr 80px 100px; align-items:center; padding:10px 0; border-top:1px solid var(--line); font-size:13.5px; }
   .dtes code{ font-size:12.5px; color:#3a3a37; } .dtes span{ text-align:right; color:#3a3a37; }
-  .dtes em{ font-style:normal; justify-self:end; font-size:12px; border-radius:20px; padding:3px 10px; background:#f1f1ed; color:#6d6d68; }
-  .dtes em.ok{ background:#ecf8ee; color:#1f7a3a; }
+  .dtes em{ font-style:normal; justify-self:end; font-size:12.5px; color:#8f8f89; }
+  .dtes em.ok{ color:#1f7a3a; }
 
   /* 3 · Sistemas: tienda + panel */
   .s3-body{ display:grid; grid-template-columns:560px 1fr; height:694px; }
@@ -564,17 +563,17 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .cursor{ position:absolute; left:0; top:0; width:30px; height:30px; filter:drop-shadow(0 3px 4px rgba(0,0,0,.3)); }
   .cursor path{ fill:#161616; stroke:#fff; stroke-width:1.5; stroke-linejoin:round; }
   .panel{ padding:22px 26px; }
-  .pk{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:22px; }
-  .pk div{ background:#fff; border-radius:14px; box-shadow:0 0 0 1px var(--line); padding:12px 14px; }
+  .pk{ display:grid; grid-template-columns:repeat(3,1fr); margin-bottom:22px; background:#fff; border-radius:14px; box-shadow:0 0 0 1px var(--line); }
+  .pk div{ padding:12px 16px; border-left:1px solid var(--line); } .pk div:first-child{ border-left:0; }
   .pk span{ color:var(--mut); font-size:12.5px; } .pk b{ display:block; font-size:24px; font-weight:600; letter-spacing:-.03em; margin-top:4px; }
   .orders{ background:#fff; border-radius:14px; box-shadow:0 0 0 1px var(--line); padding:4px 14px; margin-bottom:22px; height:210px; overflow:hidden; position:relative; }
-  .or{ display:grid; grid-template-columns:62px 1fr 76px 66px 66px; align-items:center; height:50px; border-top:1px solid var(--line); font-size:13px; }
-  .or:first-child{ border-top:0; } .or code{ font-size:12px; color:#6d6d68; } .or em{ font-style:normal; color:#8f8f89; font-size:12px; } .or b{ font-weight:600; text-align:right; }
-  .or i{ font-style:normal; justify-self:end; font-size:11.5px; border-radius:20px; padding:2px 9px; background:#ecf8ee; color:#1f7a3a; }
+  .or{ display:grid; grid-template-columns:62px 1fr 76px 66px 66px; align-items:center; height:50px; padding-block:10px; border-top:1px solid var(--line); font-size:13px; }
+  .or:first-child{ border-top:0; } .or code{ font-family:var(--font); font-size:12.5px; color:#8f8f89; } .or em{ font-style:normal; color:#8f8f89; font-size:12px; } .or b{ font-weight:600; text-align:right; }
+  .or i{ font-style:normal; justify-self:end; font-size:12px; color:#8f8f89; }
   .orders .wrapo{ will-change:transform; }
-  .or.new{ background:linear-gradient(90deg, rgba(94,235,91,.14), transparent 70%); margin:0 -14px; padding:0 14px; }
+  .or.new{ background:#f3f9f2; margin:0 -14px; padding-inline:14px; }
   .inv{ background:#fff; border-radius:14px; box-shadow:0 0 0 1px var(--line); padding:6px 14px; }
-  .iv{ display:grid; grid-template-columns:150px 1fr 40px; gap:12px; align-items:center; height:44px; font-size:13px; border-top:1px solid var(--line); position:relative; }
+  .iv{ display:grid; grid-template-columns:150px 1fr 40px; gap:12px; align-items:center; height:44px; padding-block:8px; font-size:13px; border-top:1px solid var(--line); position:relative; }
   .iv:first-child{ border-top:0; } .iv b{ text-align:right; font-weight:600; }
   .iv .bar{ height:8px; border-radius:4px; background:#efefeb; overflow:hidden; } .iv .bar i{ display:block; height:100%; width:calc(var(--w) * 100%); background:#161616; border-radius:4px; transition:width .2s; }
   .iv.low .bar i{ background:#e0a43a; }
@@ -595,43 +594,41 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   @keyframes svBlink{ 50%{ opacity:0 } }
   .amsg{ max-width:780px; opacity:0; }
   .amsg .aw{ display:flex; align-items:center; gap:9px; font-weight:600; font-size:15.5px; margin-bottom:12px; }
-  .amsg .aw b{ width:30px; height:30px; border-radius:8px; background:#161616; color:#5EEB5B; display:grid; place-items:center; font-size:13px; }
   .amsg .think{ display:flex; gap:6px; height:18px; align-items:center; }
   .amsg .think i{ width:8px; height:8px; border-radius:50%; background:#b9b9b2; animation:svDot 1s infinite ease-in-out; }
   .amsg .think i:nth-child(2){ animation-delay:.15s } .amsg .think i:nth-child(3){ animation-delay:.3s }
   .amsg .at{ font-size:22px; line-height:1.55; letter-spacing:-.01em; color:#2b2b28; margin:0; max-width:none; }
   .amsg .at .w{ opacity:0; transition:opacity .25s; } .amsg .at .w.v{ opacity:1; }
   .amsg .acts{ display:flex; gap:8px; margin-top:18px; opacity:0; transform:translateY(6px); }
-  .amsg .acts span{ font-size:14px; border-radius:20px; padding:8px 14px; background:#fff; box-shadow:0 0 0 1px var(--line); color:#3a3a37; }
-  .saved{ align-self:flex-start; font-size:14px; color:#1f7a3a; background:#ecf8ee; border-radius:20px; padding:6px 12px; opacity:0; transform:scale(.9); }
+  .amsg .acts span{ font-size:14px; border-radius:9px; padding:8px 14px; background:#fff; box-shadow:0 0 0 1px var(--line); color:#3a3a37; }
+  .saved{ align-self:flex-start; font-size:14px; color:#7b7b76; opacity:0; transform:scale(.9); transform-origin:0 50%; } .saved b{ color:#161616; font-weight:600; }
   .cbox{ position:absolute; left:56px; right:56px; bottom:28px; height:56px; border-radius:16px; background:#fff; box-shadow:0 0 0 1px var(--line), 0 8px 20px -12px rgba(0,0,0,.15); display:flex; align-items:center; justify-content:space-between; padding:0 10px 0 18px; color:#a3a39d; font-size:14px; }
   .cbox i{ width:36px; height:36px; border-radius:10px; background:#161616; color:#fff; display:grid; place-items:center; font-style:normal; }
 
   /* 5 · Protección de datos */
   .s5-body{ padding:22px 26px; height:694px; display:flex; flex-direction:column; gap:18px; }
   .lock{ width:16px; height:16px; } .lock rect{ fill:#161616; } .lock .sh{ fill:none; stroke:#161616; stroke-width:2.2; transform:translateY(-3px); }
-  .lockp.on{ background:#ecf8ee; color:#1f7a3a; box-shadow:0 0 0 1px #cdeed4; } .lockp.on .lock rect{ fill:#1f9a47; } .lockp.on .lock .sh{ stroke:#1f9a47; }
+  .lockp.on{ color:#1f7a3a; } .lockp.on .lock rect{ fill:#1f9a47; } .lockp.on .lock .sh{ stroke:#1f9a47; }
   .tbl{ background:#fff; border-radius:14px; box-shadow:0 0 0 1px var(--line); padding:4px 18px; }
-  .tr{ display:grid; grid-template-columns:1.1fr .9fr .9fr 1.4fr 110px; align-items:center; height:50px; border-top:1px solid var(--line); font-size:13.5px; gap:12px; }
+  .tr{ display:grid; grid-template-columns:1.1fr .9fr .9fr 1.4fr 110px; align-items:center; height:50px; padding-block:10px; border-top:1px solid var(--line); font-size:13.5px; gap:12px; }
   .tr.th{ border-top:0; color:#8f8f89; font-size:12.5px; height:42px; }
   .tr code{ font-size:12.5px; color:#2b2b28; white-space:nowrap; overflow:hidden; }
   .tr code.x{ color:#1f9a47; } .tr code.m{ color:#6d6d68; }
-  .tr code.m::before{ content:''; display:inline-block; width:8px; height:8px; margin-right:6px; border-radius:2px; background:#3cc84a; vertical-align:0; }
-  .tr .pz{ font-style:normal; justify-self:start; font-size:11.5px; border-radius:20px; padding:3px 10px; background:#ecf8ee; color:#1f7a3a; opacity:0; }
+  .tr .pz{ font-style:normal; justify-self:start; font-size:12.5px; color:#1f7a3a; opacity:0; }
   .s5-row{ display:grid; grid-template-columns:1.1fr 1fr; gap:18px; flex:1; }
   .roles,.srv{ background:#fff; border-radius:14px; box-shadow:0 0 0 1px var(--line); padding:16px 18px; }
   .rg{ display:grid; grid-template-columns:130px repeat(3,1fr); align-items:center; row-gap:14px; font-size:13px; }
   .rg b{ font-weight:500; color:#8f8f89; font-size:12.5px; justify-self:center; }
   .tg{ justify-self:center; width:40px; height:24px; border-radius:12px; background:#e4e4de; position:relative; transition:background .25s; }
   .tg::after{ content:''; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.2); transition:transform .25s; }
-  .tg.on{ background:#3cc84a; } .tg.on::after{ transform:translateX(16px); }
+  .tg.on{ background:#161616; } .tg.on::after{ transform:translateX(16px); }
   .ck{ display:flex; align-items:center; gap:10px; font-size:13.5px; padding:7px 0; color:#a3a39d; }
   .ck i{ width:20px; height:20px; border-radius:50%; box-shadow:inset 0 0 0 1.5px #dcdcd5; position:relative; flex:none; }
-  .ck.on{ color:#161616; } .ck.on i{ background:#3cc84a; box-shadow:none; }
+  .ck.on{ color:#161616; } .ck.on i{ background:#161616; box-shadow:none; }
   .ck.on i::after{ content:''; position:absolute; left:6px; top:6px; width:8px; height:5px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg); }
   .law{ margin-top:10px; font-size:12.5px; border-radius:10px; padding:9px 12px; background:#161616; color:#fff; opacity:0; transform:translateY(6px); }
-  .sv-ic svg{ width:15px; height:15px; } .nd .ni svg{ width:17px; height:17px; }
-  .shop-h .cart svg{ width:21px; height:21px; display:block; } .amsg .aw b svg{ width:14px; height:14px; } .cbox i svg{ width:16px; height:16px; }
+  .nd .ni svg{ width:17px; height:17px; }
+  .shop-h .cart svg{ width:21px; height:21px; display:block; } .cbox i svg{ width:16px; height:16px; }
 
   /* ===== Teléfono de la portada (solo celular, js/telefono.js) ===== */
   .tel{ display:none; }
@@ -661,11 +658,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .t-ab > div{ min-width:0; }
   .t-ab > div > b{ display:block; font-size:14.5px; font-weight:600; letter-spacing:-.01em; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .t-ab small{ display:block; font-size:11.5px; color:#8a8a84; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .t-ab .ic{ width:30px; height:30px; border-radius:9px; background:#161616; color:#fff; display:grid; place-items:center; flex:none; } .t-ab .ic svg{ width:16px; height:16px; }
-  .t-ab .ic.dk svg{ color:#5EEB5B; }
   .t-ab .t-pill{ margin-left:auto; }
-  .t-pill{ display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#3a3a37; background:#fff; border-radius:20px; padding:4px 9px; box-shadow:0 0 0 1px var(--line); white-space:nowrap; flex:none; }
-  .t-pill > i{ width:6px; height:6px; border-radius:50%; background:#3cc84a; }
+  .t-pill{ display:inline-flex; align-items:center; gap:5px; font-size:11px; color:#8a8a84; white-space:nowrap; flex:none; }
   .t-card{ background:#fff; border-radius:16px; box-shadow:0 0 0 1px var(--line), 0 6px 18px -12px rgba(0,0,0,.18); }
   .t-sh{ display:flex; align-items:center; justify-content:space-between; margin:16px 2px 8px; } .t-sh b{ font-size:13px; font-weight:600; }
   /* 0 · inicio */
@@ -673,7 +667,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .t0-h small{ display:block; font-size:11.5px; color:#8a8a84; } .t0-h b{ display:block; font-size:21px; font-weight:650; letter-spacing:-.025em; line-height:1.15; margin-top:3px; } .t0-h span{ display:block; font-size:13px; color:#6d6d68; }
   .t0-h i{ font-style:normal; width:34px; height:34px; border-radius:50%; background:#161616; color:#fff; font-size:11.5px; font-weight:600; display:grid; place-items:center; flex:none; }
   .t0-k{ padding:14px 14px 10px; display:flex; justify-content:space-between; align-items:flex-end; gap:8px; }
-  .t0-k span{ font-size:11.5px; color:#8a8a84; } .t0-k b{ display:block; font-size:26px; font-weight:650; letter-spacing:-.035em; margin:3px 0 2px; } .t0-k em{ font-style:normal; font-size:11px; color:#1f9a47; }
+  .t0-k span{ font-size:11.5px; color:#8a8a84; } .t0-k b{ display:block; font-size:26px; font-weight:650; letter-spacing:-.035em; margin:3px 0 2px; } .t0-k em{ font-style:normal; font-size:11px; color:#8a8a84; }
   .t0-b{ display:flex; gap:5px; align-items:flex-end; height:66px; flex:none; }
   .t0-b i{ display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; height:100%; width:12px; }
   .t0-b s{ display:block; width:100%; height:calc(var(--h) * 48px); border-radius:4px; background:#e6e6e0; transform-origin:50% 100%; transform:scaleY(0); }
@@ -686,7 +680,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .tslot .val{ font-size:12.5px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#161616; }
   .tslot .meta{ display:none; }
   /* 1 · automatización */
-  .t-ab.wa{ background:#f0ede7; border-color:#e4ded4; } .t-ab .bk{ display:grid; color:#1f7a3a; } .t-ab .bk svg{ width:16px; height:16px; }
+  .t-ab.wa{ background:#f0ede7; border-color:#e4ded4; } .t-ab .bk{ display:grid; color:#161616; flex:none; } .t-ab.wa .bk{ color:#1f7a3a; } .t-ab .bk svg{ width:16px; height:16px; }
   .t-ab .av{ width:32px; height:32px; border-radius:50%; background:#d9d3c7; color:#5a554b; font-size:11px; font-weight:600; display:grid; place-items:center; flex:none; }
   .t-p1 .t-c{ padding:0 0 40px; }
   .t1-chat{ background:#efeae2; padding:14px 12px 18px; display:flex; flex-direction:column; gap:8px; min-height:236px; }
@@ -698,14 +692,14 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .t1-chat .m.typing .dots{ display:inline-flex; } .t1-chat .m.typing .tx{ display:none; }
   .t1-fl{ padding:2px 14px 0; }
   .t1-nd{ display:flex; align-items:center; gap:10px; background:#fff; border-radius:14px; padding:9px 12px; box-shadow:0 0 0 1px var(--line); transition:box-shadow .3s; }
-  .t1-nd .ni{ width:30px; height:30px; border-radius:9px; background:#f1f1ed; color:#555; display:grid; place-items:center; flex:none; } .t1-nd .ni svg{ width:15px; height:15px; }
+  .t1-nd .ni{ width:18px; height:18px; color:#8f8f89; display:grid; place-items:center; flex:none; transition:color .3s ease; } .t1-nd .ni svg{ width:15px; height:15px; }
   .t1-nd b{ display:block; font-size:13px; font-weight:600; } .t1-nd small{ display:block; font-size:11px; color:#8f8f89; }
   .t1-nd em{ margin-left:auto; width:20px; height:20px; border-radius:50%; box-shadow:inset 0 0 0 1.5px #dcdcd5; flex:none; position:relative; }
-  .t1-nd.act{ box-shadow:0 0 0 2px #161616; } .t1-nd.done .ni{ background:#161616; color:#fff; }
-  .t1-nd.done em{ background:#3cc84a; box-shadow:none; } .t1-nd.done em::after{ content:''; position:absolute; left:6px; top:6px; width:8px; height:4.5px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg); }
-  .t1-cn{ display:block; height:14px; margin-left:27px; width:2px; background:#dddcd5; position:relative; } .t1-cn i{ position:absolute; inset:0; background:#161616; transform-origin:50% 0; transform:scaleY(0); }
+  .t1-nd.act{ box-shadow:0 0 0 2px #161616; } .t1-nd.done .ni{ color:#161616; }
+  .t1-nd.done em{ background:#161616; box-shadow:none; } .t1-nd.done em::after{ content:''; position:absolute; left:6px; top:6px; width:8px; height:4.5px; border:solid #fff; border-width:0 0 2px 2px; transform:rotate(-45deg); }
+  .t1-cn{ display:block; height:14px; margin-left:20px; width:2px; background:#dddcd5; position:relative; } .t1-cn i{ position:absolute; inset:0; background:#161616; transform-origin:50% 0; transform:scaleY(0); }
   .t1-st{ margin-top:14px; padding:14px; } .t1-st span{ font-size:11.5px; color:#8a8a84; } .t1-st b{ display:block; font-size:28px; font-weight:650; letter-spacing:-.035em; margin:2px 0; }
-  .t1-st small{ font-size:11.5px; color:#8f8f89; display:flex; align-items:center; gap:6px; } .t1-st small i{ width:6px; height:6px; border-radius:50%; background:#3cc84a; }
+  .t1-st small{ font-size:11.5px; color:#8f8f89; display:flex; align-items:center; gap:6px; }
   /* 2 · facturación */
   .t2-pr{ position:absolute; left:0; right:0; bottom:-1px; height:2px; } .t2-pr i{ display:block; height:100%; background:#161616; transform-origin:0 50%; transform:scaleX(.08); }
   .t-ab .t2-state.ok{ color:#1f9a47; }
@@ -736,13 +730,13 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .t3-ck .t3-pay{ border:0; border-radius:10px; padding:9px 16px; background:#5EEB5B; color:#0a0a0a; font:600 12.5px var(--font); }
   .t3-toast{ position:absolute; z-index:4; left:50%; top:110px; transform:translate(-50%,-10px); background:#161616; color:#fff; border-radius:20px; padding:7px 13px; font-size:12px; opacity:0; white-space:nowrap; }
   .t3-tap{ position:absolute; z-index:5; left:-15px; top:-15px; width:30px; height:30px; border-radius:50%; background:rgba(22,22,22,.16); box-shadow:0 0 0 2px rgba(22,22,22,.5); opacity:0; pointer-events:none; transition:scale .12s; }
-  .t3-k{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding-top:10px; } .t3-k div{ background:#fff; border-radius:12px; box-shadow:0 0 0 1px var(--line); padding:9px 10px; }
+  .t3-k{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:10px; background:#fff; border-radius:12px; box-shadow:0 0 0 1px var(--line); } .t3-k div{ padding:9px 10px; border-left:1px solid var(--line); } .t3-k div:first-child{ border-left:0; }
   .t3-k span{ display:block; font-size:10.5px; color:#8a8a84; white-space:nowrap; } .t3-k b{ display:block; font-size:15px; font-weight:650; letter-spacing:-.02em; margin-top:2px; font-variant-numeric:tabular-nums; }
   .t3-or{ overflow:hidden; }
   .or2{ display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; border-top:1px solid #efeee9; } .or2:first-child{ border-top:0; }
   .or2 b{ display:block; font-size:12.5px; font-weight:600; } .or2 small{ display:block; font-size:10.5px; color:#8f8f89; } .or2 > div:last-child{ text-align:right; }
-  .or2 i{ display:inline-block; font-style:normal; font-size:10px; border-radius:20px; padding:1px 7px; background:#ecf8ee; color:#1f7a3a; margin-top:2px; } .or2 i.o{ background:#eef1f8; color:#3a5a9a; }
-  .or2.new{ background:linear-gradient(90deg, rgba(94,235,91,.16), transparent 75%); opacity:0; }
+  .or2 i{ display:block; font-style:normal; font-size:10.5px; color:#8f8f89; margin-top:2px; }
+  .or2.new{ background:#f3f9f2; opacity:0; }
   .t3-inv{ padding:4px 12px; } .iv2{ display:grid; grid-template-columns:1fr 64px 22px; gap:8px; align-items:center; height:38px; font-size:12px; border-top:1px solid #efeee9; } .iv2:first-child{ border-top:0; } .iv2 b{ text-align:right; font-weight:600; }
   .iv2 .bar{ height:6px; border-radius:3px; background:#efefeb; overflow:hidden; } .iv2 .bar i{ display:block; height:100%; width:calc(var(--w) * 100%); background:#161616; border-radius:3px; } .iv2.low .bar i{ background:#e0a43a; }
   .t3-rs{ display:flex; align-items:center; gap:6px; margin:4px 0 10px; font-size:11.5px; background:#161616; color:#fff; border-radius:10px; padding:7px 10px; opacity:0; } .t3-rs svg{ width:14px; height:14px; flex:none; }
@@ -751,19 +745,18 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .t4-u{ align-self:flex-end; max-width:86%; background:#161616; color:#fff; border-radius:18px 18px 4px 18px; padding:10px 13px; font-size:13px; line-height:1.42; min-height:38px; }
   .t4-u .caret{ display:inline-block; width:2px; height:15px; background:#5EEB5B; vertical-align:-3px; margin-left:2px; animation:svBlink 1s steps(1) infinite; }
   .t4-a{ opacity:0; } .t4-a .aw{ display:flex; align-items:center; gap:7px; font-size:12px; font-weight:600; margin-bottom:6px; }
-  .t4-a .aw b{ width:22px; height:22px; border-radius:7px; background:#161616; color:#5EEB5B; display:grid; place-items:center; } .t4-a .aw b svg{ width:12px; height:12px; }
   .t4-a .think{ display:flex; gap:4px; height:14px; align-items:center; } .t4-a .think i{ width:6px; height:6px; border-radius:50%; background:#b9b9b2; animation:svDot 1s infinite ease-in-out; }
   .t4-a .think i:nth-child(2){ animation-delay:.15s } .t4-a .think i:nth-child(3){ animation-delay:.3s }
   .t4-a .at{ font-size:13.5px; line-height:1.5; margin:0; color:#2b2b28; } .t4-a .at .w{ opacity:0; transition:opacity .25s; } .t4-a .at .w.v{ opacity:1; }
-  .t4-a .acts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; opacity:0; } .t4-a .acts span{ font-size:11px; border-radius:20px; padding:5px 10px; background:#fff; box-shadow:0 0 0 1px #e1e1db; color:#3a3a37; }
-  .tel .t4-a .saved{ display:inline-block; margin-top:10px; font-size:11.5px; padding:5px 10px; }
+  .t4-a .acts{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; opacity:0; } .t4-a .acts span{ font-size:11px; border-radius:8px; padding:5px 10px; background:#fff; box-shadow:0 0 0 1px #e1e1db; color:#3a3a37; }
+  .tel .t4-a .saved{ display:inline-block; margin-top:10px; font-size:11.5px; }
   /* 5 · datos */
   .t5-lp{ gap:5px; } .t5-lp .lk{ width:12px; height:12px; } .t5-lp .lk rect{ fill:#8a8a84; } .t5-lp .lk .sh{ fill:none; stroke:#8a8a84; stroke-width:2.4; transition:transform .3s; }
-  .t5-lp.on{ background:#e9f7ec; color:#1f7a3a; box-shadow:0 0 0 1px #bfe6c7; } .t5-lp.on .lk rect{ fill:#1f9a47; } .t5-lp.on .lk .sh{ stroke:#1f9a47; }
+  .t5-lp.on{ color:#1f7a3a; } .t5-lp.on .lk rect{ fill:#1f9a47; } .t5-lp.on .lk .sh{ stroke:#1f9a47; }
   .t-p5 .t-c{ padding-top:14px; }
   .t5-l{ padding:2px 12px; } .t5-r{ padding:9px 0; border-top:1px solid #efeee9; } .t5-r:first-child{ border-top:0; }
   .t5-r > div:first-child{ display:flex; justify-content:space-between; align-items:center; } .t5-r b{ font-size:13px; font-weight:600; }
-  .t5-r .pz{ font-style:normal; font-size:10px; color:#1f7a3a; background:#e9f7ec; border-radius:20px; padding:2px 8px; opacity:0; }
+  .t5-r .pz{ font-style:normal; font-size:10.5px; color:#1f7a3a; opacity:0; }
   .t5-r > div:last-child{ display:grid; grid-template-columns:auto 1fr auto 1fr; gap:4px 6px; align-items:center; margin-top:4px; font-size:10.5px; color:#9a9a94; }
   .t5-r code{ font:500 11px ui-monospace,Menlo,monospace; color:#2b2b28; white-space:nowrap; } .t5-r code.x{ color:#1f9a47; } .t5-r code.m{ color:#6d6d68; }
   .t5-g{ display:grid; grid-template-columns:1fr repeat(3,46px); gap:10px 6px; align-items:center; padding:12px; } .t5-g small{ font-size:10px; color:#8a8a84; text-align:center; } .t5-g > span{ font-size:12px; }
@@ -994,10 +987,10 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
           <span class="lk on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5L8 3l5.5 4.5V13h-4v-3h-3v3h-4z"/></svg>Inicio</span><span class="lk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Ventas</span><span class="lk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><path d="M2 13c.4-2.2 2-3.4 4-3.4s3.6 1.2 4 3.4"/><path d="M10.5 4a2 2 0 010 4M12 9.8c1.1.5 1.8 1.6 2 3.2"/></svg>Clientes</span><span class="lk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Facturas</span><span class="lk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5L8 3l5.5 2.5v5L8 13l-5.5-2.5z"/><path d="M2.5 5.5L8 8l5.5-2.5M8 8v5"/></svg>Inventario</span><span class="lk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Agenda</span>
           <span class="grp">Automatización</span>
           <span class="lk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>WhatsApp</span><span class="lk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L3.5 9H8l-1 5 5.5-7H8z"/></svg>Flujos</span><span class="lk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2M3.8 3.8l1.4 1.4M10.8 10.8l1.4 1.4M3.8 12.2l1.4-1.4M10.8 5.2l1.4-1.4"/></svg>Ajustes</span>
-          <div class="me"><b>TN</b><div>Tu negocio<small>Plan a la medida</small></div></div>
+          <div class="me"><b>TN</b><div>Tu negocio<small>Administración</small></div></div>
         </aside>
         <div class="main">
-          <div class="ttl"><div><small>Lunes, 7 de diciembre</small><h4>Buenos días. Hoy vas por buen camino.</h4></div><div class="tools"><div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg>Buscar</div><span class="ava">TN</span></div></div>
+          <div class="ttl"><div><small>Lunes, 7 de diciembre</small><h4>Resumen de hoy</h4></div><div class="tools"><div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4"/><path d="M10 10l3 3"/></svg>Buscar</div><span class="ava">TN</span></div></div>
           <div class="row">
             <div class="pane"><h5>Ventas de la semana<span>todos los canales</span></h5>
               <div class="big"><b>$14,820</b><em>12% más que la semana pasada</em></div>
@@ -1008,17 +1001,17 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
                 <div class="ringp"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="#ecece7" stroke-width="8"/><circle id="ring" cx="37" cy="37" r="31" fill="none" stroke="#5EEB5B" stroke-width="8" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8"/></svg><div><b>126</b><p>de 129 mensajes de hoy, sin que nadie del equipo tuviera que escribir.</p></div></div>
               </div>
               <div class="pane"><h5>Agenda de hoy<span>6 citas</span></h5>
-                <ul class="agenda"><li class="g"><time>9:00</time><span>Consulta agendada por WhatsApp</span></li><li><time>10:30</time><span>Entrega del pedido #1043</span></li><li class="g"><time>2:00</time><span>Reunión con proveedor, ya recordada</span></li></ul>
+                <ul class="agenda"><li><time>9:00</time><span>Consulta agendada por WhatsApp</span></li><li><time>10:30</time><span>Entrega del pedido #1043</span></li><li><time>2:00</time><span>Reunión con proveedor, ya recordada</span></li></ul>
               </div>
             </div>
           </div>
-          <div class="pane autos"><h5>Lo que se hizo solo hoy<span>8 automatizaciones activas</span></h5><div class="grid"><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>WhatsApp</span><span class="val">Cita a las 10:30</span><span class="meta"><i></i>respondido en 4 s</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Facturación</span><span class="val">DTE 01-000231</span><span class="meta"><i></i>sellado por Hacienda</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5L8 3l5.5 2.5v5L8 13l-5.5-2.5z"/><path d="M2.5 5.5L8 8l5.5-2.5M8 8v5"/></svg>Inventario</span><span class="val">128 unidades</span><span class="meta"><i></i>hace 1 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h2l1.5 7h6.5l1.5-5H5"/><circle cx="6.5" cy="12.8" r=".8"/><circle cx="11" cy="12.8" r=".8"/></svg>Compras</span><span class="val">Pedido #482 enviado</span><span class="meta"><i></i>stock mínimo</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5l-11 4.5 4.5 2 2 4.5z"/><path d="M7 9l6.5-6.5"/></svg>Cotizaciones</span><span class="val">$1,240.00</span><span class="meta"><i></i>enviada en 3 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Agenda</span><span class="val">6 citas hoy</span><span class="meta"><i></i>avisos enviados</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7"/></svg>Accesos</span><span class="val">3 roles activos</span><span class="meta"><i></i>cifrado AES-256</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Reportes</span><span class="val">Resumen del día</span><span class="meta"><i></i>listo a las 7:00</span></div></div></div></div>
+          <div class="pane autos"><h5>Lo que se hizo solo hoy<span>8 automatizaciones activas</span></h5><div class="grid"><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg>WhatsApp</span><span class="val">Cita a las 10:30</span><span class="meta">respondido en 4 s</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg>Facturación</span><span class="val">DTE 01-000231</span><span class="meta">sellado por Hacienda</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5L8 3l5.5 2.5v5L8 13l-5.5-2.5z"/><path d="M2.5 5.5L8 8l5.5-2.5M8 8v5"/></svg>Inventario</span><span class="val">128 unidades</span><span class="meta">hace 1 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h2l1.5 7h6.5l1.5-5H5"/><circle cx="6.5" cy="12.8" r=".8"/><circle cx="11" cy="12.8" r=".8"/></svg>Compras</span><span class="val">Pedido #482 enviado</span><span class="meta">stock mínimo</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5l-11 4.5 4.5 2 2 4.5z"/><path d="M7 9l6.5-6.5"/></svg>Cotizaciones</span><span class="val">$1,240.00</span><span class="meta">enviada en 3 min</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>Agenda</span><span class="val">6 citas hoy</span><span class="meta">avisos enviados</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5.5a2.5 2.5 0 015 0V7"/></svg>Accesos</span><span class="val">3 roles activos</span><span class="meta">cifrado AES-256</span></div></div><div class="slot"><div class="in"><span class="lb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg>Reportes</span><span class="val">Resumen del día</span><span class="meta">listo a las 7:00</span></div></div></div></div>
         </div>
       </div>
       <div class="svs" aria-hidden="true">
         <!-- 1 · Automatización -->
         <div class="sv sv1">
-          <div class="sv-top"><div class="sv-ttl"><span class="sv-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L3.5 9H8l-1 5 5.5-7H8z"/></svg></span>Automatizaciones<em>Citas por WhatsApp</em></div><div class="sv-pill"><i></i>Activo</div></div>
+          <div class="sv-top"><div class="sv-ttl">Automatizaciones<em>Citas por WhatsApp</em></div><div class="sv-pill">Activo desde marzo</div></div>
           <div class="s1-body">
             <div class="s1-chat">
               <div class="s1-ch"><b>CN</b><div>Cliente nuevo<small>en línea</small></div></div>
@@ -1037,12 +1030,12 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
               </svg>
               <div class="nd" style="left:50px;top:48px"><span class="ni"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5h10v6.5H7l-3 2.5V11H3z"/></svg></span><div><b>Mensaje recibido</b><small>WhatsApp</small></div><em></em></div>
               <div class="nd" style="left:430px;top:48px"><span class="ni"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg></span><div><b>Revisar agenda</b><small>Calendario del negocio</small></div><em></em></div>
-              <div class="nd" style="left:430px;top:196px"><span class="ni"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.4l2.8 2.8 6.2-6.4"/></svg></span><div><b>Agendar cita</b><small>Mañana, 10:00</small></div><em></em></div>
+              <div class="nd" style="left:430px;top:196px"><span class="ni"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3M8 8.3v3.4M6.3 10h3.4"/></svg></span><div><b>Agendar cita</b><small>Mañana, 10:00</small></div><em></em></div>
               <div class="nd" style="left:50px;top:196px"><span class="ni"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5l-11 4.5 4.5 2 2 4.5z"/><path d="M7 9l6.5-6.5"/></svg></span><div><b>Confirmar al cliente</b><small>Mensaje automático</small></div><em></em></div>
               <div class="nd" style="left:50px;top:344px"><span class="ni"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.2l2 1.3"/></svg></span><div><b>Recordatorio</b><small>24 horas antes</small></div><em></em></div>
               <div class="nd" style="left:430px;top:344px"><span class="ni"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13V8M6.3 13V4.5M9.7 13V9.5M13 13V6"/></svg></span><div><b>Actualizar reporte</b><small>Ventas y citas del día</small></div><em></em></div>
               <div class="s1-stat">
-                <div><span>Horas ahorradas esta semana</span><b class="s1-h">12.5 h</b><small><i></i><span class="s1-t">248</span> tareas hechas solas</small></div>
+                <div><span>Horas ahorradas esta semana</span><b class="s1-h">12.5 h</b><small><span class="s1-t">248</span> tareas hechas solas</small></div>
                 <div class="s1-bars"><i style="--h:.42"></i><i style="--h:.58"></i><i style="--h:.5"></i><i style="--h:.74"></i><i style="--h:.66"></i><i style="--h:.88"></i><i style="--h:1"></i></div>
               </div>
             </div>
@@ -1051,7 +1044,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
         <!-- 2 · Facturación electrónica -->
         <div class="sv sv2">
-          <div class="sv-top"><div class="sv-ttl"><span class="sv-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5h5l2 2v9h-7z"/><path d="M6.5 7h3M6.5 9.5h3"/></svg></span>Facturación electrónica<em>Factura ante Hacienda</em></div><div class="sv-pill"><i></i>Conectado</div></div>
+          <div class="sv-top"><div class="sv-ttl">Facturación electrónica<em>Factura ante Hacienda</em></div><div class="sv-pill">Conectado a Hacienda</div></div>
           <div class="s2-body">
             <div class="s2-left">
               <div class="doc">
@@ -1094,7 +1087,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
         <!-- 3 · Sistemas: tienda + panel -->
         <div class="sv sv3">
-          <div class="sv-top"><div class="sv-ttl"><span class="sv-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h10l-.8 8H3.8z"/><path d="M5.8 5.5V5a2.2 2.2 0 014.4 0v.5"/></svg></span>Tienda y ventas<em>Todo en un solo sistema</em></div><div class="sv-pill"><i></i>En línea</div></div>
+          <div class="sv-top"><div class="sv-ttl">Tienda y ventas<em>Tienda en línea y panel</em></div><div class="sv-pill">Tienda abierta</div></div>
           <div class="s3-body">
             <div class="shop">
               <div class="shop-h"><b>Tu tienda</b><div class="snav"><span>Inicio</span><span>Productos</span><span>Contacto</span></div><span class="cart"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h2l1.5 7h6.5l1.5-5H5"/><circle cx="6.5" cy="12.8" r=".8"/><circle cx="11" cy="12.8" r=".8"/></svg><em class="badge">0</em></span></div>
@@ -1129,7 +1122,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
         <!-- 4 · IA para tu equipo -->
         <div class="sv sv4">
-          <div class="sv-top"><div class="sv-ttl"><span class="sv-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5l1.3 3.6 3.7 1.4-3.7 1.4L8 12.5 6.7 8.9 3 7.5l3.7-1.4z"/></svg></span>Asistente del equipo<em>Sesión 3 de 4</em></div><div class="sv-pill"><i></i>Uso seguro</div></div>
+          <div class="sv-top"><div class="sv-ttl">Asistente del equipo<em>Sesión 3 de 4</em></div><div class="sv-pill">Taller de IA</div></div>
           <div class="s4-body">
             <aside class="lib">
               <h6>Biblioteca de prompts</h6>
@@ -1140,7 +1133,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
             <div class="conv">
               <div class="umsg"><span class="ut"></span><i class="caret"></i></div>
               <div class="amsg">
-                <div class="aw"><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5l1.3 3.6 3.7 1.4-3.7 1.4L8 12.5 6.7 8.9 3 7.5l3.7-1.4z"/></svg></b>Asistente</div>
+                <div class="aw">Asistente</div>
                 <div class="think"><i></i><i></i><i></i></div>
                 <p class="at" data-text="¡Hola, Ana! Gracias por tu interés. Para pedidos de 50 unidades podemos ofrecerte un 8&nbsp;% de descuento y el envío sin costo. Si confirmas hoy, lo despachamos el jueves. ¿Te preparo la cotización?"></p>
                 <div class="acts"><span>Copiar</span><span>Ajustar el tono</span><span>Enviar por WhatsApp</span></div>
@@ -1153,7 +1146,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
         <!-- 5 · Protección de datos -->
         <div class="sv sv5">
-          <div class="sv-top"><div class="sv-ttl"><span class="sv-ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l5 2v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4z"/></svg></span>Seguridad de datos<em>Base de clientes</em></div><div class="sv-pill lockp"><svg class="lock" viewBox="0 0 24 24"><path class="sh" d="M8 11V8a4 4 0 018 0v3"/><rect x="5" y="11" width="14" height="10" rx="2.5"/></svg><span class="s5-lk">Sin cifrar</span></div></div>
+          <div class="sv-top"><div class="sv-ttl">Seguridad de datos<em>Base de clientes</em></div><div class="sv-pill lockp"><svg class="lock" viewBox="0 0 24 24"><path class="sh" d="M8 11V8a4 4 0 018 0v3"/><rect x="5" y="11" width="14" height="10" rx="2.5"/></svg><span class="s5-lk">Sin cifrar</span></div></div>
           <div class="s5-body">
             <div class="tbl">
               <div class="tr th"><span>Cliente</span><span>Teléfono</span><span>DUI</span><span>Correo</span><span>Estado</span></div>
@@ -1276,24 +1269,24 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     </div>
     <div class="shelf" id="shelf">
       <a class="tile" href="casos.html#atencion">
-        <div class="txt"><h3>Atención por WhatsApp que nunca duerme</h3><p>Respuestas y citas automáticas para clínicas y consultorios.</p></div>
-        <div class="vis"><div class="v-phone"><i></i><i class="o"></i><i></i><i class="o"></i><i></i></div></div>
+        <div class="txt"><h3>Ningún mensaje de WhatsApp sin respuesta</h3><p>Respuestas y citas automáticas para clínicas y consultorios.</p></div>
+        <div class="vis"><div class="v-phone"><p>¿Tienen espacio mañana?</p><p class="o">Sí, a las 10:00. ¿Te la agendo?</p><p>Sí, por favor</p><p class="o">Listo, quedó agendada.</p></div></div>
       </a>
       <a class="tile" href="casos.html#facturacion">
         <div class="txt"><h3>Del talonario a la factura electrónica</h3><p>Facturar desde la caja, conectado al inventario.</p></div>
-        <div class="vis"><div class="v-doc"><i style="width:55%"></i><i></i><i style="width:80%"></i><i></i><i style="width:65%"></i><span class="stamp"><svg class="ico" style="width:12px;height:12px" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sellada por Hacienda</span></div></div>
+        <div class="vis"><div class="v-doc"><b>Factura</b><small>DTE-01-M001P001-000231</small><div class="ln"><span>4 × Cemento gris</span><span>$39.00</span></div><div class="ln"><span>10 × Varilla 3/8"</span><span>$46.00</span></div><div class="ln t"><span>Total</span><span>$85.00</span></div><span class="stamp">Sellada por Hacienda</span></div></div>
       </a>
       <a class="tile" href="casos.html#tienda">
-        <div class="txt"><h3>Tienda en línea con ventas en tiempo real</h3><p>Vende las 24 horas y mira cada venta en un solo panel.</p></div>
-        <div class="vis"><div class="v-shop"><div class="s"><i></i><i></i></div><div class="s"><i></i><i></i></div><div class="k"><b style="height:35%"></b><b style="height:55%"></b><b style="height:45%"></b><b style="height:80%"></b><b class="g" style="height:100%"></b></div></div></div>
+        <div class="txt"><h3>Tienda en línea y todas tus ventas en un panel</h3><p>Vende aunque el local esté cerrado y mira cada venta al momento.</p></div>
+        <div class="vis"><div class="v-shop"><div class="k"><span>Ventas de hoy</span><b>$742.00</b></div><div class="o"><span>#1046, WhatsApp</span><b>$47.00</b></div><div class="o"><span>#1045, tienda en línea</span><b>$55.00</b></div><div class="o"><span>#1044, local</span><b>$18.00</b></div></div></div>
       </a>
       <a class="tile" href="casos.html#ia">
         <div class="txt"><h3>Tu equipo trabajando con IA</h3><p>Instrucciones listas para las tareas que más se repiten.</p></div>
-        <div class="vis"><div class="v-chat"><div>Resume esta normativa en 5 puntos…</div><div class="ai">1. A quién afecta<br>2. Desde cuándo<br>3. …</div></div></div>
+        <div class="vis"><div class="v-chat"><div class="u">Redacta una respuesta amable para una clienta que pide descuento por 50 unidades.</div><div class="ai">¡Hola, Ana! Para pedidos de 50 unidades podemos ofrecerte un 8&nbsp;% de descuento y el envío sin costo. ¿Te preparo la cotización?</div></div></div>
       </a>
       <a class="tile" href="casos.html#datos">
         <div class="txt"><h3>La información de tu negocio, protegida</h3><p>Cifrado, servidores seguros y accesos por rol.</p></div>
-        <div class="vis"><div class="v-lock"><div>dui <b>q8Zr2+kP0aX…</b></div><div>tarjeta <b>Hn4/vT9eLw…</b></div><div>ventas → planilla <b class="bad">denegado</b></div></div></div>
+        <div class="vis"><div class="v-lock"><div><span>DUI</span><b>q8Zr2+kP0aX…</b></div><div><span>Tarjeta</span><b>Hn4/vT9eLw…</b></div><div><span>Ventas pide la planilla</span><b class="bad">Denegado</b></div></div></div>
       </a>
       <span class="shelf-end"></span>
     </div>
