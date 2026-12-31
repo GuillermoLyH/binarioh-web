@@ -1430,7 +1430,34 @@ Promise.all([f.load('700 1em "Archivo Titulos"'),f.load('400 1em "Schibsted Grot
       if(window.Lap3D && window.Lap3D.setSide) window.Lap3D.setSide({cx:L.cx, cy:L.cy, w:L.w, el:L.el, tf:L.tf, scr:L.scr});
       // ancla del menú "Servicios": cae justo cuando se ve el primer servicio
       if(anchor){ const tot=stage.offsetHeight-innerHeight, top=tot*(F+(1-F)*sInv(0.66)/SN); anchor.style.top=top+'px'; anchor.style.height=(stage.offsetHeight-top+innerHeight*0.4)+'px'; }
+      placeSnaps();
     }
+    // Paradas en cada servicio: aunque se baje muy rápido (rueda, trackpad o dedo), el scroll se detiene en cada servicio
+    // y no deja pasar al siguiente hasta que este se haya visto un momento (STOP_MS). Subir es libre, y los enlaces
+    // del menú o la barra de servicios saltan directo. Si se llega desde abajo (desde Casos), no hay paradas.
+    const STOP_V=[0.95,1.95,2.95,3.95,4.95], STOP_MS=1500;
+    let stopY=[], cleared=0, arrivedAt=0, bypassUntil=0, heldAt=0; // heldAt: último empujón frenado (la inercia del trackpad sigue mandando eventos)
+    function placeSnaps(){ const st=stage.getBoundingClientRect().top+scrollY, tot=stage.offsetHeight-innerHeight; stopY=STOP_V.map(v=>Math.round(st+tot*(F+(1-F)*sInv(v)/SN))); }
+    window.svcBypass=(ms=1800)=>{ bypassUntil=performance.now()+ms; };
+    document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(a) window.svcBypass(2500); },true);
+    const barrier=()=>{ // hasta dónde se puede bajar ahora mismo (Infinity = libre)
+      if(reduced || !stopY.length || performance.now()<bypassUntil) return Infinity;
+      if(cleared<stopY.length && arrivedAt && performance.now()-arrivedAt>=STOP_MS && performance.now()-heldAt>=220){ /* ya se vio y el gesto anterior terminó */ cleared++; arrivedAt=0; }
+      return cleared<stopY.length ? stopY[cleared] : Infinity;
+    };
+    let lastY=scrollY;
+    function snapCheck(){
+      if(!stopY.length) return;
+      const y=scrollY, up=y<lastY; lastY=y;
+      if(performance.now()<bypassUntil){ cleared=stopY.filter(v=>v<=y+4).length; arrivedAt=0; return; }
+      if(y<stopY[0]-innerHeight*1.2){ cleared=0; arrivedAt=0; return; } // volvió arriba: la próxima vez se vuelven a ver
+      if(cleared>=stopY.length) return;
+      const lim=stopY[cleared];
+      if(up){ if(y>lim+4){ cleared=stopY.filter(v=>v<y-4).length; arrivedAt=0; } else if(y<lim-innerHeight*0.6) arrivedAt=0; return; } // subiendo: libre
+      if(y>=lim-4){ if(!arrivedAt) arrivedAt=performance.now(); if(y>lim+1 && barrier()===lim){ heldAt=performance.now(); scrollTo({top:lim,behavior:'instant'}); } }
+    }
+    // la rueda se frena justo en la parada (sin rebote visible)
+    addEventListener('wheel',e=>{ if(e.deltaY<=0||e.ctrlKey) return; const lim=barrier(); if(lim!==Infinity && scrollY+e.deltaY>lim-4){ e.preventDefault(); heldAt=performance.now(); if(scrollY<lim) scrollTo({top:lim,behavior:'instant'}); if(!arrivedAt) arrivedAt=performance.now(); } },{passive:false});
     function measure(){
       sizes();
       mobile=innerWidth<=760; CW=mobile?150:230; CH=mobile?84:118;
@@ -1447,7 +1474,7 @@ Promise.all([f.load('700 1em "Archivo Titulos"'),f.load('400 1em "Schibsted Grot
     let stTop=0, stH=1, heroW=1, heroH=1, lapW=1, lapH=1;
     function sizes(){ const r=stage.getBoundingClientRect(); sy=scrollY; ih=innerHeight; stTop=r.top+sy; stH=r.height; heroW=hero.clientWidth; heroH=hero.clientHeight; lapW=lap.clientWidth; lapH=lap.clientHeight; }
     // el scroll se lee en su evento (no dentro del cuadro, donde obligaría a recalcular el diseño)
-    let sy=scrollY, ih=innerHeight; addEventListener('scroll',()=>{sy=scrollY},{passive:true}); addEventListener('resize',()=>{ih=innerHeight});
+    let sy=scrollY, ih=innerHeight; addEventListener('scroll',()=>{sy=scrollY; if(!reduced) snapCheck();},{passive:true}); addEventListener('resize',()=>{ih=innerHeight});
     function progress(){const top=stTop-sy, r={top,bottom:top+stH};return {p:clamp(-top/Math.max(1,stH-ih)),r}}
     function render(x,time){
       const p=hold(clamp(x/F)), s0=clamp((x-F)/(1-F))*SN, s=(TELS&&s0<1)?TS+(1-TS)*s0:s0, sd=smooth(range(s,0,0.5));
@@ -1505,7 +1532,7 @@ Promise.all([f.load('700 1em "Archivo Titulos"'),f.load('400 1em "Schibsted Grot
     if(capsEl) capsEl.addEventListener('focusin',e=>{
       const i=capList.indexOf(e.target.closest('.cap')); if(i<0) return;
       const tot=stage.offsetHeight-innerHeight, y=stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*sInv(0.95+i)/SN);
-      if(Math.abs(scrollY-y)>innerHeight*0.3) scrollTo({top:y,behavior:'auto'});
+      if(Math.abs(scrollY-y)>innerHeight*0.3){ window.svcBypass&&window.svcBypass(); scrollTo({top:y,behavior:'auto'}); }
     });
     // en pantallas táctiles tocar o deslizar el dedo por la barra de servicios lleva a ese servicio
     const prog=capsEl&&capsEl.querySelector('.svc-prog');
@@ -1516,7 +1543,7 @@ Promise.all([f.load('700 1em "Archivo Titulos"'),f.load('400 1em "Schibsted Grot
       const at=e=>{const r=prog.getBoundingClientRect(); return Math.max(0,Math.min(r.width,e.clientX-r.left));};
       const go=(x,smooth)=>{ const w=prog.clientWidth, v=Math.max(0.55,Math.min(4.95,0.5+x/w*5)); const i=Math.min(4,Math.floor(v-0.5));
         if(i!==last){ last=i; if(drag&&navigator.vibrate) navigator.vibrate(6); }
-        scrollTo({top:yFor(smooth?0.95+i:v),behavior:smooth?'smooth':'auto'}); };
+        window.svcBypass&&window.svcBypass(); scrollTo({top:yFor(smooth?0.95+i:v),behavior:smooth?'smooth':'auto'}); };
       let x0=0, moved=false;
       prog.addEventListener('pointerdown',e=>{ drag=true; moved=false; x0=e.clientX; last=-1; prog.setPointerCapture(e.pointerId); prog.classList.add('lg-drag'); });
       prog.addEventListener('pointermove',e=>{ if(!drag) return; if(Math.abs(e.clientX-x0)>6) moved=true; if(moved) go(at(e),false); });
