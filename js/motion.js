@@ -86,27 +86,7 @@
   window.Motion = { roll, swap, num };
 })();
 
-// ---- Vidrio líquido ----
-(function () {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  // botones que se inflan bajo el cursor: crecen un poco, se inclinan hacia él y un brillo lo sigue
-  if (!reduced) {
-    document.querySelectorAll('.btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"]').forEach(b => {
-      b.addEventListener('pointermove', e => {
-        if (!fine.matches || e.pointerType !== 'mouse') return;
-        const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-        b.style.setProperty('--mx', x.toFixed(0) + 'px'); b.style.setProperty('--my', y.toFixed(0) + 'px');
-        b.style.translate = `${((x / r.width - 0.5) * 4).toFixed(1)}px ${((y / r.height - 0.5) * 3).toFixed(1)}px`;
-        b.classList.add('swell');
-      });
-      b.addEventListener('pointerleave', () => { b.classList.remove('swell'); b.style.translate = ''; });
-    });
-  }
-})();
-
-// Vidrio con el dedo (solo pantallas táctiles): al tocar, el botón o la tarjeta se infla
-// como vidrio con un brillo justo donde está el dedo, y al soltar vuelve con resorte.
+// Pantallas táctiles: al tocar, el botón o la tarjeta se hunde un poco y al soltar vuelve con resorte.
 (function () {
   const touch = matchMedia('(hover: none) and (pointer: coarse)');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -117,12 +97,9 @@
     if (e.pointerType !== 'touch' || !touch.matches) return;
     const el = e.target.closest(SEL); if (!el) return;
     off();
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
-    el.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
     el.classList.add('lg-press'); cur = el;
   }, { passive: true });
-  // al soltar se queda un instante inflado para que se vea, luego se asienta
+  // al soltar se queda un instante hundido para que se vea, luego regresa
   const up = () => { const el = cur; if (!el) return; cur = null; setTimeout(() => el.classList.remove('lg-press'), 90); };
   document.addEventListener('pointerup', up, { passive: true });
   document.addEventListener('pointercancel', off, { passive: true }); // el dedo empezó a hacer scroll

@@ -196,8 +196,20 @@
   }
   const phoneMQ = matchMedia('(max-width:760px)');
 
+  // Ritmo natural: el scroll elige el servicio, pero su demo corre a su propio paso (como en las páginas de producto
+  // que fijan la sección y reproducen cada paso al llegar). Así un scroll rápido no la acelera y, si la persona se
+  // detiene, la demo sigue hasta el final y se queda ahí. Al salir del servicio se reinicia para verse otra vez al volver.
+  const DUR = 6.5;                 // segundos que dura cada demo
+  const PL = [null, null, null, null, null];
+  function play(i, active, t) {
+    if (!active) { PL[i] = null; return 0; }
+    if (PL[i] == null) PL[i] = t;
+    return (t - PL[i]) / 1000 / DUR; // 0 → 1 a lo largo de la demo
+  }
+  const busy = t => PL.some(v => v != null && (t - v) / 1000 < DUR + 0.4);
+
   window.Svc = {
-    slide, GAP,
+    slide, GAP, play, busy,
     capH: 0, capVis: 0,
     // en celular (con el teléfono) el texto va abajo: mide cuánto ocupa cada servicio con y sin su descripción
     layout(tel) {
@@ -229,7 +241,7 @@
           const kout = i === 4 ? 0 : smooth(range(u, 0.88, 1.08));
           const on = kin > 0.001 && kout < 0.999;
           css(sv, 'visibility', on ? 'visible' : 'hidden'); css(sv, 'opacity', on ? '1' : '0');
-          const q = range(u, 0.06, 0.8);
+          const q = clamp(play(i, on && u > -0.04 && u < 0.96, t));
           let tf = `translateX(${(((1 - kin) - kout) * GAP).toFixed(2)}%)`;
           if (phoneMQ.matches) { const [cx, cy, z] = camAt(i, q); tf += ` translate(600px,375px) scale(${z.toFixed(3)}) translate(${(-cx).toFixed(1)}px,${(-cy).toFixed(1)}px)`; }
           css(sv, 'transform', tf);

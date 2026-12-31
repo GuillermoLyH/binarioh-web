@@ -381,9 +381,11 @@
         const kin = i === 0 ? k0 : smooth(range(u, -0.12, 0.08)), kout = i === 4 ? 0 : smooth(range(u, 0.88, 1.08));
         const on = kin > 0.001 && kout < 0.999;
         css(pg, 'visibility', on ? 'visible' : 'hidden');
+        // la app corre a su propio paso desde que entra (ver Svc.play); empieza un poco antes de 0 mientras se lee el texto
+        const ph = window.Svc ? window.Svc.play(i, on && u > -0.04 && u < 0.96, t) : 0;
         if (!on) continue;
         css(pg, 'transform', `translate3d(${(((1 - kin) - kout) * GAP).toFixed(2)}%,0,0)`);
-        const q = Math.min(1, (u - 0.34) / 0.54); // negativo mientras se lee el texto: las apps ya empiezan a moverse
+        const q = window.Svc ? Math.min(1, -0.3 + ph * 1.3) : Math.min(1, (u - 0.34) / 0.54); // negativo al inicio mientras se lee el texto
         const tc = pg.$tc || (pg.$tc = pg.querySelector('.t-c')), ct = oT(tc); // dónde empieza el contenido (debajo de la barra de la app)
         const vis = Math.max(120, vb - ct);
         const y2 = R[i](q, t, vis, vb);

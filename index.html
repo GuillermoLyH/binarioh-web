@@ -2,6 +2,10 @@
 <html lang="es" class="no-js">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" href="fonts/archivo-titulos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-nav.svg" as="image">
+<style>html{background:#000}html.fw body{opacity:0}</style>
 <script>/* rendimiento: en equipos muy limitados (o si el usuario pidió ahorrar datos) se usa el modo ligero desde el inicio */
 (function(){var d=document.documentElement,n=navigator,c=n.connection,ss;try{ss=sessionStorage}catch(e){}
 d.classList.replace('no-js','js');
@@ -188,15 +192,15 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
   /* Formulario de contacto (Netlify Forms): sin caja, campos con relleno sutil como en Linear o Vercel */
   .contact-form{
-    position:relative; z-index:1; margin-top: 40px; max-width: 560px; margin-left:auto; margin-right:auto;
+    position:relative; z-index:1; max-width: 560px;
     text-align:left; display:grid; grid-template-columns:1fr 1fr; gap:18px 14px;
   }
   .contact-form > *{ grid-column:1 / -1; }
   .contact-form > label.half{ grid-column:auto; }
   @media (max-width:560px){ .contact-form > label.half{ grid-column:1 / -1; } }
   .divider-text{
-    text-align:center; color:var(--gray); font-size:16px; font-weight:400;
-    margin: 30px 0 16px;
+    color:var(--gray); font-size:16px; font-weight:400;
+    margin: 0 0 20px;
   }
   .contact-form label{ font-size:13px; font-weight:500; color:#b4b4b4; display:flex; flex-direction:column; gap:8px; }
   .contact-form input, .contact-form textarea{
@@ -218,7 +222,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .form-msg{ display:none; text-align:center; font-size:14px; padding:12px; border-radius:10px; }
   .form-msg.success{ background:rgba(94,235,91,.1); color:var(--green); }
   .form-msg.error{ background:rgba(240,85,74,.1); color:#F0554A; }
-  .form-fallback{ text-align:center; font-size:12.5px; color:var(--gray); margin-top:18px; }
+  .form-fallback{ font-size:13.5px; color:var(--gray); margin-top:22px; }
   .form-fallback a{ color:var(--green); text-decoration:underline; }
 
 
@@ -271,9 +275,10 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .store-head h2{ font-size:clamp(32px,4.6vw,60px); line-height:1.02; max-width:21ch; }
   .store-head .sub{ color:var(--gray); font-size:17px; line-height:1.55; margin-top:12px; max-width:46ch; }
   .arrows{ display:flex; gap:10px; }
-  .arrow{ width:44px; height:44px; border-radius:50%; border:0; background:#1a1a1a; color:var(--white); cursor:pointer; display:grid; place-items:center; transition:background-color .2s ease, transform .15s var(--ease); }
-  .arrow .ico{ width:18px; height:18px; }
-  @media (hover:hover){ .arrow:hover{ background:#262626; } }
+  /* flechas sueltas, sin cuadrito ni círculo de fondo */
+  .arrow{ width:44px; height:44px; border:0; background:none; color:var(--gray); cursor:pointer; display:grid; place-items:center; transition:color .2s ease, transform .15s var(--ease); }
+  .arrow .ico{ width:22px; height:22px; }
+  @media (hover:hover){ .arrow:hover{ color:var(--white); } }
   .arrow:active{ transform:scale(.94); }
   @media (max-width:620px){ .arrows{ display:none; } }
   .shelf{ display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:20px; scrollbar-width:none; }
@@ -312,11 +317,13 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .pf-note{ margin-top: 40px; font-size:14px; color:var(--gray); text-align:center; max-width:620px; margin-left:auto; margin-right:auto; }
 
 
-  #contacto{ background: var(--near-black); border-top:1px solid var(--card-border); text-align:center; }
-  .contact-box{ max-width: 680px; margin: 0 auto; }
+  /* Contacto alineado a la izquierda como el resto: texto y WhatsApp a un lado, formulario al otro (en celular, uno debajo del otro) */
+  #contacto{ background: var(--near-black); border-top:1px solid var(--card-border); text-align:left; }
+  .contact-box{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,560px); gap:48px 80px; align-items:start; }
+  @media (max-width:900px){ .contact-box{ grid-template-columns:1fr; } }
   .contact-box h2{ font-size:clamp(36px,4.6vw,60px); line-height:1.02; }
-  .contact-box p{ color:var(--gray); margin:20px auto 0; font-size:18px; max-width:540px; }
-  .contact-actions{ display:flex; gap:16px; justify-content:center; margin-top:36px; flex-wrap:wrap; }
+  .contact-intro > p{ color:var(--gray); margin:20px 0 0; font-size:18px; max-width:460px; }
+  .contact-actions{ display:flex; gap:16px; justify-content:flex-start; margin-top:36px; flex-wrap:wrap; }
   
 
   footer{ padding: 50px 0; text-align:center; }
@@ -348,8 +355,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
-  .hero-stage{ position:relative; z-index:2; --hold:85; --intro:480; --svc:708; height:calc((var(--intro) + var(--hold) + var(--svc) + 100) * 1svh); } /* portada + servicios (en svh) */
-  @media (max-width:760px){ .hero-stage{ --hold:45; --intro:290; --svc:800; } } /* en celular el recorrido es más corto */
+  .hero-stage{ position:relative; z-index:2; --hold:85; --intro:480; --svc:830; height:calc((var(--intro) + var(--hold) + var(--svc) + 100) * 1svh); } /* portada + servicios (en svh) */
+  @media (max-width:760px){ .hero-stage{ --hold:45; --intro:290; --svc:880; } } /* en celular el recorrido es más corto */
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; overflow:visible; }
   .hero .cards{ overflow:hidden; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:flex-start; text-align:left; width:100%; max-width:1152px; padding:0 8px; will-change:opacity,transform; } /* al borde del logo */
@@ -834,14 +841,11 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   .js .hero .cards{ transition:opacity .5s ease; }
 
 
-  /* Vitrina de casos: se arrastra con el mouse y tiene un brillo que sigue al cursor */
+  /* Vitrina de casos: se arrastra con el mouse */
   .shelf.drag{ cursor:grabbing; scroll-snap-type:none; user-select:none; }
   .shelf.auto{ scroll-snap-type:none; } /* carrusel lento: se mueve suave, sin imanes */
   .shelf.drag .tile{ pointer-events:none; }
   @media (hover:hover) and (pointer:fine){ .shelf{ cursor:grab; } }
-  .tile::before{ content:''; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit; opacity:0; transition:opacity .3s ease;
-    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.07), transparent 60%); }
-  @media (hover:hover){ .tile:hover::before{ opacity:1; } }
   /* Celular: los casos van uno debajo de otro (sin carrusel horizontal) y cada uno entra al llegar a él */
   @media (max-width:760px){
     .arrows{ display:none; }
@@ -906,6 +910,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
   /* entradas con desenfoque al hacer scroll */
   /* botones: se hunden al tocar y regresan con resorte */
   .btn-primary, .btn-outline, .contact-form button[type="submit"], .arrow{ transition:background-color .2s ease, box-shadow .2s ease, transform .55s var(--spring); }
+  .arrow{ transition:color .2s ease, transform .55s var(--spring); }
   .btn-primary:active, .btn-outline:active, .contact-form button[type="submit"]:active, .arrow:active{ transform:scale(.96); transition-duration:.2s, .2s, .12s; }
   /* formulario: mensajes que entran suaves y campos que responden al enfocar */
   .form-msg{ animation:swIn .45s var(--ease) both; }
@@ -914,53 +919,36 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     .js .reveal{ filter:none; } .sw-in, .sw-out, .form-msg{ animation:none; }
   }
 
-  /* ===== Botones que se inflan bajo el cursor e interruptores ===== */
-  /* botones que se inflan bajo el cursor, con un brillo que lo sigue */
-  .btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"]{
-    --mx:50%; --my:50%; --hl:0;
-    background-image: radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,calc(var(--hl) * .55)), transparent 70%);
-    transition: background-color .2s ease, box-shadow .2s ease, transform .55s var(--spring), scale .6s var(--spring), translate .6s var(--spring), opacity .3s ease, --hl .3s ease;
-  }
-  .btn-outline{ background-image: radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,calc(var(--hl) * .14)), transparent 70%); }
-  .btn-primary.swell, .btn-outline.swell, nav .cta.swell, .contact-form button.swell{ scale:1.035; --hl:1; }
-  @property --hl{ syntax:'<number>'; inherits:true; initial-value:0; }
-  /* ===== Vidrio con el dedo (solo táctil) ===== */
+  /* ===== Táctil: al tocar, el botón o la tarjeta se hunde un poco y regresa (sin brillos ni vidrio) ===== */
   @media (hover:none) and (pointer:coarse){
-    .btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"], .menu-btn, .arrow{ transition:background-color .2s ease, box-shadow .35s ease, scale .55s var(--spring-pop), transform .55s var(--spring), opacity .3s ease, --hl .25s ease; }
+    .btn-primary, .btn-outline, nav .cta, .contact-form button[type="submit"], .menu-btn, .arrow{ transition:background-color .2s ease, scale .45s var(--spring), transform .55s var(--spring), opacity .3s ease; }
     .btn-primary:active, .btn-outline:active, .contact-form button[type="submit"]:active, .arrow:active, .menu-btn:active{ transform:none; }
-    .btn-primary.lg-press, .btn-outline.lg-press, nav .cta.lg-press, .contact-form button.lg-press, .menu-btn.lg-press, .arrow.lg-press{
-      scale:1.06; --hl:1; transition-duration:.2s, .2s, .22s, .2s, .2s, .15s;
-      box-shadow: 0 0 0 1px rgba(255,255,255,.32), inset 0 1px 0 rgba(255,255,255,.55), 0 10px 28px -8px rgba(0,0,0,.6), 0 0 22px -6px rgba(255,255,255,.28); }
-    .menu-btn.lg-press, .arrow.lg-press{ background-color:rgba(255,255,255,.1); }
+    .btn-primary.lg-press, .btn-outline.lg-press, nav .cta.lg-press, .contact-form button.lg-press, .menu-btn.lg-press, .arrow.lg-press{ scale:.97; transition-duration:.2s, .15s, .2s, .2s; }
+    .menu-btn.lg-press{ background-color:rgba(255,255,255,.1); }
     .js .shelf .tile, .tile{ transition:opacity .8s var(--ease), transform .9s var(--ease), border-color .2s ease, scale .6s var(--spring); transition-delay:calc(var(--ti,0) * 80ms), calc(var(--ti,0) * 80ms), 0s, 0s; }
     .js .shelf .tile.lg-press, .tile.lg-press{ scale:.985; border-color:rgba(255,255,255,.22); transition-duration:.8s, .9s, .2s, .25s; }
-    .tile.lg-press::before{ opacity:1; transition-duration:.15s; background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.12), transparent 65%); }
   }
-  /* barra de servicios táctil: lente de vidrio que viaja y se infla bajo el dedo */
+  /* barra de servicios táctil: tocar o deslizar el dedo lleva a ese servicio */
   .svc-prog.lg-tabs{ position:relative; pointer-events:auto; touch-action:pan-y; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; }
   .svc-prog.lg-tabs::after{ content:''; position:absolute; inset:-18px -6px; }
-  .lg-lens{ position:absolute; left:0; top:50%; width:calc(var(--lw,40px) + 10px); height:12px; margin:-6px 0 0 -5px; border-radius:99px; pointer-events:none; opacity:0;
-    transform:translateX(var(--lx,0px)); background:rgba(255,255,255,.07);
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.26), inset 0 1px 1px rgba(255,255,255,.45), 0 4px 14px rgba(0,0,0,.45);
-    -webkit-backdrop-filter:blur(1.5px) brightness(1.5); backdrop-filter:blur(1.5px) brightness(1.5);
-    transition:transform .6s var(--spring), scale .45s var(--spring-pop), opacity .3s ease; }
-  .lg-on .lg-lens{ opacity:1; }
-  .lg-drag .lg-lens{ opacity:1; scale:1.12 1.6; background:rgba(255,255,255,.16); transition:transform .09s linear, scale .35s var(--spring-pop), opacity .2s ease, background-color .2s ease; }
   /* el menú del celular nace del botón que lo abre y vuelve a él al cerrarse */
   @media (max-width:800px){
     nav .links{ clip-path:circle(22px at var(--mbx, calc(100% - 40px)) var(--mby, 36px)); transition:opacity .35s ease .1s, visibility 0s linear .6s, clip-path .55s cubic-bezier(.5,0,.75,0); }
     nav.open .links{ clip-path:circle(150% at var(--mbx, calc(100% - 40px)) var(--mby, 36px)); transition:opacity .2s ease, clip-path .8s var(--spring); }
   }
   /* ===== Modo ligero (equipos lentos): mismo diseño, sin los efectos que más cuestan al GPU ===== */
-  .lite .lg-lens{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
   .lite .reveal, .lite nav .links a, .lite .swp span, .lite .roll .rs{ filter:none !important; }
   /* interruptores: la perilla se vuelve vidrio mientras cruza y se asienta blanca */
   .tg::after{ animation:tgOff .6s var(--ease); }
   .tg.on::after{ animation:tgOn .6s var(--ease); }
   @keyframes tgOn{ 40%{ scale:1.5 1.3; background:rgba(255,255,255,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 2px 3px rgba(255,255,255,.8), 0 3px 8px rgba(0,0,0,.22); } }
   @keyframes tgOff{ 40%{ scale:1.5 1.3; background:rgba(255,255,255,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), inset 0 2px 3px rgba(255,255,255,.8), 0 3px 8px rgba(0,0,0,.22); } }
-  @media (prefers-reduced-motion: reduce){ .btn-primary.swell, .btn-outline.swell, nav .cta.swell, .contact-form button.swell{ scale:1; } .tg::after, .tg.on::after{ animation:none; } nav .links, nav.open .links{ clip-path:none !important; } }
+  @media (prefers-reduced-motion: reduce){ .tg::after, .tg.on::after{ animation:none; } nav .links, nav.open .links{ clip-path:none !important; } }
 </style>
+<script>/* primera visita (sin las fuentes guardadas): la página no se muestra hasta tener sus fuentes, para no enseñar antes una versión con letra genérica que luego salta a la final */
+(function(d,f){if(!f||!f.load||f.check('700 1em "Archivo Titulos"')&&f.check('400 1em "Schibsted Grotesk"'))return;d.classList.add('fw');var ok=function(){d.classList.remove('fw')};
+var dom=new Promise(function(r){document.readyState!=='loading'?r():document.addEventListener('DOMContentLoaded',r)}).then(function(){var i=document.querySelector('nav img');return i&&i.decode?i.decode().catch(function(){}):0});
+Promise.all([f.load('700 1em "Archivo Titulos"'),f.load('400 1em "Schibsted Grotesk"'),dom]).then(function(){requestAnimationFrame(ok)},ok);setTimeout(ok,2000)})(document.documentElement,document.fonts);</script>
 </head>
 <body>
 
@@ -1314,13 +1302,17 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 <section id="contacto">
   <div class="wrap contact-box">
     <!-- TEXTO: encabezado de la seccion Contacto -->
+    <div class="contact-intro">
     <h2 class="reveal">Hablemos de tu negocio</h2>
     <p class="reveal">Cuéntanos qué te quita tiempo hoy. Te respondemos con una cotización sin costo y, si quieres, agendamos una llamada para verlo juntos.</p>
     <div class="contact-actions reveal">
       <a class="btn-primary btn-lg btn-wa" href="https://wa.me/50376975621?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n%20sin%20costo%20para%20mi%20negocio." target="_blank" rel="noopener"><svg class="ico wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Escríbenos por WhatsApp</a>
     </div>
+    <div class="form-fallback reveal">¿Prefieres escribir directo? <a href="mailto:guillermolopez@binarioh.com?subject=Quiero%20una%20cotizaci%C3%B3n%20sin%20costo">guillermolopez@binarioh.com</a></div> <!-- TEXTO: correo de contacto (aparece 2 veces: aqui y en el boton del hero) -->
+    </div>
 
-    <div class="divider-text reveal">o escríbenos por correo</div>
+    <div class="contact-side">
+    <div class="divider-text reveal">O escríbenos por aquí</div>
     <form class="contact-form reveal" id="contactForm" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contacto" />
       <p style="display:none;"><label>No llenar: <input name="bot-field" /></label></p>
@@ -1331,7 +1323,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       <div class="form-msg success" id="formSuccess" role="status">¡Gracias! Recibimos tu mensaje y te contactaremos pronto.</div>
       <div class="form-msg error" id="formError" role="alert">Algo salió mal. Intenta de nuevo o escríbenos directo por WhatsApp.</div>
     </form>
-    <div class="form-fallback reveal">¿Prefieres escribir directo? <a href="mailto:guillermolopez@binarioh.com?subject=Quiero%20una%20cotizaci%C3%B3n%20sin%20costo">guillermolopez@binarioh.com</a></div> <!-- TEXTO: correo de contacto (aparece 2 veces: aqui y en el boton del hero) -->
+    </div>
   </div>
 </section>
 
@@ -1389,7 +1381,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     // 0.46–0.54 se enciende la pantalla · 0.56–0.67 frase "todo conectado" · 0.66–0.80 la cámara se acerca a la pantalla
     // 0.70–0.97 cada tarea vuela a su lugar en el panel, ya de cerca
     // Después (s de 0 a 5.9): la laptop se va a un lado, el panel cambia a cada servicio (s = 0.5 + i) y su texto aparece al lado
-    let lensSync=null, HOLD=0, TELS=false; const TS=0.28, sInv=v=>(TELS&&v<1)?(v-TS)/(1-TS):v; // celular: sin tramo muerto al entrar a servicios (el teléfono no se mueve de lugar)
+    let HOLD=0, TELS=false; const TS=0.28, sInv=v=>(TELS&&v<1)?(v-TS)/(1-TS):v; // celular: sin tramo muerto al entrar a servicios (el teléfono no se mueve de lugar)
     const LW=1.04, LH=0.62; // ancho ocupado por la laptop y alto de la pantalla, en fracción del ancho del cuerpo
     // pausa en la frase "todo conectado": el recorrido de la portada se alarga y esa frase se queda quieta un tramo para leerla
     const HQ=0.62, hold=p=>{ if(!HOLD) return p; const a=HQ*(1-HOLD); return p<a ? p/(1-HOLD) : p<a+HOLD ? HQ : (p-HOLD)/(1-HOLD); };
@@ -1438,7 +1430,34 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       if(window.Lap3D && window.Lap3D.setSide) window.Lap3D.setSide({cx:L.cx, cy:L.cy, w:L.w, el:L.el, tf:L.tf, scr:L.scr});
       // ancla del menú "Servicios": cae justo cuando se ve el primer servicio
       if(anchor){ const tot=stage.offsetHeight-innerHeight, top=tot*(F+(1-F)*sInv(0.66)/SN); anchor.style.top=top+'px'; anchor.style.height=(stage.offsetHeight-top+innerHeight*0.4)+'px'; }
+      placeSnaps();
     }
+    // Paradas en cada servicio: aunque se baje muy rápido (rueda, trackpad o dedo), el scroll se detiene en cada servicio
+    // y no deja pasar al siguiente hasta que este se haya visto un momento (STOP_MS). Subir es libre, y los enlaces
+    // del menú o la barra de servicios saltan directo. Si se llega desde abajo (desde Casos), no hay paradas.
+    const STOP_V=[0.95,1.95,2.95,3.95,4.95], STOP_MS=1500;
+    let stopY=[], cleared=0, arrivedAt=0, bypassUntil=0, heldAt=0; // heldAt: último empujón frenado (la inercia del trackpad sigue mandando eventos)
+    function placeSnaps(){ const st=stage.getBoundingClientRect().top+scrollY, tot=stage.offsetHeight-innerHeight; stopY=STOP_V.map(v=>Math.round(st+tot*(F+(1-F)*sInv(v)/SN))); }
+    window.svcBypass=(ms=1800)=>{ bypassUntil=performance.now()+ms; };
+    document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(a) window.svcBypass(2500); },true);
+    const barrier=()=>{ // hasta dónde se puede bajar ahora mismo (Infinity = libre)
+      if(reduced || !stopY.length || performance.now()<bypassUntil) return Infinity;
+      if(cleared<stopY.length && arrivedAt && performance.now()-arrivedAt>=STOP_MS && performance.now()-heldAt>=220){ /* ya se vio y el gesto anterior terminó */ cleared++; arrivedAt=0; }
+      return cleared<stopY.length ? stopY[cleared] : Infinity;
+    };
+    let lastY=scrollY;
+    function snapCheck(){
+      if(!stopY.length) return;
+      const y=scrollY, up=y<lastY; lastY=y;
+      if(performance.now()<bypassUntil){ cleared=stopY.filter(v=>v<=y+4).length; arrivedAt=0; return; }
+      if(y<stopY[0]-innerHeight*1.2){ cleared=0; arrivedAt=0; return; } // volvió arriba: la próxima vez se vuelven a ver
+      if(cleared>=stopY.length) return;
+      const lim=stopY[cleared];
+      if(up){ if(y>lim+4){ cleared=stopY.filter(v=>v<y-4).length; arrivedAt=0; } else if(y<lim-innerHeight*0.6) arrivedAt=0; return; } // subiendo: libre
+      if(y>=lim-4){ if(!arrivedAt) arrivedAt=performance.now(); if(y>lim+1 && barrier()===lim){ heldAt=performance.now(); scrollTo({top:lim,behavior:'instant'}); } }
+    }
+    // la rueda se frena justo en la parada (sin rebote visible)
+    addEventListener('wheel',e=>{ if(e.deltaY<=0||e.ctrlKey) return; const lim=barrier(); if(lim!==Infinity && scrollY+e.deltaY>lim-4){ e.preventDefault(); heldAt=performance.now(); if(scrollY<lim) scrollTo({top:lim,behavior:'instant'}); if(!arrivedAt) arrivedAt=performance.now(); } },{passive:false});
     function measure(){
       sizes();
       mobile=innerWidth<=760; CW=mobile?150:230; CH=mobile?84:118;
@@ -1455,7 +1474,7 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     let stTop=0, stH=1, heroW=1, heroH=1, lapW=1, lapH=1;
     function sizes(){ const r=stage.getBoundingClientRect(); sy=scrollY; ih=innerHeight; stTop=r.top+sy; stH=r.height; heroW=hero.clientWidth; heroH=hero.clientHeight; lapW=lap.clientWidth; lapH=lap.clientHeight; }
     // el scroll se lee en su evento (no dentro del cuadro, donde obligaría a recalcular el diseño)
-    let sy=scrollY, ih=innerHeight; addEventListener('scroll',()=>{sy=scrollY},{passive:true}); addEventListener('resize',()=>{ih=innerHeight});
+    let sy=scrollY, ih=innerHeight; addEventListener('scroll',()=>{sy=scrollY; if(!reduced) snapCheck();},{passive:true}); addEventListener('resize',()=>{ih=innerHeight});
     function progress(){const top=stTop-sy, r={top,bottom:top+stH};return {p:clamp(-top/Math.max(1,stH-ih)),r}}
     function render(x,time){
       const p=hold(clamp(x/F)), s0=clamp((x-F)/(1-F))*SN, s=(TELS&&s0<1)?TS+(1-TS)*s0:s0, sd=smooth(range(s,0,0.5));
@@ -1504,7 +1523,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       });
       if(navCta) navCta.classList.toggle('show',p>0.1);
       if(window.Svc) window.Svc.render(s,time);
-      if(lensSync) lensSync(s);
       if(tel) window.Tel.render(p,s,time,window.Svc?window.Svc.capH:0,window.Svc?window.Svc.capVis:0);
     }
     if(reduced){ hero.classList.add('hready'); if(navCta){ new IntersectionObserver(e=>e.forEach(x=>navCta.classList.toggle('show',!x.isIntersecting))).observe(hero);} return; }
@@ -1514,31 +1532,23 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
     if(capsEl) capsEl.addEventListener('focusin',e=>{
       const i=capList.indexOf(e.target.closest('.cap')); if(i<0) return;
       const tot=stage.offsetHeight-innerHeight, y=stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*sInv(0.95+i)/SN);
-      if(Math.abs(scrollY-y)>innerHeight*0.3) scrollTo({top:y,behavior:'auto'});
+      if(Math.abs(scrollY-y)>innerHeight*0.3){ window.svcBypass&&window.svcBypass(); scrollTo({top:y,behavior:'auto'}); }
     });
-    // en pantallas táctiles la barra de servicios es un control de vidrio: tocar o deslizar el dedo
-    // por ella lleva a ese servicio, y una lente de vidrio viaja sobre el servicio actual
+    // en pantallas táctiles tocar o deslizar el dedo por la barra de servicios lleva a ese servicio
     const prog=capsEl&&capsEl.querySelector('.svc-prog');
     if(prog&&matchMedia('(hover:none) and (pointer:coarse)').matches){
       prog.classList.add('lg-tabs');
-      const lens=document.createElement('span'); lens.className='lg-lens'; prog.appendChild(lens);
-      const segs=[...prog.querySelectorAll('i')];
-      let drag=false, last=-1, idx=-1;
+      let drag=false, last=-1;
       const yFor=v=>{const tot=stage.offsetHeight-innerHeight; return stage.getBoundingClientRect().top+scrollY+tot*(F+(1-F)*sInv(v)/SN);};
-      const place=(x,live)=>{ // x en px dentro de la barra
-        const w=prog.clientWidth, sw=w/5, lx=Math.max(0,Math.min(w-sw,x-sw/2));
-        lens.style.setProperty('--lx',lx.toFixed(1)+'px'); lens.style.setProperty('--lw',sw.toFixed(1)+'px');
-      };
-      lensSync=s=>{ const on=s>0.4; if(prog.classList.contains('lg-on')!==on) prog.classList.toggle('lg-on',on); if(drag) return; const i=Math.max(0,Math.min(4,Math.floor(s-0.5))); if(i===idx) return; idx=i; const sw=prog.clientWidth/5; place(sw*i+sw/2); };
       const at=e=>{const r=prog.getBoundingClientRect(); return Math.max(0,Math.min(r.width,e.clientX-r.left));};
       const go=(x,smooth)=>{ const w=prog.clientWidth, v=Math.max(0.55,Math.min(4.95,0.5+x/w*5)); const i=Math.min(4,Math.floor(v-0.5));
         if(i!==last){ last=i; if(drag&&navigator.vibrate) navigator.vibrate(6); }
-        scrollTo({top:yFor(smooth?0.95+i:v),behavior:smooth?'smooth':'auto'}); };
+        window.svcBypass&&window.svcBypass(); scrollTo({top:yFor(smooth?0.95+i:v),behavior:smooth?'smooth':'auto'}); };
       let x0=0, moved=false;
-      prog.addEventListener('pointerdown',e=>{ drag=true; moved=false; x0=e.clientX; last=-1; prog.setPointerCapture(e.pointerId); prog.classList.add('lg-drag'); place(at(e)); });
-      prog.addEventListener('pointermove',e=>{ if(!drag) return; if(Math.abs(e.clientX-x0)>6) moved=true; if(moved){ place(at(e)); go(at(e),false); } });
-      const end=e=>{ if(!drag) return; drag=false; prog.classList.remove('lg-drag'); const x=at(e); go(x,!moved); idx=-1; const sw=prog.clientWidth/5; place(sw*Math.min(4,Math.floor(x/sw))+sw/2); };
-      prog.addEventListener('pointerup',end); prog.addEventListener('pointercancel',()=>{drag=false;prog.classList.remove('lg-drag');idx=-1;});
+      prog.addEventListener('pointerdown',e=>{ drag=true; moved=false; x0=e.clientX; last=-1; prog.setPointerCapture(e.pointerId); prog.classList.add('lg-drag'); });
+      prog.addEventListener('pointermove',e=>{ if(!drag) return; if(Math.abs(e.clientX-x0)>6) moved=true; if(moved) go(at(e),false); });
+      const end=e=>{ if(!drag) return; drag=false; prog.classList.remove('lg-drag'); const x=at(e); go(x,!moved); };
+      prog.addEventListener('pointerup',end); prog.addEventListener('pointercancel',()=>{drag=false;prog.classList.remove('lg-drag');});
     }
     measure(); addEventListener('resize',()=>{measure();ps=-1});
     addEventListener('lap3d:ready',()=>{ lap.classList.add('ready'); measure(); ps=-1; });
@@ -1558,10 +1568,10 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
         // suavizado que no depende de los Hz de la pantalla (igual en 60 y 120 Hz)
         const dt=Math.min(64,lastT?time-lastT:16.7); lastT=time;
         const moving=ps<0||ps!==p;
-        ps = ps<0 ? p : ps+(p-ps)*(1-Math.pow(0.86,dt/16.7));
+        ps = ps<0 ? p : ps+(p-ps)*(1-Math.pow(0.93,dt/16.7)); // alcanza al scroll en ~0.25 s: se desliza en vez de saltar
         if(Math.abs(p-ps)<0.0002) ps=p;
         // quieta: solo flotan las tareas (unos px por segundo), así que basta con dibujar a ~30 cuadros (o ~20 en modo ligero)
-        if(moving || time-lastR>=(LITE()?48:31)){ lastR=time; render(ps,time); perf(dt,moving); if(!heroReady){ heroReady=true; hero.classList.add('hready'); } }
+        if(moving || (window.Svc&&window.Svc.busy(time)) || time-lastR>=(LITE()?48:31)){ lastR=time; render(ps,time); perf(dt,moving); if(!heroReady){ heroReady=true; hero.classList.add('hready'); } }
       } else {
         // fuera de pantalla: la portada se duerme y despierta al volver a hacer scroll (ahorra batería)
         if(navCta && r.bottom<=0) navCta.classList.add('show');
@@ -1642,7 +1652,6 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
       }
       [...shelfEl.querySelectorAll('.tile')].forEach((t, i) => {
         t.style.setProperty('--ti', i);
-        t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
       });
       new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ shelfEl.classList.add('in'); o.disconnect(); } }), { threshold: .25 }).observe(shelfEl);
       // en celular (lista vertical) cada tarjeta aparece cuando llega a la pantalla
