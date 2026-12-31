@@ -355,8 +355,8 @@ if((n.hardwareConcurrency&&n.hardwareConcurrency<=2)||(n.deviceMemory&&n.deviceM
 
 
   /* ===== Portada: "De caos a orden" (animación con scroll) ===== */
-  .hero-stage{ position:relative; z-index:2; --hold:85; --intro:480; --svc:708; height:calc((var(--intro) + var(--hold) + var(--svc) + 100) * 1svh); } /* portada + servicios (en svh) */
-  @media (max-width:760px){ .hero-stage{ --hold:45; --intro:290; --svc:800; } } /* en celular el recorrido es más corto */
+  .hero-stage{ position:relative; z-index:2; --hold:85; --intro:480; --svc:830; height:calc((var(--intro) + var(--hold) + var(--svc) + 100) * 1svh); } /* portada + servicios (en svh) */
+  @media (max-width:760px){ .hero-stage{ --hold:45; --intro:290; --svc:880; } } /* en celular el recorrido es más corto */
   .hero{ position:sticky; top:0; height:100svh; min-height:0 !important; padding:90px 24px 40px !important; overflow:visible; }
   .hero .cards{ overflow:hidden; }
   .hero-copy{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:flex-start; text-align:left; width:100%; max-width:1152px; padding:0 8px; will-change:opacity,transform; } /* al borde del logo */
@@ -1541,10 +1541,10 @@ Promise.all([f.load('700 1em "Archivo Titulos"'),f.load('400 1em "Schibsted Grot
         // suavizado que no depende de los Hz de la pantalla (igual en 60 y 120 Hz)
         const dt=Math.min(64,lastT?time-lastT:16.7); lastT=time;
         const moving=ps<0||ps!==p;
-        ps = ps<0 ? p : ps+(p-ps)*(1-Math.pow(0.86,dt/16.7));
+        ps = ps<0 ? p : ps+(p-ps)*(1-Math.pow(0.93,dt/16.7)); // alcanza al scroll en ~0.25 s: se desliza en vez de saltar
         if(Math.abs(p-ps)<0.0002) ps=p;
         // quieta: solo flotan las tareas (unos px por segundo), así que basta con dibujar a ~30 cuadros (o ~20 en modo ligero)
-        if(moving || time-lastR>=(LITE()?48:31)){ lastR=time; render(ps,time); perf(dt,moving); if(!heroReady){ heroReady=true; hero.classList.add('hready'); } }
+        if(moving || (window.Svc&&window.Svc.busy(time)) || time-lastR>=(LITE()?48:31)){ lastR=time; render(ps,time); perf(dt,moving); if(!heroReady){ heroReady=true; hero.classList.add('hready'); } }
       } else {
         // fuera de pantalla: la portada se duerme y despierta al volver a hacer scroll (ahorra batería)
         if(navCta && r.bottom<=0) navCta.classList.add('show');
