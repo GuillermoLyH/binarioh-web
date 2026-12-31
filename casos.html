@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<link rel="preload" href="fonts/archivo-titulos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-nav.svg" as="image">
+<style>html{background:#000}html.fw body{opacity:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Casos de Binarioh</title>
 <meta name="description" content="Casos ilustrativos de cómo Binarioh resuelve problemas comunes de un negocio: atención por WhatsApp, facturación electrónica, tienda en línea, IA y protección de datos.">
@@ -391,6 +395,10 @@ a,button,[role="button"],label{touch-action:manipulation}
 }
 
 </style>
+<script>/* primera visita (sin las fuentes guardadas): la página no se muestra hasta tener sus fuentes, para no enseñar antes una versión con letra genérica que luego salta a la final */
+(function(d,f){if(!f||!f.load||f.check('700 1em "Archivo Titulos"')&&f.check('400 1em "Schibsted Grotesk"'))return;d.classList.add('fw');var ok=function(){d.classList.remove('fw')};
+var dom=new Promise(function(r){document.readyState!=='loading'?r():document.addEventListener('DOMContentLoaded',r)}).then(function(){var i=document.querySelector('nav img');return i&&i.decode?i.decode().catch(function(){}):0});
+Promise.all([f.load('700 1em "Archivo Titulos"'),f.load('400 1em "Schibsted Grotesk"'),dom]).then(function(){requestAnimationFrame(ok)},ok);setTimeout(ok,2000)})(document.documentElement,document.fonts);</script>
 </head>
 <body>
 <nav class="topnav" id="topnav"><div class="bar"><a href="/" aria-label="Binarioh, ir al inicio"><img src="img/logo-nav.svg" alt="Binarioh" width="82" height="20"></a><div class="links" id="navLinks"><a href="/#servicios">Servicios</a><a class="active" href="#lista">Casos</a><a href="/#como-trabajamos">Cómo trabajamos</a><a href="/#contacto">Contacto</a></div><div class="nr"><a class="btn" href="/#contacto">Cotización sin costo</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><span class="lbl">Menú</span><span class="bars" aria-hidden="true"></span></button></div></div></nav>
